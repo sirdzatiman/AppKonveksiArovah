@@ -34,16 +34,10 @@ public class frameMain extends javax.swing.JFrame {
         initComponents();
         panelLengkung(pnlNama);
         setActiveMenu(pnlDasboard);
-
         cardLayout = (CardLayout) pConten.getLayout();
-
         tambahPanel();
-
         cardLayout.show(pConten, "dashboard");
-
         setLocationRelativeTo(null);
-
-        cardLayout.show(pConten, "dashboard");
 
     }
 
