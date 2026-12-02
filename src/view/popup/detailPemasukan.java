@@ -36,6 +36,8 @@ public class detailPemasukan extends javax.swing.JDialog {
         jPanel20 = new javax.swing.JPanel();
         jPanel32 = new javax.swing.JPanel();
         jButton1 = new javax.swing.JButton();
+        jLabel40 = new javax.swing.JLabel();
+        jLabel41 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
@@ -97,6 +99,10 @@ public class detailPemasukan extends javax.swing.JDialog {
         jPanel31 = new javax.swing.JPanel();
         jPanel40 = new javax.swing.JPanel();
         jPanel41 = new javax.swing.JPanel();
+        jLabel43 = new javax.swing.JLabel();
+        jPanel33 = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTextArea2 = new javax.swing.JTextArea();
         jPanel42 = new javax.swing.JPanel();
         jLabel42 = new javax.swing.JLabel();
         jPanel19 = new javax.swing.JPanel();
@@ -155,12 +161,21 @@ public class detailPemasukan extends javax.swing.JDialog {
         jButton1.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         jButton1.setText("Tutup");
 
+        jLabel40.setText("Total pesanan : ");
+
+        jLabel41.setFont(new java.awt.Font("Poppins", 0, 12)); // NOI18N
+        jLabel41.setText("60");
+
         javax.swing.GroupLayout jPanel32Layout = new javax.swing.GroupLayout(jPanel32);
         jPanel32.setLayout(jPanel32Layout);
         jPanel32Layout.setHorizontalGroup(
             jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel32Layout.createSequentialGroup()
-                .addContainerGap(758, Short.MAX_VALUE)
+                .addGap(25, 25, 25)
+                .addComponent(jLabel40)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel41)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 630, Short.MAX_VALUE)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -168,8 +183,13 @@ public class detailPemasukan extends javax.swing.JDialog {
             jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel32Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(jPanel32Layout.createSequentialGroup()
+                .addGroup(jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel40)
+                    .addComponent(jLabel41))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         jPanel20.add(jPanel32, java.awt.BorderLayout.PAGE_END);
@@ -735,7 +755,26 @@ public class detailPemasukan extends javax.swing.JDialog {
         jPanel40.setLayout(new java.awt.GridLayout(1, 2, 10, 0));
 
         jPanel41.setPreferredSize(new java.awt.Dimension(774, 163));
-        jPanel41.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        jPanel41.setLayout(new java.awt.BorderLayout());
+
+        jLabel43.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel43.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        jLabel43.setText("Size ");
+        jLabel43.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 1, 1));
+        jPanel41.add(jLabel43, java.awt.BorderLayout.PAGE_START);
+
+        jPanel33.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 10, 10));
+        jPanel33.setLayout(new java.awt.BorderLayout());
+
+        jTextArea2.setColumns(20);
+        jTextArea2.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        jTextArea2.setRows(5);
+        jScrollPane2.setViewportView(jTextArea2);
+
+        jPanel33.add(jScrollPane2, java.awt.BorderLayout.CENTER);
+
+        jPanel41.add(jPanel33, java.awt.BorderLayout.CENTER);
+
         jPanel40.add(jPanel41);
 
         jPanel42.setLayout(new java.awt.BorderLayout());
@@ -842,7 +881,10 @@ public class detailPemasukan extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel38;
     private javax.swing.JLabel jLabel39;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel40;
+    private javax.swing.JLabel jLabel41;
     private javax.swing.JLabel jLabel42;
+    private javax.swing.JLabel jLabel43;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
@@ -872,6 +914,7 @@ public class detailPemasukan extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel30;
     private javax.swing.JPanel jPanel31;
     private javax.swing.JPanel jPanel32;
+    private javax.swing.JPanel jPanel33;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel40;
     private javax.swing.JPanel jPanel41;
@@ -879,6 +922,8 @@ public class detailPemasukan extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JTextArea jTextArea2;
     // End of variables declaration//GEN-END:variables
 }
