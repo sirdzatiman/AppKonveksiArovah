@@ -24,6 +24,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
      */
     public panelPengeluaran() {
         initComponents();
+       
      
         // Melengkungkan JTextField
 
@@ -53,7 +54,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
             FlatClientProperties.STYLE, "arc: 20"
         );
         
-        comboJumlah.putClientProperty(
+        cSatuan.putClientProperty(
             FlatClientProperties.STYLE, "arc: 20"
         );
         panelLengkungGaris(pnlJenis);
@@ -127,6 +128,8 @@ public class panelPengeluaran extends javax.swing.JPanel {
 
         p.repaint();
     }
+    
+    
 
     
 
@@ -145,7 +148,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
         tJenis = new javax.swing.JTextField();
         jLabel20 = new javax.swing.JLabel();
         tJumlah = new javax.swing.JTextField();
-        comboJumlah = new javax.swing.JComboBox<>();
+        cSatuan = new javax.swing.JComboBox<>();
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
         tTotal = new javax.swing.JTextField();
@@ -154,6 +157,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
         jPanel10 = new javax.swing.JPanel();
         btnBatal = new javax.swing.JButton();
         btnSimpan = new javax.swing.JButton();
+        btnBatal1 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -185,10 +189,10 @@ public class panelPengeluaran extends javax.swing.JPanel {
         tJumlah.setText("10");
         tJumlah.addActionListener(this::jTextField2ActionPerformed);
 
-        comboJumlah.setFont(new java.awt.Font("Poppins", 0, 12)); // NOI18N
-        comboJumlah.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "cm", "m", "roll" }));
-        comboJumlah.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        comboJumlah.addActionListener(this::jComboBox1ActionPerformed);
+        cSatuan.setFont(new java.awt.Font("Poppins", 0, 12)); // NOI18N
+        cSatuan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "cm", "m", "roll" }));
+        cSatuan.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        cSatuan.addActionListener(this::jComboBox1ActionPerformed);
 
         jLabel21.setFont(new java.awt.Font("Poppins SemiBold", 0, 20)); // NOI18N
         jLabel21.setText("Kebutuhan Lain");
@@ -223,7 +227,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
                             .addGroup(pnlJenisLayout.createSequentialGroup()
                                 .addComponent(tJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(comboJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(cSatuan, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(tJenis, javax.swing.GroupLayout.PREFERRED_SIZE, 298, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -244,7 +248,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
                 .addGap(12, 12, 12)
                 .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(tJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(comboJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cSatuan, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -264,8 +268,9 @@ public class panelPengeluaran extends javax.swing.JPanel {
 
         btnBatal.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnBatal.setForeground(new java.awt.Color(223, 82, 127));
-        btnBatal.setText("Batal");
+        btnBatal.setText("Hapus");
         btnBatal.setPreferredSize(new java.awt.Dimension(91, 50));
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
 
         btnSimpan.setBackground(new java.awt.Color(223, 82, 127));
         btnSimpan.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
@@ -274,25 +279,36 @@ public class panelPengeluaran extends javax.swing.JPanel {
         btnSimpan.setPreferredSize(new java.awt.Dimension(188, 50));
         btnSimpan.addActionListener(this::btnSimpanActionPerformed);
 
+        btnBatal1.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
+        btnBatal1.setForeground(new java.awt.Color(223, 82, 127));
+        btnBatal1.setText("Batal");
+        btnBatal1.setPreferredSize(new java.awt.Dimension(91, 50));
+        btnBatal1.addActionListener(this::btnBatal1ActionPerformed);
+
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
         jPanel10.setLayout(jPanel10Layout);
         jPanel10Layout.setHorizontalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createSequentialGroup()
-                .addContainerGap(653, Short.MAX_VALUE)
-                .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(656, Short.MAX_VALUE)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 318, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel10Layout.createSequentialGroup()
+                        .addComponent(btnBatal1, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnBatal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(22, 22, 22)
+                .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(86, Short.MAX_VALUE))
+                    .addComponent(btnBatal1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(18, Short.MAX_VALUE))
         );
 
         jPanel6.add(jPanel10, java.awt.BorderLayout.PAGE_END);
@@ -382,11 +398,20 @@ public class panelPengeluaran extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField2ActionPerformed
 
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBatalActionPerformed
+
+    private void btnBatal1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatal1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBatal1ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBatal;
+    private javax.swing.JButton btnBatal1;
     private javax.swing.JButton btnSimpan;
-    private javax.swing.JComboBox<String> comboJumlah;
+    private javax.swing.JComboBox<String> cSatuan;
     private javax.swing.JScrollPane jJumlah;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel19;
