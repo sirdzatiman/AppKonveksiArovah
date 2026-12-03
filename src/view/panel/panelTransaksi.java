@@ -413,7 +413,7 @@ public class panelTransaksi extends javax.swing.JPanel {
 
         jPanel10.add(jPanel11, java.awt.BorderLayout.PAGE_END);
 
-        jPanel12.setPreferredSize(new java.awt.Dimension(679, 115));
+        jPanel12.setPreferredSize(new java.awt.Dimension(679, 120));
         jPanel12.setLayout(new java.awt.BorderLayout());
 
         jPanel24.setBackground(new java.awt.Color(252, 244, 246));
@@ -448,20 +448,22 @@ public class panelTransaksi extends javax.swing.JPanel {
 
         tWa.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
         tWa.setText("085234567897");
+        tWa.setPreferredSize(new java.awt.Dimension(116, 30));
         jPanel26.add(tWa);
 
         tItem.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
         tItem.setText("contoh : gamis ");
+        tItem.setPreferredSize(new java.awt.Dimension(121, 30));
         jPanel26.add(tItem);
 
         jPanel25.add(jPanel26, java.awt.BorderLayout.PAGE_START);
 
         jPanel27.setBackground(new java.awt.Color(252, 244, 246));
+        jPanel27.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 1, 1, 1));
         jPanel27.setPreferredSize(new java.awt.Dimension(648, 60));
         jPanel27.setLayout(new java.awt.BorderLayout());
 
         jPanel28.setBackground(new java.awt.Color(252, 244, 246));
-        jPanel28.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 1, 1, 1));
         jPanel28.setPreferredSize(new java.awt.Dimension(60, 19));
         jPanel28.setLayout(new java.awt.GridLayout(1, 0, 15, 0));
 
@@ -500,7 +502,7 @@ public class panelTransaksi extends javax.swing.JPanel {
         tWarna.setText("masukan model ");
         jPanel30.add(tWarna);
 
-        jPanel29.add(jPanel30, java.awt.BorderLayout.PAGE_START);
+        jPanel29.add(jPanel30, java.awt.BorderLayout.CENTER);
 
         jPanel27.add(jPanel29, java.awt.BorderLayout.CENTER);
 
