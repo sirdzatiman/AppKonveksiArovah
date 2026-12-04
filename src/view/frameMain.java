@@ -125,6 +125,9 @@ public class frameMain extends javax.swing.JFrame {
         pnlProfil = new javax.swing.JPanel();
         jLabel15 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
+        pnlProfil1 = new javax.swing.JPanel();
+        jLabel19 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -222,11 +225,12 @@ public class frameMain extends javax.swing.JFrame {
         jPanel11.setBackground(new java.awt.Color(251, 221, 227));
         jPanel11.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 24, 1, 24));
         jPanel11.setMinimumSize(new java.awt.Dimension(100, 360));
-        jPanel11.setPreferredSize(new java.awt.Dimension(274, 360));
-        jPanel11.setLayout(new java.awt.GridLayout(6, 1, 0, 20));
+        jPanel11.setPreferredSize(new java.awt.Dimension(274, 400));
+        jPanel11.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 15));
 
         pnlDasboard.setBackground(new java.awt.Color(251, 221, 227));
         pnlDasboard.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlDasboard.setPreferredSize(new java.awt.Dimension(226, 40));
         pnlDasboard.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 pnlDasboardMouseClicked(evt);
@@ -256,13 +260,14 @@ public class frameMain extends javax.swing.JFrame {
             .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDasboardLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, 52, Short.MAX_VALUE))
+                .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE))
         );
 
         jPanel11.add(pnlDasboard);
 
         pnlTransaksi.setBackground(new java.awt.Color(251, 221, 227));
         pnlTransaksi.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlTransaksi.setPreferredSize(new java.awt.Dimension(226, 40));
         pnlTransaksi.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 pnlTransaksiMouseClicked(evt);
@@ -289,7 +294,7 @@ public class frameMain extends javax.swing.JFrame {
         );
         pnlTransaksiLayout.setVerticalGroup(
             pnlTransaksiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+            .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTransaksiLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -299,6 +304,7 @@ public class frameMain extends javax.swing.JFrame {
 
         pnlPesanan.setBackground(new java.awt.Color(251, 221, 227));
         pnlPesanan.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlPesanan.setPreferredSize(new java.awt.Dimension(226, 40));
         pnlPesanan.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 pnlPesananMouseClicked(evt);
@@ -325,7 +331,7 @@ public class frameMain extends javax.swing.JFrame {
         );
         pnlPesananLayout.setVerticalGroup(
             pnlPesananLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+            .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPesananLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -335,6 +341,7 @@ public class frameMain extends javax.swing.JFrame {
 
         pnlPengeluaran.setBackground(new java.awt.Color(251, 221, 227));
         pnlPengeluaran.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlPengeluaran.setPreferredSize(new java.awt.Dimension(226, 40));
         pnlPengeluaran.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 pnlPengeluaranMouseClicked(evt);
@@ -361,7 +368,7 @@ public class frameMain extends javax.swing.JFrame {
         );
         pnlPengeluaranLayout.setVerticalGroup(
             pnlPengeluaranLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel11, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+            .addComponent(jLabel11, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPengeluaranLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel12, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -371,6 +378,7 @@ public class frameMain extends javax.swing.JFrame {
 
         pnlLaporan.setBackground(new java.awt.Color(251, 221, 227));
         pnlLaporan.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlLaporan.setPreferredSize(new java.awt.Dimension(226, 40));
         pnlLaporan.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 pnlLaporanMouseClicked(evt);
@@ -397,7 +405,7 @@ public class frameMain extends javax.swing.JFrame {
         );
         pnlLaporanLayout.setVerticalGroup(
             pnlLaporanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel13, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+            .addComponent(jLabel13, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLaporanLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel14, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -407,6 +415,7 @@ public class frameMain extends javax.swing.JFrame {
 
         pnlProfil.setBackground(new java.awt.Color(251, 221, 227));
         pnlProfil.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlProfil.setPreferredSize(new java.awt.Dimension(226, 40));
         pnlProfil.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 pnlProfilMouseClicked(evt);
@@ -433,13 +442,50 @@ public class frameMain extends javax.swing.JFrame {
         );
         pnlProfilLayout.setVerticalGroup(
             pnlProfilLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel15, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+            .addComponent(jLabel15, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlProfilLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel16, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jPanel11.add(pnlProfil);
+
+        pnlProfil1.setBackground(new java.awt.Color(251, 221, 227));
+        pnlProfil1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlProfil1.setPreferredSize(new java.awt.Dimension(226, 40));
+        pnlProfil1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                pnlProfil1MouseClicked(evt);
+            }
+        });
+
+        jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel19.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/pengguna.png"))); // NOI18N
+        jLabel19.setMaximumSize(new java.awt.Dimension(29, 44));
+        jLabel19.setPreferredSize(new java.awt.Dimension(29, 44));
+
+        jLabel20.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
+        jLabel20.setText("Pengguna");
+
+        javax.swing.GroupLayout pnlProfil1Layout = new javax.swing.GroupLayout(pnlProfil1);
+        pnlProfil1.setLayout(pnlProfil1Layout);
+        pnlProfil1Layout.setHorizontalGroup(
+            pnlProfil1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlProfil1Layout.createSequentialGroup()
+                .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        pnlProfil1Layout.setVerticalGroup(
+            pnlProfil1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel19, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlProfil1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel20, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel11.add(pnlProfil1);
 
         jPanel8.add(jPanel11, java.awt.BorderLayout.PAGE_START);
 
@@ -562,6 +608,10 @@ public class frameMain extends javax.swing.JFrame {
         popup.setVisible(true);
     }//GEN-LAST:event_pnlLogoutMouseClicked
 
+    private void pnlProfil1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlProfil1MouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_pnlProfil1MouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -588,7 +638,9 @@ public class frameMain extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -611,6 +663,7 @@ public class frameMain extends javax.swing.JFrame {
     private javax.swing.JPanel pnlPengeluaran;
     private javax.swing.JPanel pnlPesanan;
     private javax.swing.JPanel pnlProfil;
+    private javax.swing.JPanel pnlProfil1;
     private javax.swing.JPanel pnlTransaksi;
     // End of variables declaration//GEN-END:variables
 }
