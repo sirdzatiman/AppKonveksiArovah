@@ -3,7 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
-
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import model.modelPengguna;
 /**
  *
  * @author NADIRA
@@ -15,10 +18,53 @@ public class panelPengguna extends javax.swing.JPanel {
      */
     public panelPengguna() {
         initComponents();
-      
+        initComponents();
+        cRole.addItem("owner");
+        cRole.addItem("kasir");
+        loadTable();
     }
-   
     
+    String idTerpilih = null;
+    
+    void loadTable() {
+    DefaultTableModel tabel = new DefaultTableModel();
+ 
+    tabel.addColumn("ID Pengguna");
+    tabel.addColumn("Nama");
+    tabel.addColumn("Username");
+    tabel.addColumn("Role");
+ 
+    modelPengguna pengguna = new modelPengguna();
+    List<modelPengguna> daftar = pengguna.tampilSemua();
+ 
+    for (int i = 0; i < daftar.size(); i++) {
+        String id = daftar.get(i).getIdPengguna();
+        String nama = daftar.get(i).getNamaPengguna();
+        String username = daftar.get(i).getUsername();
+        String role = daftar.get(i).getRole();
+ 
+        Object[] baris = {
+            id, nama, username, role
+        };
+ 
+        tabel.addRow(baris);
+    }
+ 
+    tPengguna.setModel(tabel);
+    // kolom ID disembunyikan, datanya tetap bisa dibaca lewat getModel()
+    tPengguna.removeColumn(tPengguna.getColumnModel().getColumn(0));
+}
+  
+    void bersihkan() {
+    idTerpilih = null;
+    tNama.setText("");
+    tUser.setText("");
+    tPassword.setText("");
+    cRole.setSelectedIndex(0);
+    tPengguna.clearSelection();
+    bSimpan.setText("Simpan Pengguna");
+}
+  
     
 
     /**
@@ -37,9 +83,9 @@ public class panelPengguna extends javax.swing.JPanel {
         jLabel20 = new javax.swing.JLabel();
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
-        tPassword = new javax.swing.JTextField();
-        tUsername = new javax.swing.JTextField();
+        tUser = new javax.swing.JTextField();
         cRole = new javax.swing.JComboBox<>();
+        tPassword = new javax.swing.JPasswordField();
         jPanel10 = new javax.swing.JPanel();
         bHapus = new javax.swing.JButton();
         bSimpan = new javax.swing.JButton();
@@ -78,15 +124,16 @@ public class panelPengguna extends javax.swing.JPanel {
         jLabel22.setFont(new java.awt.Font("Poppins SemiBold", 0, 20)); // NOI18N
         jLabel22.setText("Password");
 
-        tPassword.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        tPassword.setText("Kasir123");
-        tPassword.addActionListener(this::tPasswordActionPerformed);
-
-        tUsername.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        tUsername.setText("Kasir1");
-        tUsername.addActionListener(this::tUsernamejTextField2ActionPerformed);
+        tUser.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        tUser.setText("Kasir1");
+        tUser.addActionListener(this::tUserjTextField2ActionPerformed);
 
         cRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        tPassword.setFont(new java.awt.Font("Poppins", 0, 17)); // NOI18N
+        tPassword.setForeground(new java.awt.Color(126, 118, 120));
+        tPassword.setText("jPasswordField1");
+        tPassword.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 0));
 
         javax.swing.GroupLayout pnlJenisLayout = new javax.swing.GroupLayout(pnlJenis);
         pnlJenis.setLayout(pnlJenisLayout);
@@ -97,20 +144,16 @@ public class panelPengguna extends javax.swing.JPanel {
                 .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlJenisLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel21)
                             .addComponent(jLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(tPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 298, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(cRole, javax.swing.GroupLayout.Alignment.LEADING, 0, 296, Short.MAX_VALUE)
-                                .addComponent(tUsername, javax.swing.GroupLayout.Alignment.LEADING)))
-                        .addGap(25, 25, 25))
-                    .addGroup(pnlJenisLayout.createSequentialGroup()
-                        .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(tNama, javax.swing.GroupLayout.PREFERRED_SIZE, 298, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(27, 27, 27))))
+                            .addComponent(cRole, 0, 296, Short.MAX_VALUE)
+                            .addComponent(tUser)
+                            .addComponent(tPassword)))
+                    .addComponent(tNama, javax.swing.GroupLayout.PREFERRED_SIZE, 298, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(27, 27, 27))
         );
         pnlJenisLayout.setVerticalGroup(
             pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -122,16 +165,16 @@ public class panelPengguna extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(tUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tUser, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(24, 24, 24)
                 .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cRole, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(24, 24, 24)
                 .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(tPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(129, Short.MAX_VALUE))
+                .addContainerGap(135, Short.MAX_VALUE))
         );
 
         jPanel6.add(pnlJenis, java.awt.BorderLayout.LINE_END);
@@ -144,6 +187,7 @@ public class panelPengguna extends javax.swing.JPanel {
         bHapus.setForeground(new java.awt.Color(223, 82, 127));
         bHapus.setText("Hapus");
         bHapus.setPreferredSize(new java.awt.Dimension(91, 50));
+        bHapus.addActionListener(this::bHapusActionPerformed);
 
         bSimpan.setBackground(new java.awt.Color(223, 82, 127));
         bSimpan.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
@@ -156,6 +200,7 @@ public class panelPengguna extends javax.swing.JPanel {
         bBatal.setForeground(new java.awt.Color(223, 82, 127));
         bBatal.setText("Batal");
         bBatal.setPreferredSize(new java.awt.Dimension(91, 50));
+        bBatal.addActionListener(this::bBatalActionPerformed);
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
         jPanel10.setLayout(jPanel10Layout);
@@ -265,25 +310,97 @@ public class panelPengguna extends javax.swing.JPanel {
 
     private void bSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bSimpanActionPerformed
         // TODO add your handling code here:
-        
+        String password = new String(tPassword.getPassword());
+ 
+    if (tNama.getText().trim().isEmpty() || tUser.getText().trim().isEmpty()) {
+        JOptionPane.showMessageDialog(null, "Nama dan username wajib diisi!");
+        return;
+    }
+    if (idTerpilih == null && password.isEmpty()) {
+        JOptionPane.showMessageDialog(null, "Password wajib diisi untuk pengguna baru!");
+        return;
+    }
+ 
+    boolean simpan;
+    if (idTerpilih == null) {
+        // tambah pengguna baru
+        modelPengguna pengguna = new modelPengguna();
+        pengguna.setIdPengguna();
+        pengguna.setNamaPengguna(tNama.getText().trim());
+        pengguna.setUsername(tUser.getText().trim());
+        pengguna.setPassword(password);
+        pengguna.setRole(cRole.getSelectedItem().toString());
+        simpan = pengguna.tambah();
+    } else {
+        // ubah pengguna yang dipilih, password kosong = password lama tidak diganti
+        modelPengguna pengguna = new modelPengguna(
+                idTerpilih,
+                tNama.getText().trim(),
+                tUser.getText().trim(),
+                password.isEmpty() ? null : password,
+                cRole.getSelectedItem().toString()
+        );
+        simpan = pengguna.ubah();
+    }
+ 
+    if (simpan == true) {
+        JOptionPane.showMessageDialog(null, "Data Berhasil Disimpan");
+        bersihkan();
+    } else {
+        JOptionPane.showMessageDialog(null, "Data Gagal Disimpan, username mungkin sudah dipakai");
+    }
+    loadTable();
+    
     }//GEN-LAST:event_bSimpanActionPerformed
 
-    private void tUsernamejTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tUsernamejTextField2ActionPerformed
+    private void tUserjTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tUserjTextField2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tUsernamejTextField2ActionPerformed
+    }//GEN-LAST:event_tUserjTextField2ActionPerformed
 
     private void tNamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tNamaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_tNamaActionPerformed
 
-    private void tPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tPasswordActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_tPasswordActionPerformed
-
     private void tPenggunaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tPenggunaMouseClicked
         // TODO add your handling code here:
-    
+        int baris = tPengguna.getSelectedRow();
+
+        String id = tPengguna.getModel().getValueAt(baris, 0).toString();
+        String nama = tPengguna.getModel().getValueAt(baris, 1).toString();
+        String username = tPengguna.getModel().getValueAt(baris, 2).toString();
+        String role = tPengguna.getModel().getValueAt(baris, 3).toString();
+
+        idTerpilih = id;
+        tNama.setText(nama);
+        tUser.setText(username);
+        cRole.setSelectedItem(role);
+        tPassword.setText("");
+        bSimpan.setText("Ubah Pengguna");
     }//GEN-LAST:event_tPenggunaMouseClicked
+
+    private void bHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bHapusActionPerformed
+        // TODO add your handling code here:
+        if (idTerpilih == null) {
+        JOptionPane.showMessageDialog(null, "Pilih data yang ingin dihapus!");
+        return;
+    }
+ 
+    modelPengguna pengguna = new modelPengguna(idTerpilih, "", "", "", "");
+ 
+    boolean hapus = pengguna.hapus();
+    if (hapus == true) {
+        JOptionPane.showMessageDialog(null, "Data Berhasil Dihapus");
+        bersihkan();
+    } else {
+        JOptionPane.showMessageDialog(null, "Data Gagal Dihapus");
+    }
+    loadTable();
+    }//GEN-LAST:event_bHapusActionPerformed
+
+    private void bBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bBatalActionPerformed
+        // TODO add your handling code here:
+        bersihkan();
+    }//GEN-LAST:event_bBatalActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -305,8 +422,8 @@ public class panelPengguna extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JPanel pnlJenis;
     private javax.swing.JTextField tNama;
-    private javax.swing.JTextField tPassword;
+    private javax.swing.JPasswordField tPassword;
     private javax.swing.JTable tPengguna;
-    private javax.swing.JTextField tUsername;
+    private javax.swing.JTextField tUser;
     // End of variables declaration//GEN-END:variables
 }

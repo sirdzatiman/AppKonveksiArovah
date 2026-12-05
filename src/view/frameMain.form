@@ -594,7 +594,7 @@
                     </Component>
                   </SubComponents>
                 </Container>
-                <Container class="javax.swing.JPanel" name="pnlProfil1">
+                <Container class="javax.swing.JPanel" name="pnlPengguna">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="e3" green="dd" red="fb" type="rgb"/>
@@ -607,7 +607,7 @@
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="pnlProfil1MouseClicked"/>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="pnlPenggunaMouseClicked"/>
                   </Events>
 
                   <Layout>
@@ -653,6 +653,9 @@
                         </Property>
                         <Property name="text" type="java.lang.String" value="Pengguna"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="jLabel20MouseClicked"/>
+                      </Events>
                     </Component>
                   </SubComponents>
                 </Container>

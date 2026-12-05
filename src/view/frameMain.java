@@ -15,6 +15,7 @@ import view.panel.panelPesanan;
 import view.panel.panelPengeluaran;
 import view.panel.panelLaporan;
 import view.panel.panelProfil;
+import view.panel.panelPengguna;
 import view.popup.popupKeluarAkun;
 
 /**
@@ -50,6 +51,7 @@ public class frameMain extends javax.swing.JFrame {
             pnlPengeluaran,
             pnlLaporan,
             pnlProfil,
+            pnlPengguna,
             pnlLogout
         };
 
@@ -87,6 +89,7 @@ public class frameMain extends javax.swing.JFrame {
         pConten.add(new panelPengeluaran(), "pengeluaran");
         pConten.add(new panelLaporan(), "laporan");
         pConten.add(new panelProfil(), "profil");
+        pConten.add(new panelPengguna(), "pengguna");
     }
 
     /**
@@ -125,7 +128,7 @@ public class frameMain extends javax.swing.JFrame {
         pnlProfil = new javax.swing.JPanel();
         jLabel15 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
-        pnlProfil1 = new javax.swing.JPanel();
+        pnlPengguna = new javax.swing.JPanel();
         jLabel19 = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
@@ -450,12 +453,12 @@ public class frameMain extends javax.swing.JFrame {
 
         jPanel11.add(pnlProfil);
 
-        pnlProfil1.setBackground(new java.awt.Color(251, 221, 227));
-        pnlProfil1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        pnlProfil1.setPreferredSize(new java.awt.Dimension(226, 40));
-        pnlProfil1.addMouseListener(new java.awt.event.MouseAdapter() {
+        pnlPengguna.setBackground(new java.awt.Color(251, 221, 227));
+        pnlPengguna.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        pnlPengguna.setPreferredSize(new java.awt.Dimension(226, 40));
+        pnlPengguna.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                pnlProfil1MouseClicked(evt);
+                pnlPenggunaMouseClicked(evt);
             }
         });
 
@@ -466,26 +469,31 @@ public class frameMain extends javax.swing.JFrame {
 
         jLabel20.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
         jLabel20.setText("Pengguna");
+        jLabel20.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel20MouseClicked(evt);
+            }
+        });
 
-        javax.swing.GroupLayout pnlProfil1Layout = new javax.swing.GroupLayout(pnlProfil1);
-        pnlProfil1.setLayout(pnlProfil1Layout);
-        pnlProfil1Layout.setHorizontalGroup(
-            pnlProfil1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlProfil1Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlPenggunaLayout = new javax.swing.GroupLayout(pnlPengguna);
+        pnlPengguna.setLayout(pnlPenggunaLayout);
+        pnlPenggunaLayout.setHorizontalGroup(
+            pnlPenggunaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlPenggunaLayout.createSequentialGroup()
                 .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
-        pnlProfil1Layout.setVerticalGroup(
-            pnlProfil1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        pnlPenggunaLayout.setVerticalGroup(
+            pnlPenggunaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jLabel19, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlProfil1Layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPenggunaLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel20, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel11.add(pnlProfil1);
+        jPanel11.add(pnlPengguna);
 
         jPanel8.add(jPanel11, java.awt.BorderLayout.PAGE_START);
 
@@ -608,9 +616,16 @@ public class frameMain extends javax.swing.JFrame {
         popup.setVisible(true);
     }//GEN-LAST:event_pnlLogoutMouseClicked
 
-    private void pnlProfil1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlProfil1MouseClicked
+    private void pnlPenggunaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlPenggunaMouseClicked
         // TODO add your handling code here:
-    }//GEN-LAST:event_pnlProfil1MouseClicked
+        setActiveMenu(pnlPengguna);
+        cardLayout.show(pConten, "pengguna");
+    }//GEN-LAST:event_pnlPenggunaMouseClicked
+
+    private void jLabel20MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel20MouseClicked
+        // TODO add your handling code here:
+        pnlPenggunaMouseClicked(evt);
+    }//GEN-LAST:event_jLabel20MouseClicked
 
     /**
      * @param args the command line arguments
@@ -661,9 +676,9 @@ public class frameMain extends javax.swing.JFrame {
     private javax.swing.JPanel pnlLogout;
     private javax.swing.JPanel pnlNama;
     private javax.swing.JPanel pnlPengeluaran;
+    private javax.swing.JPanel pnlPengguna;
     private javax.swing.JPanel pnlPesanan;
     private javax.swing.JPanel pnlProfil;
-    private javax.swing.JPanel pnlProfil1;
     private javax.swing.JPanel pnlTransaksi;
     // End of variables declaration//GEN-END:variables
 }
