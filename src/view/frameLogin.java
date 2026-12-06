@@ -10,6 +10,8 @@ import com.formdev.flatlaf.FlatClientProperties;
 import java.awt.Color;
 import java.awt.BasicStroke;
 import javax.swing.JPanel;
+import javax.swing.JOptionPane;
+import model.modelPengguna;
 
 /**
  *
@@ -24,14 +26,19 @@ public class frameLogin extends javax.swing.JFrame {
      */
     public frameLogin() {
         initComponents();
-
+    
+        tUsername.setText("");
+        tPassword.setText("");
+        tUsername.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Username");
+        tPassword.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Password");
+            
         // JTextField username
-        jTextField1.setOpaque(false);
-        jTextField1.setBorder(BorderFactory.createEmptyBorder());
+        tUsername.setOpaque(false);
+        tUsername.setBorder(BorderFactory.createEmptyBorder());
 
         // JPasswordField password
-        jPasswordField2.setOpaque(false);
-        jPasswordField2.setBorder(BorderFactory.createEmptyBorder());
+        tPassword.setOpaque(false);
+        tPassword.setBorder(BorderFactory.createEmptyBorder());
 
         // Melengkungkan tombol Masuk
         btnMasuk.putClientProperty(
@@ -175,12 +182,12 @@ public class frameLogin extends javax.swing.JFrame {
         jPanel29 = new javax.swing.JPanel();
         panelUsername = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        tUsername = new javax.swing.JTextField();
         jPanel23 = new javax.swing.JPanel();
         panelPassword = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
-        jPasswordField2 = new javax.swing.JPasswordField();
-        jToggleButton1 = new javax.swing.JToggleButton();
+        tPassword = new javax.swing.JPasswordField();
+        bMata = new javax.swing.JToggleButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -516,12 +523,12 @@ public class frameLogin extends javax.swing.JFrame {
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/icon username.png"))); // NOI18N
         panelUsername.add(jLabel1, java.awt.BorderLayout.WEST);
 
-        jTextField1.setFont(new java.awt.Font("Poppins", 0, 17)); // NOI18N
-        jTextField1.setForeground(new java.awt.Color(126, 118, 120));
-        jTextField1.setText("Username");
-        jTextField1.setBorder(javax.swing.BorderFactory.createEmptyBorder(7, 1, 1, 7));
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
-        panelUsername.add(jTextField1, java.awt.BorderLayout.CENTER);
+        tUsername.setFont(new java.awt.Font("Poppins", 0, 17)); // NOI18N
+        tUsername.setForeground(new java.awt.Color(126, 118, 120));
+        tUsername.setText("Username");
+        tUsername.setBorder(javax.swing.BorderFactory.createEmptyBorder(7, 1, 1, 7));
+        tUsername.addActionListener(this::tUsernameActionPerformed);
+        panelUsername.add(tUsername, java.awt.BorderLayout.CENTER);
 
         jPanel29.add(panelUsername);
 
@@ -553,20 +560,21 @@ public class frameLogin extends javax.swing.JFrame {
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/icon password.png"))); // NOI18N
         panelPassword.add(jLabel5, java.awt.BorderLayout.WEST);
 
-        jPasswordField2.setFont(new java.awt.Font("Poppins", 0, 17)); // NOI18N
-        jPasswordField2.setForeground(new java.awt.Color(126, 118, 120));
-        jPasswordField2.setText("jPasswordField1");
-        jPasswordField2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 0));
-        panelPassword.add(jPasswordField2, java.awt.BorderLayout.CENTER);
+        tPassword.setFont(new java.awt.Font("Poppins", 0, 17)); // NOI18N
+        tPassword.setForeground(new java.awt.Color(126, 118, 120));
+        tPassword.setText("jPasswordField1");
+        tPassword.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 0));
+        panelPassword.add(tPassword, java.awt.BorderLayout.CENTER);
 
-        jToggleButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Mata tertutup.png"))); // NOI18N
-        jToggleButton1.setContentAreaFilled(false);
-        jToggleButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jToggleButton1.setMaximumSize(new java.awt.Dimension(42, 37));
-        jToggleButton1.setMinimumSize(new java.awt.Dimension(42, 37));
-        jToggleButton1.setPreferredSize(new java.awt.Dimension(42, 37));
-        jToggleButton1.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Mata terbuka.png"))); // NOI18N
-        panelPassword.add(jToggleButton1, java.awt.BorderLayout.EAST);
+        bMata.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Mata tertutup.png"))); // NOI18N
+        bMata.setContentAreaFilled(false);
+        bMata.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        bMata.setMaximumSize(new java.awt.Dimension(42, 37));
+        bMata.setMinimumSize(new java.awt.Dimension(42, 37));
+        bMata.setPreferredSize(new java.awt.Dimension(42, 37));
+        bMata.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Mata terbuka.png"))); // NOI18N
+        bMata.addActionListener(this::bMataActionPerformed);
+        panelPassword.add(bMata, java.awt.BorderLayout.EAST);
 
         jPanel29.add(panelPassword);
 
@@ -598,14 +606,43 @@ public class frameLogin extends javax.swing.JFrame {
 
     private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed
         // TODO add your handling code here:
-        frameMain main = new frameMain();
-        main.setVisible(true);
-        this.dispose();
+        String username = tUsername.getText().trim();
+        String password = new String(tPassword.getPassword());
+
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Username dan password wajib diisi!", "Login gagal",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        modelPengguna pengguna = new modelPengguna();
+        pengguna.setUsername(username);
+        pengguna.setPassword(password);
+
+        boolean login = pengguna.login();
+
+        if (login == true) {
+            new frameMain().setVisible(true);
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(null, "Maaf username atau password salah", "Login gagal",
+                    JOptionPane.WARNING_MESSAGE);
+            tPassword.setText("");
+        }
     }//GEN-LAST:event_btnMasukActionPerformed
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void tUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tUsernameActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_tUsernameActionPerformed
+
+    private void bMataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bMataActionPerformed
+        // TODO add your handling code here:
+        if (bMata.isSelected()){
+            tPassword.setEchoChar((char)0);
+        }else {
+            tPassword.setEchoChar('\u2022');
+        }
+    }//GEN-LAST:event_bMataActionPerformed
 
     /**
      * @param args the command line arguments
@@ -623,12 +660,12 @@ public class frameLogin extends javax.swing.JFrame {
         });
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new frameLogin().setVisible(true));
+       
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Plogo;
+    private javax.swing.JToggleButton bMata;
     private javax.swing.JButton btnMasuk;
     private javax.swing.Box.Filler filler1;
     private javax.swing.Box.Filler filler2;
@@ -665,12 +702,11 @@ public class frameLogin extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JPasswordField jPasswordField2;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JPanel panelKanan;
     private javax.swing.JPanel panelPassword;
     private javax.swing.JPanel panelUsername;
     private javax.swing.JPanel panelUtama;
+    private javax.swing.JPasswordField tPassword;
+    private javax.swing.JTextField tUsername;
     // End of variables declaration//GEN-END:variables
 }

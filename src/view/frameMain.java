@@ -17,6 +17,7 @@ import view.panel.panelLaporan;
 import view.panel.panelProfil;
 import view.panel.panelPengguna;
 import view.popup.popupKeluarAkun;
+import model.session;
 
 /**
  *
@@ -39,6 +40,19 @@ public class frameMain extends javax.swing.JFrame {
         tambahPanel();
         cardLayout.show(pConten, "dashboard");
         setLocationRelativeTo(null);
+        
+        if (session.isLogin()) {
+
+            if ("kasir".equals(session.role)) {
+                pnlLaporan.setVisible(false);
+                pnlProfil.setVisible(false);
+                pnlPengguna.setVisible(false);
+            }
+
+            jLabel3.setText(session.namaPengguna);
+        }
+        
+        jam();
 
     }
 
@@ -81,6 +95,21 @@ public class frameMain extends javax.swing.JFrame {
                 15
         ));
     }
+    
+    void jam() {
+        java.time.format.DateTimeFormatter formatTanggal = java.time.format.DateTimeFormatter
+                .ofPattern("EEEE, dd-MM-yyyy", java.util.Locale.forLanguageTag("id-ID"));
+        java.time.format.DateTimeFormatter formatJam = java.time.format.DateTimeFormatter
+                .ofPattern("HH.mm");
+
+        javax.swing.Timer timer = new javax.swing.Timer(1000, e -> {
+            java.time.LocalDateTime sekarang = java.time.LocalDateTime.now();
+            jLabel1.setText(sekarang.format(formatTanggal));
+            jLabel2.setText(sekarang.format(formatJam));
+        });
+        timer.setInitialDelay(0);
+        timer.start();
+    }
 
     private void tambahPanel() {
         pConten.add(new panelDasboard(), "dashboard");
@@ -91,6 +120,7 @@ public class frameMain extends javax.swing.JFrame {
         pConten.add(new panelProfil(), "profil");
         pConten.add(new panelPengguna(), "pengguna");
     }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -637,7 +667,7 @@ public class frameMain extends javax.swing.JFrame {
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */ com.formdev.flatlaf.FlatLightLaf.setup();
 
-        java.awt.EventQueue.invokeLater(() -> {
+         java.awt.EventQueue.invokeLater(() -> {
             new frameMain().setVisible(true);
         });
     }
