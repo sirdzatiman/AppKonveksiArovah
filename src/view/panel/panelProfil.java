@@ -30,7 +30,7 @@ public class panelProfil extends javax.swing.JPanel {
         );
         palamat.putClientProperty(FlatClientProperties.STYLE, "arc:20");
         ttelpon.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tcatatan.putClientProperty(FlatClientProperties.STYLE, "arc:20");
+        tcatat.putClientProperty(FlatClientProperties.STYLE, "arc:20");
         btnlogo.putClientProperty(FlatClientProperties.STYLE, "arc:20");
         btnsimpan.putClientProperty(FlatClientProperties.STYLE, "arc:20");
         panelLengkungGaris(palamat);
@@ -141,7 +141,7 @@ public class panelProfil extends javax.swing.JPanel {
         jLabel10 = new javax.swing.JLabel();
         ttelpon = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        tcatat = new javax.swing.JScrollPane();
         tcatatan = new javax.swing.JTextArea();
         palamat = new javax.swing.JPanel();
         jAlamat = new javax.swing.JScrollPane();
@@ -378,7 +378,7 @@ public class panelProfil extends javax.swing.JPanel {
         tcatatan.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         tcatatan.setRows(5);
         tcatatan.setText("Terimakasih Atas Kunjungan Anda!\nSilahkan Datang Kembali");
-        jScrollPane2.setViewportView(tcatatan);
+        tcatat.setViewportView(tcatatan);
 
         palamat.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -429,7 +429,7 @@ public class panelProfil extends javax.swing.JPanel {
                 .addGroup(pnlNamaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(tnama, javax.swing.GroupLayout.DEFAULT_SIZE, 575, Short.MAX_VALUE)
                     .addComponent(ttelpon, javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(tcatat, javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(palamat, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -451,7 +451,7 @@ public class panelProfil extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel11)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 52, Short.MAX_VALUE)
+                .addComponent(tcatat, javax.swing.GroupLayout.DEFAULT_SIZE, 52, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -490,11 +490,11 @@ public class panelProfil extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JPanel palamat;
     private javax.swing.JPanel pnlLogo;
     private javax.swing.JPanel pnlNama;
     private javax.swing.JTextArea talamat;
+    private javax.swing.JScrollPane tcatat;
     private javax.swing.JTextArea tcatatan;
     private javax.swing.JTextField tnama;
     private javax.swing.JTextField ttelpon;

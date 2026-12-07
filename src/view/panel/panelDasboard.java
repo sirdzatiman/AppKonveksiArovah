@@ -11,7 +11,7 @@ import java.awt.RenderingHints;
 import javax.swing.JPanel;
 import javax.swing.JComponent;
 import javax.swing.BorderFactory;
-
+import model.modelDasboard;
 /**
  *
  * @author Sirdzat
@@ -31,6 +31,27 @@ public class panelDasboard extends javax.swing.JPanel {
         
         
     }
+    private void tampilDataDashboard() {
+
+        modelDasboard dashboard = new modelDasboard();
+
+    if (dashboard.tampilDashboard()) {
+
+        jLabel5.setText(
+            String.valueOf(dashboard.getTotalPesanan())
+        );
+
+        jLabel8.setText(
+            String.valueOf(dashboard.getPesananSelesai())
+        );
+
+        String deadline = dashboard.getDeadlineTerdekat();
+
+        jLabel11.setText(
+            deadline != null ? deadline : "-"
+        );
+    }
+}
     
     
     void panelLengkungGaris(JPanel p) {

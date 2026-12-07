@@ -272,7 +272,4 @@ public class modelPesanan {
         this.tanggalLunas = tanggalLunas;
     }
     
-    
-    
-    
 }

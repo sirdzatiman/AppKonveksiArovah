@@ -5,14 +5,10 @@
 package view.panel;
 
 import com.formdev.flatlaf.FlatClientProperties;
-import java.awt.BasicStroke;
+import java.awt.CardLayout;
 import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
-import javax.swing.JPanel;
+import javax.swing.ButtonGroup;
+import javax.swing.JToggleButton;
 
 /**
  *
@@ -20,99 +16,80 @@ import javax.swing.JPanel;
  */
 public class panelPesanan extends javax.swing.JPanel {
 
+    private final CardLayout cardLayout = new CardLayout();
+    private final ButtonGroup grupTombol = new ButtonGroup();
+
+    private final Color warnaAktif = new Color(223, 82, 127);
+    private final Color warnaTidakAktif = new Color(252, 244, 246);
+
+    private final Color warnaBorder = new Color(223, 82, 127);
+
     /**
      * Creates new form panelPesanan
      */
     public panelPesanan() {
         initComponents();
-        
 
+        // Menghubungkan tombol dalam satu grup
+        grupTombol.add(btnSemua); // Semua
+        grupTombol.add(btnProses); // Proses
+        grupTombol.add(btnSelesai); // Selesai
 
-        // Melengkungkan JButton
-        jToggleButton10.putClientProperty(
+        // Mengatur CardLayout
+        jPanel4.setLayout(cardLayout);
+
+        // Memasukkan ketiga tabel ke dalam CardLayout
+        jPanel4.add(new tabelSemua(), "SEMUA");
+        jPanel4.add(new tabelProses(), "PROSES");
+        jPanel4.add(new tabelSelesai(), "SELESAI");
+
+        // Mengatur tombol default
+        btnSemua.setSelected(true);
+
+        // Menampilkan tabel Semua saat pertama kali dibuka
+        cardLayout.show(jPanel4, "SEMUA");
+
+        // Mengatur warna tombol
+        aturWarnaTombol();
+
+        // Style sudut tombol
+        btnSelesai.putClientProperty(
                 FlatClientProperties.STYLE, "arc: 20"
         );
-        
-        jToggleButton11.putClientProperty(
+
+        btnProses.putClientProperty(
                 FlatClientProperties.STYLE, "arc: 20"
         );
-        
-        jToggleButton12.putClientProperty(
+
+        btnSemua.putClientProperty(
                 FlatClientProperties.STYLE, "arc: 20"
         );
-        
+    }
+    // Mengatur warna tombol berdasarkan status aktif
+
+    private void aturWarnaTombol() {
+
+        aturWarna(btnSemua); // Semua
+        aturWarna(btnProses); // Proses
+        aturWarna(btnSelesai); // Selesai
 
     }
 
-    void panelLengkung(JPanel p) {
-        p.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-                
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(
-                        0, 0, c.getWidth(), c.getHeight(), 20, 20
-                );
-                
-                g2.dispose();
-                super.paint(g, c);
-            }
-        });
-        
-        p.setOpaque(false);
-        p.repaint();
-    }
+    private void aturWarna(JToggleButton tombol) {
 
-    void panelLengkungGaris(JPanel p) {
-        p.setOpaque(false);
-        
-        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-                
-                int arc = 20;
+        if (tombol.isSelected()) {
 
-                // Background panel
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
+            tombol.setBackground(warnaAktif);
+            tombol.setForeground(Color.WHITE);
 
-                // Garis border panel
-                g2.setColor(new Color(210, 185, 195));
-                g2.setStroke(new BasicStroke(1.2f));
-                
-                g2.drawRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-                
-                g2.dispose();
-            }
-        });
-        
-        p.repaint();
+        } else {
+
+            tombol.setBackground(warnaTidakAktif);
+            tombol.setForeground(Color.BLACK);
+        }
+
+        tombol.setOpaque(true);
+        tombol.repaint();
     }
 
     /**
@@ -130,9 +107,9 @@ public class panelPesanan extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel10 = new javax.swing.JPanel();
-        jToggleButton10 = new javax.swing.JToggleButton();
-        jToggleButton11 = new javax.swing.JToggleButton();
-        jToggleButton12 = new javax.swing.JToggleButton();
+        btnSelesai = new javax.swing.JToggleButton();
+        btnProses = new javax.swing.JToggleButton();
+        btnSemua = new javax.swing.JToggleButton();
         jPanel4 = new javax.swing.JPanel();
 
         setBackground(new java.awt.Color(252, 244, 246));
@@ -182,20 +159,23 @@ public class panelPesanan extends javax.swing.JPanel {
         jPanel10.setBackground(new java.awt.Color(252, 244, 246));
         jPanel10.setPreferredSize(new java.awt.Dimension(410, 75));
 
-        jToggleButton10.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
-        jToggleButton10.setText("Selesai");
-        jToggleButton10.setPreferredSize(new java.awt.Dimension(123, 47));
-        jToggleButton10.addActionListener(this::jToggleButton4ActionPerformed);
+        btnSelesai.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        btnSelesai.setText("Selesai");
+        btnSelesai.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnSelesai.setPreferredSize(new java.awt.Dimension(123, 47));
+        btnSelesai.addActionListener(this::jToggleButton4ActionPerformed);
 
-        jToggleButton11.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
-        jToggleButton11.setText("Proses");
-        jToggleButton11.setPreferredSize(new java.awt.Dimension(123, 47));
-        jToggleButton11.addActionListener(this::jToggleButton5ActionPerformed);
+        btnProses.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        btnProses.setText("Proses");
+        btnProses.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnProses.setPreferredSize(new java.awt.Dimension(123, 47));
+        btnProses.addActionListener(this::jToggleButton5ActionPerformed);
 
-        jToggleButton12.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
-        jToggleButton12.setText("Semua");
-        jToggleButton12.setPreferredSize(new java.awt.Dimension(123, 47));
-        jToggleButton12.addActionListener(this::jToggleButton6ActionPerformed);
+        btnSemua.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        btnSemua.setText("Semua");
+        btnSemua.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnSemua.setPreferredSize(new java.awt.Dimension(123, 47));
+        btnSemua.addActionListener(this::jToggleButton6ActionPerformed);
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
         jPanel10.setLayout(jPanel10Layout);
@@ -203,11 +183,11 @@ public class panelPesanan extends javax.swing.JPanel {
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createSequentialGroup()
                 .addContainerGap(11, Short.MAX_VALUE)
-                .addComponent(jToggleButton12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnSemua, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jToggleButton11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnProses, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jToggleButton10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         jPanel10Layout.setVerticalGroup(
@@ -215,9 +195,9 @@ public class panelPesanan extends javax.swing.JPanel {
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jToggleButton12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jToggleButton11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jToggleButton10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnSemua, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnProses, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(14, Short.MAX_VALUE))
         );
 
@@ -225,6 +205,7 @@ public class panelPesanan extends javax.swing.JPanel {
 
         jPanel2.add(jPanel3, java.awt.BorderLayout.PAGE_START);
 
+        jPanel4.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
         jPanel4.setLayout(new java.awt.CardLayout());
         jPanel2.add(jPanel4, java.awt.BorderLayout.CENTER);
 
@@ -233,18 +214,31 @@ public class panelPesanan extends javax.swing.JPanel {
 
     private void jToggleButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton4ActionPerformed
         // TODO add your handling code here:
+        cardLayout.show(jPanel4, "SELESAI");
+
+        aturWarnaTombol();
     }//GEN-LAST:event_jToggleButton4ActionPerformed
 
     private void jToggleButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton5ActionPerformed
         // TODO add your handling code here:
+
+        cardLayout.show(jPanel4, "PROSES");
+
+        aturWarnaTombol();
     }//GEN-LAST:event_jToggleButton5ActionPerformed
 
     private void jToggleButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton6ActionPerformed
         // TODO add your handling code here:
+        cardLayout.show(jPanel4, "SEMUA");
+
+        aturWarnaTombol();
     }//GEN-LAST:event_jToggleButton6ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JToggleButton btnProses;
+    private javax.swing.JToggleButton btnSelesai;
+    private javax.swing.JToggleButton btnSemua;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
@@ -252,8 +246,5 @@ public class panelPesanan extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JToggleButton jToggleButton10;
-    private javax.swing.JToggleButton jToggleButton11;
-    private javax.swing.JToggleButton jToggleButton12;
     // End of variables declaration//GEN-END:variables
 }

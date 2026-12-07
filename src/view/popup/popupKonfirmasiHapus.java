@@ -4,12 +4,24 @@
  */
 package view.popup;
 
+import java.awt.BasicStroke;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import javax.swing.BorderFactory;
+import java.awt.Color;
+import java.awt.Window;
+import javax.swing.JComponent;
+import javax.swing.JPanel;
+import javax.swing.RootPaneContainer;
+import java.awt.Component;
+
 /**
  *
  * @author Sirdzat
  */
 public class popupKonfirmasiHapus extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(popupKonfirmasiHapus.class.getName());
 
     /**
@@ -18,6 +30,100 @@ public class popupKonfirmasiHapus extends javax.swing.JDialog {
     public popupKonfirmasiHapus(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        panelLengkungGaris(jPanel1);
+        
+        aktifkanOverlay();
+    }
+
+    private void aktifkanOverlay() {
+
+        Window parent = getOwner();
+
+        if (!(parent instanceof RootPaneContainer)) {
+            return;
+        }
+
+        RootPaneContainer root
+                = (RootPaneContainer) parent;
+
+        JComponent glassPane
+                = (JComponent) root.getGlassPane();
+
+        // Simpan glass pane sebelumnya
+        Component glassLama = root.getGlassPane();
+
+        JPanel overlay = new JPanel() {
+
+            @Override
+            protected void paintComponent(java.awt.Graphics g) {
+                super.paintComponent(g);
+
+                g.setColor(new Color(0, 0, 0, 120));
+
+                g.fillRect(0, 0, getWidth(), getHeight());
+            }
+        };
+
+        overlay.setOpaque(false);
+
+        root.setGlassPane(overlay);
+        overlay.setVisible(true);
+
+        // Kembalikan tampilan setelah popup ditutup
+        addWindowListener(new java.awt.event.WindowAdapter() {
+
+            @Override
+            public void windowClosed(
+                    java.awt.event.WindowEvent e) {
+
+                root.setGlassPane(glassLama);
+                glassLama.setVisible(false);
+            }
+        });
+    }
+
+    void panelLengkungGaris(JPanel p) {
+        p.setOpaque(false);
+
+        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
+
+        p.setUI(new javax.swing.plaf.PanelUI() {
+            @Override
+            public void paint(Graphics g, JComponent c) {
+                Graphics2D g2 = (Graphics2D) g.create();
+
+                g2.setRenderingHint(
+                        RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON
+                );
+
+                int arc = 20;
+
+                // Background panel
+                g2.setColor(c.getBackground());
+                g2.fillRoundRect(
+                        0, 0,
+                        c.getWidth() - 1,
+                        c.getHeight() - 1,
+                        arc, arc
+                );
+
+                // Garis border panel
+                g2.setColor(new Color(210, 185, 195));
+                g2.setStroke(new BasicStroke(1.2f));
+
+                g2.drawRoundRect(
+                        0, 0,
+                        c.getWidth() - 1,
+                        c.getHeight() - 1,
+                        arc, arc
+                );
+
+                g2.dispose();
+            }
+        });
+
+        p.repaint();
     }
 
     /**
@@ -37,6 +143,7 @@ public class popupKonfirmasiHapus extends javax.swing.JDialog {
         btnLogout = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setUndecorated(true);
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -54,6 +161,7 @@ public class popupKonfirmasiHapus extends javax.swing.JDialog {
         btnBatal.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         btnBatal.setText("Batal");
         btnBatal.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
 
         btnLogout.setBackground(new java.awt.Color(223, 82, 127));
         btnLogout.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
@@ -114,6 +222,11 @@ public class popupKonfirmasiHapus extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_btnBatalActionPerformed
 
     /**
      * @param args the command line arguments
