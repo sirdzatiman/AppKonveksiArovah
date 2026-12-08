@@ -12,7 +12,7 @@ import javax.swing.JPanel;
 import view.panel.panelDasboard;
 import view.panel.panelTransaksi;
 import view.panel.panelPesanan;
-import view.panel.panelPengeluaran;
+import view.panel.panelPengeluaran1;
 import view.panel.panelLaporan;
 import view.panel.panelProfil;
 import view.panel.panelPengguna;
@@ -115,7 +115,7 @@ public class frameMain extends javax.swing.JFrame {
         pConten.add(new panelDasboard(), "dashboard");
         pConten.add(new panelTransaksi(), "transaksi");
         pConten.add(new panelPesanan(), "pesanan");
-        pConten.add(new panelPengeluaran(), "pengeluaran");
+        pConten.add(new panelPengeluaran1(), "pengeluaran");
         pConten.add(new panelLaporan(), "laporan");
         pConten.add(new panelProfil(), "profil");
         pConten.add(new panelPengguna(), "pengguna");

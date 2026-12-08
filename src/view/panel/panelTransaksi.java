@@ -789,6 +789,7 @@ public class panelTransaksi extends javax.swing.JPanel {
 
     private void btnSampahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSampahActionPerformed
         // TODO add your handling code here:
+        
     }//GEN-LAST:event_btnSampahActionPerformed
 
 
