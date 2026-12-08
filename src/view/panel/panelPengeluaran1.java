@@ -30,8 +30,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
      */
     public panelPengeluaran1() {
         initComponents();
-        
-     
+  
         // Melengkungkan JTextField
         tJumlah.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
         tJenis.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
@@ -46,11 +45,14 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         btnSimpan.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
 
         panelLengkungGaris(pnlJenis);
-
+        loadTable();
+        bersihkan();
         
     }
 
     String idTerpilih = null;
+    String penggunaTerpilih = null;
+    java.sql.Date tanggalTerpilih = null;
     void panelLengkung(JPanel p) {
         p.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 
@@ -120,8 +122,82 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
 
         p.repaint();
     }
-   
+   void loadTable() {
+        DefaultTableModel tabel = new DefaultTableModel() {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
 
+        tabel.addColumn("ID Pengeluaran");
+        tabel.addColumn("ID Pengguna");
+        tabel.addColumn("Tanggal");
+        tabel.addColumn("Jenis Kain");
+        tabel.addColumn("Jumlah");
+        tabel.addColumn("Satuan");
+        tabel.addColumn("Kebutuhan Lain");
+        tabel.addColumn("Total Harga");
+
+        modelPengeluaran pengeluaran = new modelPengeluaran();
+        List<modelPengeluaran> daftar = pengeluaran.tampilSemua();
+
+        for (int i = 0; i < daftar.size(); i++) {
+            String id = daftar.get(i).getIdPengeluaran();
+            String pengguna = daftar.get(i).getIdPengguna();
+            java.sql.Date tanggal = daftar.get(i).getTanggal();
+            String jenis = daftar.get(i).getJenisKain();
+            String lain = daftar.get(i).getKebutuhanLain();
+            int total = daftar.get(i).getTotalHarga();
+
+            // jumlah 0 berarti tidak diisi, 20.00 -> 20
+            String jumlah = "";
+            String satuan = "";
+            if (daftar.get(i).getJumlah() > 0) {
+                jumlah = java.math.BigDecimal.valueOf(daftar.get(i).getJumlah())
+                        .stripTrailingZeros().toPlainString();
+                satuan = daftar.get(i).getSatuan() == null ? "" : daftar.get(i).getSatuan();
+            }
+
+            Object[] baris = {
+                id, pengguna, tanggal, jenis, jumlah, satuan, lain, total
+            };
+
+            tabel.addRow(baris);
+        }
+
+        tPengeluaran.setModel(tabel);
+        // kolom ID Pengeluaran dan ID Pengguna disembunyikan, datanya tetap bisa dibaca lewat getModel()
+        tPengeluaran.removeColumn(tPengeluaran.getColumnModel().getColumn(0));
+        tPengeluaran.removeColumn(tPengeluaran.getColumnModel().getColumn(0));
+
+   }
+   void bersihkan() {
+        idTerpilih = null;
+        penggunaTerpilih = null;
+        tanggalTerpilih = null;
+        tJenis.setText("");
+        tJumlah.setText("");
+        cSatuan.setSelectedIndex(0);
+        tKebutuhan.setText("");
+        tTotal.setText("");
+        tPengeluaran.clearSelection();
+        btnSimpan.setText("Simpan Pengeluaran");
+    }
+
+    // teks kosong -> null, supaya tersimpan NULL di database
+    String kosongJadiNull(String teks) {
+        if (teks == null || teks.trim().isEmpty()) {
+            return null;
+        }
+        return teks.trim();
+    }
+
+    // ambil isi sel tabel (indeks kolom model), kalau null jadi teks kosong
+     String ambil(int baris, int kolom) {
+        Object nilai = tPengeluaran.getModel().getValueAt(baris, kolom);
+        return nilai == null ? "" : nilai.toString();
+    }
 
 
     /**
@@ -144,7 +220,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         jLabel22 = new javax.swing.JLabel();
         tTotal = new javax.swing.JTextField();
         jJumlah = new javax.swing.JScrollPane();
-        jTextArea5 = new javax.swing.JTextArea();
+        tKebutuhan = new javax.swing.JTextArea();
         jPanel10 = new javax.swing.JPanel();
         btnHapus = new javax.swing.JButton();
         btnSimpan = new javax.swing.JButton();
@@ -152,7 +228,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tPengeluaran = new javax.swing.JTable();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -195,11 +271,11 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         tTotal.setText("RP.560.000");
         tTotal.addActionListener(this::tTotalActionPerformed);
 
-        jTextArea5.setColumns(20);
-        jTextArea5.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jTextArea5.setRows(5);
-        jTextArea5.setText("Contoh Manik-manik");
-        jJumlah.setViewportView(jTextArea5);
+        tKebutuhan.setColumns(20);
+        tKebutuhan.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        tKebutuhan.setRows(5);
+        tKebutuhan.setText("Contoh Manik-manik");
+        jJumlah.setViewportView(tKebutuhan);
 
         javax.swing.GroupLayout pnlJenisLayout = new javax.swing.GroupLayout(pnlJenis);
         pnlJenis.setLayout(pnlJenisLayout);
@@ -325,7 +401,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
 
         jPanel2.add(jPanel3, java.awt.BorderLayout.LINE_END);
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tPengeluaran.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -336,12 +412,12 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+        tPengeluaran.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jTable1MouseClicked(evt);
+                tPengeluaranMouseClicked(evt);
             }
         });
-        jScrollPane2.setViewportView(jTable1);
+        jScrollPane2.setViewportView(tPengeluaran);
 
         jPanel2.add(jScrollPane2, java.awt.BorderLayout.CENTER);
 
@@ -385,7 +461,87 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
 
     private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
         // TODO add your handling code here:
-    
+      if (session.idPengguna == null) {
+            JOptionPane.showMessageDialog(null, "Sesi login tidak ditemukan, silakan login terlebih dahulu!");
+            return;
+        }
+
+        String jenis = kosongJadiNull(tJenis.getText());
+        String jumlahTeks = kosongJadiNull(tJumlah.getText());
+        String lain = kosongJadiNull(tKebutuhan.getText());
+        String total = tTotal.getText().replaceAll("[^0-9]", "");
+
+        // hanya total harga yang wajib
+        if (total.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Total harga wajib diisi!");
+            return;
+        }
+
+        int totalHarga;
+        try {
+            totalHarga = Integer.parseInt(total);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Total harga terlalu besar!");
+            return;
+        }
+
+        // jumlah opsional, tapi kalau diisi harus angka lebih dari 0
+        double jumlah = 0;
+        String satuan = null;
+        if (jumlahTeks != null) {
+            try {
+                jumlah = Double.parseDouble(jumlahTeks);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "Jumlah harus berupa angka!");
+                return;
+            }
+            if (jumlah <= 0) {
+                JOptionPane.showMessageDialog(null, "Jumlah harus lebih dari 0!");
+                return;
+            }
+            satuan = cSatuan.getSelectedItem().toString();
+        }
+
+        if ((jenis != null && jenis.length() > 100) || (lain != null && lain.length() > 100)) {
+            JOptionPane.showMessageDialog(null, "Jenis kain dan kebutuhan lain maksimal 100 karakter!");
+            return;
+        }
+
+        boolean simpan;
+        if (idTerpilih == null) {
+            // tambah pengeluaran baru
+            modelPengeluaran pengeluaran = new modelPengeluaran();
+            pengeluaran.setIdPengeluaran();
+            pengeluaran.setIdPengguna(session.idPengguna);
+            pengeluaran.setTanggal(java.sql.Date.valueOf(java.time.LocalDate.now()));
+            pengeluaran.setJenisKain(jenis);
+            pengeluaran.setJumlah(jumlah);
+            pengeluaran.setSatuan(satuan);
+            pengeluaran.setKebutuhanLain(lain);
+            pengeluaran.setTotalHarga(totalHarga);
+            simpan = pengeluaran.tambah();
+        } else {
+            // ubah pengeluaran yang dipilih, id pengguna dan tanggal tetap yang asli
+            modelPengeluaran pengeluaran = new modelPengeluaran(
+                    idTerpilih,
+                    penggunaTerpilih,
+                    tanggalTerpilih,
+                    jenis,
+                    jumlah,
+                    satuan,
+                    lain,
+                    totalHarga
+            );
+            simpan = pengeluaran.ubah();
+        }
+
+        if (simpan == true) {
+            JOptionPane.showMessageDialog(null, "Data Berhasil Disimpan");
+            bersihkan();
+        } else {
+            JOptionPane.showMessageDialog(null, "Data Gagal Disimpan");
+        }
+        loadTable();        
     }//GEN-LAST:event_btnSimpanActionPerformed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
@@ -399,22 +555,65 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
     private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
         // TODO add your handling code here:
 //        hapus();
-    
+    if (idTerpilih == null) {
+            JOptionPane.showMessageDialog(null, "Pilih data yang ingin dihapus!");
+            return;
+        }
+
+        int konfirmasi = JOptionPane.showConfirmDialog(null,
+                "Yakin ingin menghapus data ini?", "Konfirmasi", JOptionPane.YES_NO_OPTION);
+        if (konfirmasi != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        modelPengeluaran pengeluaran = new modelPengeluaran(idTerpilih, null, null, null, 0, null, null, 0);
+
+        boolean hapus = pengeluaran.hapus();
+        if (hapus == true) {
+            JOptionPane.showMessageDialog(null, "Data Berhasil Dihapus");
+            bersihkan();
+        } else {
+            JOptionPane.showMessageDialog(null, "Data Gagal Dihapus");
+        }
+        loadTable();
+                   
     }//GEN-LAST:event_btnHapusActionPerformed
 
     private void btnBatal1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatal1ActionPerformed
         // TODO add your handling code here:
-                  
+           bersihkan();          
     }//GEN-LAST:event_btnBatal1ActionPerformed
 
     private void tTotalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tTotalActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_tTotalActionPerformed
 
-    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+    private void tPengeluaranMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tPengeluaranMouseClicked
         // TODO add your handling code here:
-         
-    }//GEN-LAST:event_jTable1MouseClicked
+           int baris = tPengeluaran.getSelectedRow();
+        if (baris == -1) {
+            return;
+        }
+
+        baris = tPengeluaran.convertRowIndexToModel(baris);
+
+        idTerpilih = ambil(baris, 0);
+        penggunaTerpilih = ambil(baris, 1);
+        tanggalTerpilih = java.sql.Date.valueOf(ambil(baris, 2));
+        tJenis.setText(ambil(baris, 3));
+        tJumlah.setText(ambil(baris, 4));
+
+        String satuan = ambil(baris, 5);
+        if (satuan.isEmpty()) {
+            cSatuan.setSelectedIndex(0);
+        } else {
+            cSatuan.setSelectedItem(satuan);
+        }
+
+        tKebutuhan.setText(ambil(baris, 6));
+        tTotal.setText(ambil(baris, 7));
+        btnSimpan.setText("Ubah Pengeluaran");
+    }//GEN-LAST:event_tPengeluaranMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -435,11 +634,11 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextArea jTextArea5;
     private javax.swing.JPanel pnlJenis;
     private javax.swing.JTextField tJenis;
     private javax.swing.JTextField tJumlah;
+    private javax.swing.JTextArea tKebutuhan;
+    private javax.swing.JTable tPengeluaran;
     private javax.swing.JTextField tTotal;
     // End of variables declaration//GEN-END:variables
 }
