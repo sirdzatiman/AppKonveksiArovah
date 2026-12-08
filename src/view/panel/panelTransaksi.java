@@ -14,6 +14,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
+
 /**
  *
  * @author Sirdzat
@@ -292,7 +293,7 @@ public class panelTransaksi extends javax.swing.JPanel {
         pnlTotal.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel9.setFont(new java.awt.Font("Poppins SemiBold", 0, 18)); // NOI18N
-        jLabel9.setText("Total Pembayaran* ");
+        jLabel9.setText("Total Pembayaran");
 
         tTotal.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
         tTotal.setText("Rp.0");
@@ -472,7 +473,7 @@ public class panelTransaksi extends javax.swing.JPanel {
         jPanel28.add(jLabel4);
 
         jLabel6.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
-        jLabel6.setText("Model *");
+        jLabel6.setText("Model ");
         jPanel28.add(jLabel6);
 
         jLabel5.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N

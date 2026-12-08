@@ -11,6 +11,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import config.koneksi;
+
 /**
  *
  * @author NADIRA
@@ -69,144 +70,154 @@ public class modelPengguna {
         this.role = role;
     }
     
-    public boolean tambah(){
+    public boolean tambah() {
         String sql = "INSERT INTO pengguna "
                 + "(id_pengguna, nama_pengguna, username, password, role) "
-                + "VALUES (?,?,?,md5(?),?)";
-        
-        try{
+                + "VALUES (?, ?, ?, md5(?), ?)";
+
+        try {
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
-            
+
             ps.setString(1, idPengguna);
             ps.setString(2, namaPengguna);
             ps.setString(3, username);
             ps.setString(4, password);
             ps.setString(5, role);
-            
+
             return ps.executeUpdate() > 0;
-            
         } catch (SQLException e) {
-            System.out.println("Gagal menyimpan pengguna: " + e.getMessage());
+            System.out.println("Gagal menambah pengguna: " + e.getMessage());
             return false;
         }
     }
-    
-    public boolean login(){
-        String sql = "SELECT * FROM pengguna WHERE username = ? AND password = MD5(?)";
-        
-        try { 
-            Connection conn = koneksi.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, username);
-            ps.setString(2, password);
-            ResultSet rs = ps.executeQuery();
-            
-            if (rs.next()){
-                session.idPengguna = (rs.getString("id_pengguna"));
-                session.namaPengguna = (rs.getString("nama_pengguna"));
-                session.username = (rs.getString("username"));
-                session.password = (rs.getString("password"));
-                session.role = (rs.getString("role"));
-             
-                return true;
-                
-            } else {
-                return false;
-            }
-        }catch (SQLException e){
-            System.out.println("Gagal login: "+e.getMessage());
-        }
-        return false;
-    }
-    
-    public void logout() {
-        session.idPengguna = null;
-        session.namaPengguna = null;
-        session.username = null;
-        session.password = null;
-        session.role = null;
-    }
 
-    public boolean ubah(){
-        String sql;
-        boolean ganti = password != null && !password.isEmpty();
-        
-        if (ganti){
-            sql = "UPDATE pengguna SET "
-                + "nama_pengguna = ?, username = ?, password = md5(?), role = ? "
-                + "WHERE id_pengguna = ?";
-        }else{
-            sql = "UPDATE pengguna SET "
-                + "nama_pengguna = ?, username = ?, role = ? "
-                + "WHERE id_pengguna = ?";
-        }
-        
-        try{
+    //ubah, password kosong berarti tidak diganti
+    public boolean ubah() {
+        boolean gantiPassword = password != null && !password.isEmpty();
+        String sql = "UPDATE pengguna SET nama_pengguna = ?, username = ?, role = ?"
+                + (gantiPassword ? ", password = md5(?)" : "")
+                + " WHERE id_pengguna = ?";
+
+        try {
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
-           
+
             ps.setString(1, namaPengguna);
             ps.setString(2, username);
-           
-            if (ganti) {
-                ps.setString(3, password);
-                ps.setString(4, role);
+            ps.setString(3, role);
+
+            if (gantiPassword) {
+                ps.setString(4, password);
                 ps.setString(5, idPengguna);
             } else {
-                ps.setString(3, role);
                 ps.setString(4, idPengguna);
             }
+
             return ps.executeUpdate() > 0;
-            
         } catch (SQLException e) {
             System.out.println("Gagal mengubah pengguna: " + e.getMessage());
             return false;
         }
     }
 
-    public boolean hapus(){
+    //Hapus, owner terakhir tidak boleh dihapus
+    public boolean hapus() {
+        if ("owner".equals(role) && jumlahPengguna("owner") <= 1) {
+            return false;
+        }
         String sql = "DELETE FROM pengguna WHERE id_pengguna = ?";
-        
-        try{
+
+        try {
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
-           
+
             ps.setString(1, idPengguna);
-   
+
             return ps.executeUpdate() > 0;
-            
         } catch (SQLException e) {
             System.out.println("Gagal menghapus pengguna: " + e.getMessage());
             return false;
         }
     }
 
-    public List<modelPengguna> tampilSemua(){
+    //untuk menampilkan
+    public List<modelPengguna> tampilSemua() {
         List<modelPengguna> daftar = new ArrayList<>();
-        
+
         String sql = "SELECT * FROM pengguna ORDER BY nama_pengguna ASC";
-        
-        try { 
+
+        try {
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
-            
-            while (rs.next()){
+
+            while (rs.next()) {
                 modelPengguna pengguna = new modelPengguna(
-                rs.getString("id_pengguna"),
-                rs.getString("nama_pengguna"),
-                rs.getString("username"),
-                rs.getString("password"),
-                rs.getString("role")
+                        rs.getString("id_pengguna"),
+                        rs.getString("nama_pengguna"),
+                        rs.getString("username"),
+                        rs.getString("password"),
+                        rs.getString("role")
                 );
-      
+
                 daftar.add(pengguna);
             }
-        }catch (SQLException e){
-            System.out.println("Gagal menampilkan pengguna: "+e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Gagal menampilkan pengguna: " + e.getMessage());
         }
+
         return daftar;
     }
-}
 
+    //stored function
+    public int jumlahPengguna(String peran) {
+        String sql = "SELECT fn_jumlah_pengguna(?)";
+
+        try {
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setString(1, peran);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            System.out.println("Gagal menghitung pengguna: " + e.getMessage());
+        }
+        return 0;
+    }
+
+    public boolean login() {
+        String sql = "SELECT * FROM pengguna WHERE username = ? AND password = md5(?)";
+
+        try {
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setString(1, username);
+            ps.setString(2, password);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                session.idPengguna = rs.getString("id_pengguna");
+                session.namaPengguna = rs.getString("nama_pengguna");
+                session.username = rs.getString("username");
+                session.role = rs.getString("role");
+
+                return true;
+            }
+        } catch (SQLException e) {
+            System.out.println("Gagal login: " + e.getMessage());
+        }
+        return false;
+    }
+
+    public void logout() {
+        session.idPengguna = null;
+        session.namaPengguna = null;
+        session.username = null;
+        session.role = null;
+    }
+    
+}

@@ -31,7 +31,6 @@ public class panelPengguna extends javax.swing.JPanel {
      */
     public panelPengguna() {
         initComponents();
-        initComponents();
         cRole.addItem("owner");
         cRole.addItem("kasir");
         loadTable();

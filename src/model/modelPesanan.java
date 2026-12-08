@@ -5,19 +5,28 @@
 package model;
 
 import java.util.UUID;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.CallableStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Date;
+import java.util.ArrayList;
+import java.util.List;
+import config.koneksi;
 
 /**
  *
  * @author NADIRA
  */
 public class modelPesanan {
-    private String idPesanan, noPesanan, idPengguna, idProfil, namaPelanggan, noWhatsapp, item, kain ,model, warna, request, ukuranS, ukuranM, ukuranL,
-    ukuranXl, jumlahPesanan, totalHarga, biayaTambahan, dp, sisaPembayaran, tunai, kembalian, tanggalPesan, deadline, statusPesanan, statusPembayaran, tanggalSelesai,tanggalLunas;
+    private String idPesanan, noPesanan, idPengguna, idProfil, namaPelanggan, noWhatsapp, item, kain, model, warna, request;
+    private int ukuranS, ukuranM, ukuranL, ukuranXl, jumlahPesanan, totalHarga, biayaTambahan, dp, sisaPembayaran, tunai, kembalian;
+    private Date tanggalPesan, deadline;
+    private String statusPesanan, statusPembayaran;
+    private Date tanggalSelesai, tanggalLunas;
 
-    public modelPesanan() {
-    }
-
-    public modelPesanan(String idPesanan, String noPesanan, String idPengguna, String idProfil, String namaPelanggan, String noWhatsapp, String item, String kain, String model, String warna, String request, String ukuranS, String ukuranM, String ukuranL, String ukuranXl, String jumlahPesanan, String totalHarga, String biayaTambahan, String dp, String sisaPembayaran, String tunai, String kembalian, String tanggalPesan, String deadline, String statusPesanan, String statusPembayaran, String tanggalSelesai, String tanggalLunas) {
+    public modelPesanan(String idPesanan, String noPesanan, String idPengguna, String idProfil, String namaPelanggan, String noWhatsapp, String item, String kain, String model, String warna, String request, int ukuranS, int ukuranM, int ukuranL, int ukuranXl, int jumlahPesanan, int totalHarga, int biayaTambahan, int dp, int sisaPembayaran, int tunai, int kembalian, Date tanggalPesan, Date deadline, String statusPesanan, String statusPembayaran, Date tanggalSelesai, Date tanggalLunas) {
         this.idPesanan = idPesanan;
         this.noPesanan = noPesanan;
         this.idPengguna = idPengguna;
@@ -48,12 +57,19 @@ public class modelPesanan {
         this.tanggalLunas = tanggalLunas;
     }
 
+    public modelPesanan() {
+    }
+
     public String getIdPesanan() {
         return idPesanan;
     }
 
-    public void setIdPesanan(String idPesanan) {
+    public void setIdPesanan() {
         this.idPesanan = UUID.randomUUID().toString();
+    }
+
+    public void setIdPesanan(String idPesanan) {
+        this.idPesanan = idPesanan;
     }
 
     public String getNoPesanan() {
@@ -136,107 +152,107 @@ public class modelPesanan {
         this.request = request;
     }
 
-    public String getUkuranS() {
+    public int getUkuranS() {
         return ukuranS;
     }
 
-    public void setUkuranS(String ukuranS) {
+    public void setUkuranS(int ukuranS) {
         this.ukuranS = ukuranS;
     }
 
-    public String getUkuranM() {
+    public int getUkuranM() {
         return ukuranM;
     }
 
-    public void setUkuranM(String ukuranM) {
+    public void setUkuranM(int ukuranM) {
         this.ukuranM = ukuranM;
     }
 
-    public String getUkuranL() {
+    public int getUkuranL() {
         return ukuranL;
     }
 
-    public void setUkuranL(String ukuranL) {
+    public void setUkuranL(int ukuranL) {
         this.ukuranL = ukuranL;
     }
 
-    public String getUkuranXl() {
+    public int getUkuranXl() {
         return ukuranXl;
     }
 
-    public void setUkuranXl(String ukuranXl) {
+    public void setUkuranXl(int ukuranXl) {
         this.ukuranXl = ukuranXl;
     }
 
-    public String getJumlahPesanan() {
+    public int getJumlahPesanan() {
         return jumlahPesanan;
     }
 
-    public void setJumlahPesanan(String jumlahPesanan) {
+    public void setJumlahPesanan(int jumlahPesanan) {
         this.jumlahPesanan = jumlahPesanan;
     }
 
-    public String getTotalHarga() {
+    public int getTotalHarga() {
         return totalHarga;
     }
 
-    public void setTotalHarga(String totalHarga) {
+    public void setTotalHarga(int totalHarga) {
         this.totalHarga = totalHarga;
     }
 
-    public String getBiayaTambahan() {
+    public int getBiayaTambahan() {
         return biayaTambahan;
     }
 
-    public void setBiayaTambahan(String biayaTambahan) {
+    public void setBiayaTambahan(int biayaTambahan) {
         this.biayaTambahan = biayaTambahan;
     }
 
-    public String getDp() {
+    public int getDp() {
         return dp;
     }
 
-    public void setDp(String dp) {
+    public void setDp(int dp) {
         this.dp = dp;
     }
 
-    public String getSisaPembayaran() {
+    public int getSisaPembayaran() {
         return sisaPembayaran;
     }
 
-    public void setSisaPembayaran(String sisaPembayaran) {
+    public void setSisaPembayaran(int sisaPembayaran) {
         this.sisaPembayaran = sisaPembayaran;
     }
 
-    public String getTunai() {
+    public int getTunai() {
         return tunai;
     }
 
-    public void setTunai(String tunai) {
+    public void setTunai(int tunai) {
         this.tunai = tunai;
     }
 
-    public String getKembalian() {
+    public int getKembalian() {
         return kembalian;
     }
 
-    public void setKembalian(String kembalian) {
+    public void setKembalian(int kembalian) {
         this.kembalian = kembalian;
     }
 
-    public String getTanggalPesan() {
+    public Date getTanggalPesan() {
         return tanggalPesan;
     }
 
-    public void setTanggalPesan(String tanggalPesan) {
+    public void setTanggalPesan(Date tanggalPesan) {
         this.tanggalPesan = tanggalPesan;
     }
 
-    public String getDeadline() {
+    public Date getDeadline() {
         return deadline;
     }
 
-    public void setDeadline(String deadline) {
+    public void setDeadline(Date deadline) {
         this.deadline = deadline;
     }
 
@@ -256,20 +272,164 @@ public class modelPesanan {
         this.statusPembayaran = statusPembayaran;
     }
 
-    public String getTanggalSelesai() {
+    public Date getTanggalSelesai() {
         return tanggalSelesai;
     }
 
-    public void setTanggalSelesai(String tanggalSelesai) {
+    public void setTanggalSelesai(Date tanggalSelesai) {
         this.tanggalSelesai = tanggalSelesai;
     }
 
-    public String getTanggalLunas() {
+    public Date getTanggalLunas() {
         return tanggalLunas;
     }
 
-    public void setTanggalLunas(String tanggalLunas) {
+    public void setTanggalLunas(Date tanggalLunas) {
         this.tanggalLunas = tanggalLunas;
     }
-    
+
+    //hitung jumlah dan sisa pembayaran
+    public void hitung() {
+        jumlahPesanan = ukuranS + ukuranM + ukuranL + ukuranXl;
+        sisaPembayaran = Math.max(totalHarga + biayaTambahan - dp, 0);
+        statusPembayaran = sisaPembayaran == 0 ? "lunas" : "dp";
+    }
+
+    //Tambah (stored procedure), dipanggil dari modelTransaksi
+    public void tambah(Connection conn) throws SQLException {
+        String sql = "{CALL sp_tambah_pesanan(?,?,?,?,?,?,?,?,?,?,?,?,?,?,"
+                + "?,?,?,?,?,?,?,?,?,?,?,?,?,?)}";
+        CallableStatement cs = conn.prepareCall(sql);
+        Object[] data = {idPesanan, noPesanan, idPengguna, idProfil, namaPelanggan, noWhatsapp,
+            item, kain, model, warna, request, ukuranS, ukuranM, ukuranL, ukuranXl, jumlahPesanan,
+            totalHarga, biayaTambahan, dp, sisaPembayaran, tunai, kembalian, tanggalPesan, deadline,
+            statusPesanan, statusPembayaran, tanggalSelesai, tanggalLunas};
+
+        for (int i = 0; i < data.length; i++) {
+            cs.setObject(i + 1, data[i]);
+        }
+        cs.execute();
+    }
+
+    //ubah, sisa pembayaran dihitung ulang dari riwayat pembayaran
+    public boolean ubah() {
+        jumlahPesanan = ukuranS + ukuranM + ukuranL + ukuranXl;
+        String sql = "UPDATE pesanan SET nama_pelanggan = ?, no_whatsapp = ?, item = ?, kain = ?, "
+                + "model = ?, warna = ?, request = ?, ukuran_s = ?, ukuran_m = ?, ukuran_l = ?, "
+                + "ukuran_xl = ?, jumlah_pesanan = ?, total_harga = ?, biaya_tambahan = ?, "
+                + "deadline = ?, status_pesanan = ?, "
+                + "tanggal_selesai = IF(? = 'selesai', IFNULL(tanggal_selesai, CURDATE()), NULL), "
+                + "sisa_pembayaran = GREATEST(IFNULL(total_harga,0) + IFNULL(biaya_tambahan,0) - "
+                + "(SELECT IFNULL(SUM(b.jumlah_bayar),0) FROM pembayaran_pesanan b "
+                + "WHERE b.id_pesanan = pesanan.id_pesanan), 0), "
+                + "status_pembayaran = IF(sisa_pembayaran = 0, 'lunas', 'dp'), "
+                + "tanggal_lunas = IF(sisa_pembayaran = 0, IFNULL(tanggal_lunas, CURDATE()), NULL) "
+                + "WHERE id_pesanan = ?";
+
+        try {
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            Object[] data = {namaPelanggan, noWhatsapp, item, kain, model, warna, request,
+                ukuranS, ukuranM, ukuranL, ukuranXl, jumlahPesanan, totalHarga, biayaTambahan,
+                deadline, statusPesanan, statusPesanan, idPesanan};
+
+            for (int i = 0; i < data.length; i++) {
+                ps.setObject(i + 1, data[i]);
+            }
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Gagal mengubah pesanan: " + e.getMessage());
+            return false;
+        }
+    }
+
+    //untuk menampilkan, status: "" / "proses" / "selesai"
+    public List<modelPesanan> tampilsemua(String status, String keyword) {
+        List<Object> data = new ArrayList<>();
+        String sql = "SELECT * FROM pesanan WHERE 1=1";
+
+        if (!status.isEmpty()) {
+            sql += " AND status_pesanan = ?";
+            data.add(status);
+        }
+
+        String cari = keyword.trim();
+        if (cari.toUpperCase().startsWith("PS-")) {
+            //unique index
+            sql += " AND no_pesanan LIKE ?";
+            data.add(cari + "%");
+        } else {
+            //multi column fulltext, boolean mode
+            String kunci = "";
+            for (String kata : cari.split("[^\\p{L}\\p{N}]+")) {
+                if (!kata.isEmpty()) {
+                    kunci += "+" + kata + "* ";
+                }
+            }
+            if (!kunci.isEmpty()) {
+                sql += " AND MATCH(nama_pelanggan, no_pesanan) AGAINST (? IN BOOLEAN MODE)";
+                data.add(kunci.trim());
+            }
+        }
+
+        return ambilData(sql + " ORDER BY deadline ASC", data.toArray());
+    }
+
+    //untuk edit, bayar, dan lihat detail
+    public modelPesanan cariId(String id) {
+        List<modelPesanan> daftar = ambilData("SELECT * FROM pesanan WHERE id_pesanan = ?", id);
+        return daftar.isEmpty() ? null : daftar.get(0);
+    }
+
+    private List<modelPesanan> ambilData(String sql, Object... data) {
+        List<modelPesanan> daftar = new ArrayList<>();
+
+        try {
+            Connection conn = koneksi.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            for (int i = 0; i < data.length; i++) {
+                ps.setObject(i + 1, data[i]);
+            }
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                modelPesanan pesanan = new modelPesanan(
+                        rs.getString("id_pesanan"),
+                        rs.getString("no_pesanan"),
+                        rs.getString("id_pengguna"),
+                        rs.getString("id_profil"),
+                        rs.getString("nama_pelanggan"),
+                        rs.getString("no_whatsapp"),
+                        rs.getString("item"),
+                        rs.getString("kain"),
+                        rs.getString("model"),
+                        rs.getString("warna"),
+                        rs.getString("request"),
+                        rs.getInt("ukuran_s"),
+                        rs.getInt("ukuran_m"),
+                        rs.getInt("ukuran_l"),
+                        rs.getInt("ukuran_xl"),
+                        rs.getInt("jumlah_pesanan"),
+                        rs.getInt("total_harga"),
+                        rs.getInt("biaya_tambahan"),
+                        rs.getInt("dp"),
+                        rs.getInt("sisa_pembayaran"),
+                        rs.getInt("tunai"),
+                        rs.getInt("kembalian"),
+                        rs.getDate("tanggal_pesan"),
+                        rs.getDate("deadline"),
+                        rs.getString("status_pesanan"),
+                        rs.getString("status_pembayaran"),
+                        rs.getDate("tanggal_selesai"),
+                        rs.getDate("tanggal_lunas")
+                );
+
+                daftar.add(pesanan);
+            }
+        } catch (SQLException e) {
+            System.out.println("Gagal menampilkan pesanan: " + e.getMessage());
+        }
+
+        return daftar;
+    }
 }
