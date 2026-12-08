@@ -3,17 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
-
-import com.formdev.flatlaf.FlatClientProperties;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
-import javax.swing.JPanel;
-
+import komponen.komponenCustom;
 /**
  *
  * @author Sirdzat
@@ -25,88 +15,15 @@ public class panelProfil extends javax.swing.JPanel {
      */
     public panelProfil() {
         initComponents();
-        tnama.putClientProperty(
-            FlatClientProperties.STYLE, "arc: 20"
-        );
-        palamat.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        ttelpon.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tcatat.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        btnlogo.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        btnsimpan.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        panelLengkungGaris(palamat);
-        panelLengkungGaris(pnlLogo);
-        panelLengkungGaris(pnlNama);
+        komponenCustom.lengkungKomponen(tnama);
+        komponenCustom.lengkungScrollPane(tcatat);
+        komponenCustom.lengkungKomponen(ttelpon);
+        komponenCustom.lengkungButton(btnlogo);
+        komponenCustom.lengkungButton(btnsimpan);
+        komponenCustom.panelLengkungGaris(pnlLogo);
+        komponenCustom.panelLengkungGaris(pnlNama);
+        komponenCustom.panelLengkungGaris(palamat);
     }
-    void panelLengkung(JPanel p) {
-        p.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-
-                g2.setRenderingHint(
-                    RenderingHints.KEY_ANTIALIASING,
-                    RenderingHints.VALUE_ANTIALIAS_ON
-                );
-
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(0, 0, c.getWidth(), c.getHeight(), 20, 20);
-
-                g2.dispose();
-
-                super.paint(g, c);
-            }
-        });
-
-        p.setOpaque(false);
-        p.repaint();
-    }
-    
-    void panelLengkungGaris(JPanel p) {
-        p.setOpaque(false);
-
-        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
-
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-
-                int arc = 20;
-
-                // Background panel
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                // Garis border panel
-                g2.setColor(new Color(210, 185, 195));
-                g2.setStroke(new BasicStroke(1.2f));
-
-                g2.drawRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                g2.dispose();
-            }
-        });
-
-        p.repaint();
-    }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
