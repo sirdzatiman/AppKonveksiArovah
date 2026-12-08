@@ -3,21 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
-import com.formdev.flatlaf.FlatClientProperties;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
-import javax.swing.JPanel;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.modelPengeluaran;
 import model.session;
-
+import komponen.komponenCustom;
 
 /**
  *
@@ -30,98 +21,21 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
      */
     public panelPengeluaran1() {
         initComponents();
-  
-        // Melengkungkan JTextField
-        tJumlah.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-        tJenis.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-        tTotal.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-
-        // Melengkungkan JComboBox dan JScrollPane
-        jJumlah.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-        cSatuan.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-
-        // Melengkungkan JButton
-        btnHapus.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-        btnSimpan.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-
-        panelLengkungGaris(pnlJenis);
+        komponenCustom.lengkungKomponen(tJumlah);
+        komponenCustom.lengkungKomponen(tJenis);
+        komponenCustom.lengkungKomponen(tTotal);
+        komponenCustom.lengkungScrollPane(jJumlah);
+        komponenCustom.lengkungComboBox(cSatuan);
+        komponenCustom.lengkungButton(btnHapus);
+        komponenCustom.lengkungButton(btnSimpan);
+        komponenCustom.panelLengkungGaris(pnlJenis);
         loadTable();
         bersihkan();
         
     }
-
     String idTerpilih = null;
     String penggunaTerpilih = null;
-    java.sql.Date tanggalTerpilih = null;
-    void panelLengkung(JPanel p) {
-        p.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-
-                g2.setRenderingHint(
-                    RenderingHints.KEY_ANTIALIASING,
-                    RenderingHints.VALUE_ANTIALIAS_ON
-                );
-
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(0, 0, c.getWidth(), c.getHeight(), 20, 20);
-
-                g2.dispose();
-
-                super.paint(g, c);
-            }
-        });
-
-        p.setOpaque(false);
-        p.repaint();
-    }
-    
-    void panelLengkungGaris(JPanel p) {
-        p.setOpaque(false);
-
-        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
-
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-
-                int arc = 20;
-
-                // Background panel
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                // Garis border panel
-                g2.setColor(new Color(210, 185, 195));
-                g2.setStroke(new BasicStroke(1.2f));
-
-                g2.drawRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                g2.dispose();
-            }
-        });
-
-        p.repaint();
-    }
+    java.sql.Date tanggalTerpilih = null;    
    void loadTable() {
         DefaultTableModel tabel = new DefaultTableModel() {
             @Override
@@ -271,6 +185,8 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         tTotal.setText("RP.560.000");
         tTotal.addActionListener(this::tTotalActionPerformed);
 
+        jJumlah.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+
         tKebutuhan.setColumns(20);
         tKebutuhan.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
         tKebutuhan.setRows(5);
@@ -287,21 +203,22 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlJenisLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel21)
-                            .addComponent(jLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(104, 104, 104))
+                            .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(27, 27, 27))
                     .addGroup(pnlJenisLayout.createSequentialGroup()
                         .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(pnlJenisLayout.createSequentialGroup()
                                 .addComponent(tJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(cSatuan, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(tJenis, javax.swing.GroupLayout.PREFERRED_SIZE, 298, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(jJumlah, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(tTotal, javax.swing.GroupLayout.Alignment.LEADING)))
+                                .addComponent(jLabel22, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(tTotal, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jJumlah, javax.swing.GroupLayout.Alignment.LEADING))
+                            .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(jLabel19, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(tJenis, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 298, Short.MAX_VALUE)))
                         .addGap(25, 25, 25))))
         );
         pnlJenisLayout.setVerticalGroup(
@@ -337,6 +254,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         btnHapus.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnHapus.setForeground(new java.awt.Color(223, 82, 127));
         btnHapus.setText("Hapus");
+        btnHapus.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnHapus.setPreferredSize(new java.awt.Dimension(91, 50));
         btnHapus.addActionListener(this::btnHapusActionPerformed);
 
@@ -344,12 +262,14 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         btnSimpan.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnSimpan.setForeground(new java.awt.Color(255, 255, 255));
         btnSimpan.setText("Simpan Pengeluaran");
+        btnSimpan.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnSimpan.setPreferredSize(new java.awt.Dimension(188, 50));
         btnSimpan.addActionListener(this::btnSimpanActionPerformed);
 
         btnBatal1.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnBatal1.setForeground(new java.awt.Color(223, 82, 127));
         btnBatal1.setText("Batal");
+        btnBatal1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBatal1.setPreferredSize(new java.awt.Dimension(91, 50));
         btnBatal1.addActionListener(this::btnBatal1ActionPerformed);
 
@@ -396,7 +316,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 524, Short.MAX_VALUE)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
 
         jPanel2.add(jPanel3, java.awt.BorderLayout.LINE_END);
