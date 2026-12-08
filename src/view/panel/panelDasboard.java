@@ -3,15 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
-import javax.swing.JPanel;
-import javax.swing.JComponent;
-import javax.swing.BorderFactory;
-import model.modelDasboard;
+import komponen.komponenCustom;
 /**
  *
  * @author Sirdzat
@@ -23,58 +15,10 @@ public class panelDasboard extends javax.swing.JPanel {
      */
     public panelDasboard() {
         initComponents();
-        
-        panelLengkungGaris(jPanel4);
-        panelLengkungGaris(jPanel7);
-        panelLengkungGaris(jPanel8);
-        panelLengkungGaris(jPanel6);
-        
-        
-    }
-    
-    
-    void panelLengkungGaris(JPanel p) {
-        p.setOpaque(false);
-
-        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
-
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-
-                int arc = 20;
-
-                // Background panel
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                // Garis border panel
-                g2.setColor(new Color(210, 185, 195));
-                g2.setStroke(new BasicStroke(1.2f));
-
-                g2.drawRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                g2.dispose();
-            }
-        });
-
-        p.repaint();
+        komponenCustom.panelLengkungGaris(jPanel4);
+        komponenCustom.panelLengkungGaris(jPanel7);
+        komponenCustom.panelLengkungGaris(jPanel8);
+        komponenCustom.panelLengkungGaris(jPanel6);  
     }
 
     /**
