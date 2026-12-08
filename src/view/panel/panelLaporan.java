@@ -4,99 +4,183 @@
  */
 package view.panel;
 
+import com.formdev.flatlaf.FlatClientProperties;
+import java.awt.BasicStroke;
+import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
-import javax.swing.JPanel;
-import javax.swing.JComponent;
+import java.text.NumberFormat;
+import java.time.LocalDate;
+import java.util.Locale;
 import javax.swing.BorderFactory;
-import com.formdev.flatlaf.FlatClientProperties;
-import java.awt.BasicStroke;
-import java.awt.Color;
+import javax.swing.JComponent;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import model.modelLaporan;
 
 /**
  *
  * @author Sirdzat
  */
-public class panelLaporan extends javax.swing.JPanel {
+  
 
-    /**
-     * Creates new form panelLaporan
-     */
+    public class panelLaporan extends javax.swing.JPanel {
+        private final modelLaporan model = new modelLaporan();
+
+        // panel tabel buatanmu
+        private final tabelPemasukan viewPemasukan = new tabelPemasukan();
+        private final tabelPengeluaran viewPengeluaran = new tabelPengeluaran();
+
+        private static final String KARTU_PEMASUKAN = "pemasukan";
+        private static final String KARTU_PENGELUARAN = "pengeluaran";
+
+    
+        /**
+         * Creates new form panelLaporan
+         */
+      
     public panelLaporan() {
         initComponents();
-        // Melengkungkan JComboBox
-        jComboBox1.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
 
-        jComboBox2.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
+        // Melengkungkan JComboBox
+        cBulan.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
+        cJenis.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
 
         // Melengkungkan JTextField
-        jTextField2.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
+        tTahun.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
 
         // Melengkungkan JButton
-        jButton1.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
+        jButton1.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
+        jButton2.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
 
-        jButton2.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
-
-        // Melengkungkan JPanel
+        // Melengkungkan JPanel (kartu ringkasan + panel putih bawah)
         panelLengkung(pnlPemasukan);
         panelLengkung(pnlPengeluaran);
         panelLengkung(pnlLabaBersih);
         panelLengkung(jPanel12);
+
+        siapkanPanelTabel();
+        siapkanFilter();
+        tampilLaporan();
     }
 
     void panelLengkung(JPanel p) {
         p.setOpaque(false);
-
         p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
         p.setUI(new javax.swing.plaf.PanelUI() {
             @Override
             public void paint(Graphics g, JComponent c) {
                 Graphics2D g2 = (Graphics2D) g.create();
-
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON);
 
                 int arc = 20;
 
                 // Background panel
                 g2.setColor(c.getBackground());
-                g2.fillRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
+                g2.fillRoundRect(0, 0, c.getWidth() - 1, c.getHeight() - 1, arc, arc);
 
                 // Garis border panel
                 g2.setColor(new Color(210, 185, 195));
                 g2.setStroke(new BasicStroke(1.2f));
-
-                g2.drawRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
+                g2.drawRoundRect(0, 0, c.getWidth() - 1, c.getHeight() - 1, arc, arc);
 
                 g2.dispose();
             }
         });
 
         p.repaint();
+    }
+
+    // ================= PANEL TABEL =================
+    private void siapkanPanelTabel() {
+        // jPanel8 sudah ber-CardLayout dari Design, jadi cukup tambahkan
+        jPanel8.add(viewPemasukan, KARTU_PEMASUKAN);
+        jPanel8.add(viewPengeluaran, KARTU_PENGELUARAN);
+    }
+
+    // ================= FILTER =================
+    private void siapkanFilter() {
+        cBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+            "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+            "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        }));
+        cJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+            "Pemasukan", "Pengeluaran"
+        }));
+
+        LocalDate sekarang = LocalDate.now();
+        cBulan.setSelectedIndex(sekarang.getMonthValue() - 1);
+        tTahun.setText(String.valueOf(sekarang.getYear()));
+
+        cBulan.addActionListener(e -> tampilLaporan());
+        cJenis.addActionListener(e -> tampilLaporan());
+
+        // tahun: hanya angka, maksimal 4 digit
+        tTahun.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyTyped(java.awt.event.KeyEvent e) {
+                if (!Character.isDigit(e.getKeyChar()) || tTahun.getText().length() >= 4) {
+                    e.consume();
+                }
+            }
+        });
+
+        // tahun: refresh otomatis saat sudah 4 digit
+        tTahun.getDocument().addDocumentListener(new DocumentListener() {
+            @Override public void insertUpdate(DocumentEvent e) { cekTahun(); }
+            @Override public void removeUpdate(DocumentEvent e) { cekTahun(); }
+            @Override public void changedUpdate(DocumentEvent e) { cekTahun(); }
+
+            private void cekTahun() {
+                if (tTahun.getText().length() == 4) {
+                    SwingUtilities.invokeLater(() -> tampilLaporan());
+                }
+            }
+        });
+    }
+
+    // ================= TAMPIL LAPORAN =================
+    private void tampilLaporan() {
+        String teksTahun = tTahun.getText().trim();
+        if (teksTahun.length() != 4) {
+            return;
+        }
+
+        int bulan = cBulan.getSelectedIndex() + 1;
+        int tahun = Integer.parseInt(teksTahun);
+
+        // kartu ringkasan
+        if (!model.tampilRingkasan(bulan, tahun)) {
+            JOptionPane.showMessageDialog(this, "Gagal mengambil ringkasan laporan");
+            return;
+        }
+        lblTotalPemasukan.setText(rupiah(model.getTotalPemasukan()));
+        lblTotalPengeluaran.setText(rupiah(model.getTotalPengeluaran()));
+        lblLabaBersih.setText(rupiah(model.getLaba()));
+
+        // pilih panel tabel sesuai jenis, lalu isi datanya
+        CardLayout cl = (CardLayout) jPanel8.getLayout();
+        if (cJenis.getSelectedItem().toString().equals("Pemasukan")) {
+            jLabel1.setText("Pemasukan");
+            viewPemasukan.tampilData(bulan, tahun);
+            cl.show(jPanel8, KARTU_PEMASUKAN);
+        } else {
+            jLabel1.setText("Pengeluaran");
+            viewPengeluaran.tampilData(bulan, tahun);
+            cl.show(jPanel8, KARTU_PENGELUARAN);
+        }
+    }
+
+    private String rupiah(long nominal) {
+        NumberFormat nf = NumberFormat.getInstance(new Locale("id", "ID"));
+        return "Rp " + nf.format(nominal);
     }
 
     /**
@@ -114,21 +198,21 @@ public class panelLaporan extends javax.swing.JPanel {
         panelKonten = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jTextField2 = new javax.swing.JTextField();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        cBulan = new javax.swing.JComboBox<>();
+        tTahun = new javax.swing.JTextField();
+        cJenis = new javax.swing.JComboBox<>();
         jPanel4 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         pnlPemasukan = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
+        lblTotalPemasukan = new javax.swing.JLabel();
         pnlPengeluaran = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
+        lblTotalPengeluaran = new javax.swing.JLabel();
         pnlLabaBersih = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
+        lblLabaBersih = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
         jPanel12 = new javax.swing.JPanel();
@@ -183,18 +267,18 @@ public class panelLaporan extends javax.swing.JPanel {
         jPanel2.setPreferredSize(new java.awt.Dimension(914, 43));
         jPanel2.setLayout(new java.awt.GridLayout(1, 1, 20, 20));
 
-        jComboBox1.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel2.add(jComboBox1);
+        cBulan.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        cBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jPanel2.add(cBulan);
 
-        jTextField2.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
-        jTextField2.setText("jTextField2");
-        jTextField2.addActionListener(this::jTextField2ActionPerformed);
-        jPanel2.add(jTextField2);
+        tTahun.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        tTahun.setText("jTextField2");
+        tTahun.addActionListener(this::tTahunActionPerformed);
+        jPanel2.add(tTahun);
 
-        jComboBox2.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel2.add(jComboBox2);
+        cJenis.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        cJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jPanel2.add(cJenis);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
 
@@ -216,9 +300,9 @@ public class panelLaporan extends javax.swing.JPanel {
         jLabel2.setForeground(new java.awt.Color(6, 140, 63));
         jLabel2.setText("Total Pemasukan");
 
-        jLabel5.setFont(new java.awt.Font("Poppins", 1, 32)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(6, 140, 63));
-        jLabel5.setText("Rp 0");
+        lblTotalPemasukan.setFont(new java.awt.Font("Poppins", 1, 32)); // NOI18N
+        lblTotalPemasukan.setForeground(new java.awt.Color(6, 140, 63));
+        lblTotalPemasukan.setText("Rp 0");
 
         javax.swing.GroupLayout pnlPemasukanLayout = new javax.swing.GroupLayout(pnlPemasukan);
         pnlPemasukan.setLayout(pnlPemasukanLayout);
@@ -227,7 +311,7 @@ public class panelLaporan extends javax.swing.JPanel {
             .addGroup(pnlPemasukanLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addGroup(pnlPemasukanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel5)
+                    .addComponent(lblTotalPemasukan)
                     .addComponent(jLabel2))
                 .addContainerGap(149, Short.MAX_VALUE))
         );
@@ -237,7 +321,7 @@ public class panelLaporan extends javax.swing.JPanel {
                 .addGap(21, 21, 21)
                 .addComponent(jLabel2)
                 .addGap(42, 42, 42)
-                .addComponent(jLabel5)
+                .addComponent(lblTotalPemasukan)
                 .addContainerGap(78, Short.MAX_VALUE))
         );
 
@@ -249,9 +333,9 @@ public class panelLaporan extends javax.swing.JPanel {
         jLabel3.setForeground(new java.awt.Color(237, 14, 42));
         jLabel3.setText("Total Pengeluaran");
 
-        jLabel6.setFont(new java.awt.Font("Poppins", 1, 32)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(238, 62, 87));
-        jLabel6.setText("Rp 0");
+        lblTotalPengeluaran.setFont(new java.awt.Font("Poppins", 1, 32)); // NOI18N
+        lblTotalPengeluaran.setForeground(new java.awt.Color(238, 62, 87));
+        lblTotalPengeluaran.setText("Rp 0");
 
         javax.swing.GroupLayout pnlPengeluaranLayout = new javax.swing.GroupLayout(pnlPengeluaran);
         pnlPengeluaran.setLayout(pnlPengeluaranLayout);
@@ -260,7 +344,7 @@ public class panelLaporan extends javax.swing.JPanel {
             .addGroup(pnlPengeluaranLayout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addGroup(pnlPengeluaranLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
+                    .addComponent(lblTotalPengeluaran)
                     .addComponent(jLabel3))
                 .addContainerGap(145, Short.MAX_VALUE))
         );
@@ -270,7 +354,7 @@ public class panelLaporan extends javax.swing.JPanel {
                 .addGap(20, 20, 20)
                 .addComponent(jLabel3)
                 .addGap(42, 42, 42)
-                .addComponent(jLabel6)
+                .addComponent(lblTotalPengeluaran)
                 .addContainerGap(79, Short.MAX_VALUE))
         );
 
@@ -282,9 +366,9 @@ public class panelLaporan extends javax.swing.JPanel {
         jLabel4.setForeground(new java.awt.Color(58, 21, 252));
         jLabel4.setText("Laba Bersih");
 
-        jLabel7.setFont(new java.awt.Font("Poppins", 1, 32)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(58, 21, 252));
-        jLabel7.setText("Rp 0");
+        lblLabaBersih.setFont(new java.awt.Font("Poppins", 1, 32)); // NOI18N
+        lblLabaBersih.setForeground(new java.awt.Color(58, 21, 252));
+        lblLabaBersih.setText("Rp 0");
 
         javax.swing.GroupLayout pnlLabaBersihLayout = new javax.swing.GroupLayout(pnlLabaBersih);
         pnlLabaBersih.setLayout(pnlLabaBersihLayout);
@@ -293,7 +377,7 @@ public class panelLaporan extends javax.swing.JPanel {
             .addGroup(pnlLabaBersihLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addGroup(pnlLabaBersihLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel7)
+                    .addComponent(lblLabaBersih)
                     .addComponent(jLabel4))
                 .addContainerGap(191, Short.MAX_VALUE))
         );
@@ -303,7 +387,7 @@ public class panelLaporan extends javax.swing.JPanel {
                 .addGap(22, 22, 22)
                 .addComponent(jLabel4)
                 .addGap(42, 42, 42)
-                .addComponent(jLabel7)
+                .addComponent(lblLabaBersih)
                 .addContainerGap(77, Short.MAX_VALUE))
         );
 
@@ -393,9 +477,9 @@ public class panelLaporan extends javax.swing.JPanel {
         add(panelKonten, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
+    private void tTahunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tTahunActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
+    }//GEN-LAST:event_tTahunActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
@@ -403,17 +487,14 @@ public class panelLaporan extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> cBulan;
+    private javax.swing.JComboBox<String> cJenis;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel13;
@@ -425,13 +506,16 @@ public class panelLaporan extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JTextField jTextField2;
     private javax.swing.JLabel lblJudul;
+    private javax.swing.JLabel lblLabaBersih;
     private javax.swing.JLabel lblSubJudul;
+    private javax.swing.JLabel lblTotalPemasukan;
+    private javax.swing.JLabel lblTotalPengeluaran;
     private javax.swing.JPanel panelHeader;
     private javax.swing.JPanel panelKonten;
     private javax.swing.JPanel pnlLabaBersih;
     private javax.swing.JPanel pnlPemasukan;
     private javax.swing.JPanel pnlPengeluaran;
+    private javax.swing.JTextField tTahun;
     // End of variables declaration//GEN-END:variables
 }

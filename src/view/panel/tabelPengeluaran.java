@@ -3,19 +3,45 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
-
+import java.text.NumberFormat;
+import java.util.List;
+import java.util.Locale;
+import javax.swing.table.DefaultTableModel;
+import model.modelLaporan;
 /**
  *
  * @author Sirdzat
  */
 public class tabelPengeluaran extends javax.swing.JPanel {
-
+    private final modelLaporan model = new modelLaporan();
     /**
      * Creates new form tabelPengeluaran
      */
     public tabelPengeluaran() {
         initComponents();
     }
+    
+    public void tampilData(int bulan, int tahun) {
+    DefaultTableModel tm = new DefaultTableModel(new String[]{
+        "Tanggal", "Jenis Kain", "Jumlah", "Satuan",
+        "Kebutuhan Lain", "Total Harga"
+    }, 0) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+
+    NumberFormat nf = NumberFormat.getInstance(new Locale("id", "ID"));
+    List<Object[]> data = model.tabelPengeluaran(bulan, tahun);
+    for (Object[] baris : data) {
+        if (baris[5] != null) {
+            baris[5] = "Rp " + nf.format(((Number) baris[5]).longValue());
+        }
+        tm.addRow(baris);
+    }
+    tblPengeluaran.setModel(tm);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -27,11 +53,11 @@ public class tabelPengeluaran extends javax.swing.JPanel {
     private void initComponents() {
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblPengeluaran = new javax.swing.JTable();
 
         setLayout(new java.awt.BorderLayout());
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblPengeluaran.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -42,7 +68,7 @@ public class tabelPengeluaran extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblPengeluaran);
 
         add(jScrollPane1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
@@ -50,6 +76,8 @@ public class tabelPengeluaran extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tblPengeluaran;
     // End of variables declaration//GEN-END:variables
+
+    
 }
