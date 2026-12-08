@@ -3,20 +3,31 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
-import java.sql.*;
-import java.util.*;
 import config.koneksi;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.sql.ResultSet;
+import java.sql.Date;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 /**
  *
  * @author NADIRA
  */
 public class modelPengeluaran {
-    private String idPengeluaran, idPengguna, tanggal, jenisKain, jumlah, satuan, kebutuhanLain, totalHarga;
+    private String idPengeluaran, idPengguna;
+    private Date tanggal;
+    private String jenisKain;
+    private double jumlah;
+    private String satuan, kebutuhanLain;
+    private int totalHarga;
 
     public modelPengeluaran() {
     }
 
-    public modelPengeluaran(String idPengeluaran, String idPengguna, String tanggal, String jenisKain, String jumlah, String satuan, String kebutuhanLain, String totalHarga) {
+    public modelPengeluaran(String idPengeluaran, String idPengguna, Date tanggal, String jenisKain, double jumlah, String satuan, String kebutuhanLain, int totalHarga) {
         this.idPengeluaran = idPengeluaran;
         this.idPengguna = idPengguna;
         this.tanggal = tanggal;
@@ -31,11 +42,8 @@ public class modelPengeluaran {
         return idPengeluaran;
     }
 
-   public void setIdPengeluaran() {
-    this.idPengeluaran = UUID.randomUUID().toString();
-   }
-   public void setIdPengeluaran(String idPengeluaran) {
-        this.idPengeluaran = idPengeluaran;
+    public void setIdPengeluaran() {
+        this.idPengeluaran = UUID.randomUUID().toString();
     }
 
     public String getIdPengguna() {
@@ -46,11 +54,11 @@ public class modelPengeluaran {
         this.idPengguna = idPengguna;
     }
 
-    public String getTanggal() {
+    public Date getTanggal() {
         return tanggal;
     }
 
-    public void setTanggal(String tanggal) {
+    public void setTanggal(Date tanggal) {
         this.tanggal = tanggal;
     }
 
@@ -62,11 +70,11 @@ public class modelPengeluaran {
         this.jenisKain = jenisKain;
     }
 
-    public String getJumlah() {
+    public double getJumlah() {
         return jumlah;
     }
 
-    public void setJumlah(String jumlah) {
+    public void setJumlah(double jumlah) {
         this.jumlah = jumlah;
     }
 
@@ -86,86 +94,69 @@ public class modelPengeluaran {
         this.kebutuhanLain = kebutuhanLain;
     }
 
-    public String getTotalHarga() {
+    public int getTotalHarga() {
         return totalHarga;
     }
 
-    public void setTotalHarga(String totalHarga) {
+    public void setTotalHarga(int totalHarga) {
         this.totalHarga = totalHarga;
     }
 
-    // INSERT DATA PENGELUARAN
- public boolean tambah(){
+    public boolean tambah() {
         String sql = "INSERT INTO pengeluaran "
-                + "(id_pengeluaran, id_pengguna, tanggal, jenis_kain, jumlah, satuan, kebutuhan_lain, total_harga) "
-                + "VALUES (?,?,?,?,?,?,?,?)";
-          if (idPengeluaran == null || idPengeluaran.isEmpty()) {
-         idPengeluaran = UUID.randomUUID().toString();
-     }
+                + "(id_pengguna, tanggal, jenis_kain, jumlah, satuan, kebutuhan_lain, total_harga, id_pengeluaran) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        return simpan(sql);
+    }
 
-        try{
+    //ubah
+    public boolean ubah() {
+        String sql = "UPDATE pengeluaran SET id_pengguna = ?, tanggal = ?, jenis_kain = ?, "
+                + "jumlah = ?, satuan = ?, kebutuhan_lain = ?, total_harga = ? "
+                + "WHERE id_pengeluaran = ?";
+        return simpan(sql);
+    }
+
+    private boolean simpan(String sql) {
+        try {
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
 
-            ps.setString(1, idPengeluaran);
-            ps.setString(2, idPengguna);
-            ps.setString(3, tanggal);
-            ps.setString(4, jenisKain);
-            ps.setString(5, jumlah);
-            ps.setString(6, satuan);
-            ps.setString(7, kebutuhanLain);
-            ps.setString(8, totalHarga);
+            ps.setString(1, idPengguna);
+            ps.setDate(2, tanggal);
+            ps.setString(3, jenisKain);
+            ps.setDouble(4, jumlah);
+            ps.setString(5, satuan == null || satuan.isEmpty() ? null : satuan);
+            ps.setString(6, kebutuhanLain);
+            ps.setInt(7, totalHarga);
+            ps.setString(8, idPengeluaran);
 
             return ps.executeUpdate() > 0;
-
         } catch (SQLException e) {
             System.out.println("Gagal menyimpan pengeluaran: " + e.getMessage());
             return false;
         }
     }
-     public boolean hapus(){
+
+    //Hapus
+    public boolean hapus() {
         String sql = "DELETE FROM pengeluaran WHERE id_pengeluaran = ?";
 
-        try{
+        try {
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
 
             ps.setString(1, idPengeluaran);
 
             return ps.executeUpdate() > 0;
-
         } catch (SQLException e) {
             System.out.println("Gagal menghapus pengeluaran: " + e.getMessage());
             return false;
         }
-     }
-         // UPDATE DATA PENGELUARAN
-    public boolean ubah(){
-        String sql = "UPDATE pengeluaran SET "
-                + "jenis_kain = ?, jumlah = ?, satuan = ?, kebutuhan_lain = ?, total_harga = ? "
-                + "WHERE id_pengeluaran = ?";
-
-        try{
-            Connection conn = koneksi.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
-
-            ps.setString(1, jenisKain);
-            ps.setString(2, jumlah);
-            ps.setString(3, satuan);
-            ps.setString(4, kebutuhanLain);
-            ps.setString(5, totalHarga);
-            ps.setString(6, idPengeluaran);
-
-            return ps.executeUpdate() > 0;
-
-        } catch (SQLException e) {
-            System.out.println("Gagal mengubah pengeluaran: " + e.getMessage());
-            return false;
-        }
     }
-    
-     // View
-   public List<modelPengeluaran> tampilSemua(){
+
+    //untuk menampilkan (view)
+    public List<modelPengeluaran> tampilSemua() {
         List<modelPengeluaran> daftar = new ArrayList<>();
 
         String sql = "SELECT * FROM v_pengeluaran ORDER BY tanggal DESC";
@@ -175,23 +166,24 @@ public class modelPengeluaran {
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
 
-            while (rs.next()){
+            while (rs.next()) {
                 modelPengeluaran pengeluaran = new modelPengeluaran(
-                rs.getString("id_pengeluaran"),
-                rs.getString("id_pengguna"),
-                rs.getString("tanggal"),
-                rs.getString("jenis_kain"),
-                rs.getString("jumlah"),
-                rs.getString("satuan"),
-                rs.getString("kebutuhan_lain"),
-                rs.getString("total_harga")
+                        rs.getString("id_pengeluaran"),
+                        rs.getString("id_pengguna"),
+                        rs.getDate("tanggal"),
+                        rs.getString("jenis_kain"),
+                        rs.getDouble("jumlah"),
+                        rs.getString("satuan"),
+                        rs.getString("kebutuhan_lain"),
+                        rs.getInt("total_harga")
                 );
 
                 daftar.add(pengeluaran);
             }
-        } catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println("Gagal menampilkan pengeluaran: " + e.getMessage());
         }
+
         return daftar;
     }
 }
