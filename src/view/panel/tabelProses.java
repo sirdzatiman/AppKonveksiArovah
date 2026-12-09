@@ -29,14 +29,14 @@ public class tabelProses extends javax.swing.JPanel {
         initComponents();
 
         // Melengkungkan JPanel
-        btnEdit.putClientProperty(
+        bEdit.putClientProperty(
                 FlatClientProperties.STYLE, "arc: 20"
         );
 
-        btnHapus.putClientProperty(
+        bSampah.putClientProperty(
                 FlatClientProperties.STYLE, "arc: 20"
         );
-        btnCetak.putClientProperty(
+        bCetak.putClientProperty(
                 FlatClientProperties.STYLE, "arc: 20"
         );
         panelLengkungGaris(pnlCari);
@@ -99,11 +99,13 @@ public class tabelProses extends javax.swing.JPanel {
         jPanel5 = new javax.swing.JPanel();
         pnlCari = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
-        btnEdit = new javax.swing.JButton();
-        btnHapus = new javax.swing.JButton();
-        btnCetak = new javax.swing.JButton();
+        tCari = new javax.swing.JTextField();
+        bEdit = new javax.swing.JButton();
+        bSampah = new javax.swing.JButton();
+        bCetak = new javax.swing.JButton();
         pnlUtama = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tProses = new javax.swing.JTable();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -119,11 +121,11 @@ public class tabelProses extends javax.swing.JPanel {
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/icn cari.png"))); // NOI18N
 
-        jTextField5.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
-        jTextField5.setText("Cari nama/no.pesanan");
-        jTextField5.setBorder(null);
-        jTextField5.setPreferredSize(new java.awt.Dimension(212, 27));
-        jTextField5.addActionListener(this::jTextField5jTextField1ActionPerformed);
+        tCari.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
+        tCari.setText("Cari nama/no.pesanan");
+        tCari.setBorder(null);
+        tCari.setPreferredSize(new java.awt.Dimension(212, 27));
+        tCari.addActionListener(this::tCarijTextField1ActionPerformed);
 
         javax.swing.GroupLayout pnlCariLayout = new javax.swing.GroupLayout(pnlCari);
         pnlCari.setLayout(pnlCariLayout);
@@ -132,31 +134,31 @@ public class tabelProses extends javax.swing.JPanel {
             .addGroup(pnlCariLayout.createSequentialGroup()
                 .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField5, javax.swing.GroupLayout.DEFAULT_SIZE, 327, Short.MAX_VALUE)
+                .addComponent(tCari, javax.swing.GroupLayout.DEFAULT_SIZE, 327, Short.MAX_VALUE)
                 .addContainerGap())
         );
         pnlCariLayout.setVerticalGroup(
             pnlCariLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jTextField5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(tCari, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
-        btnEdit.setBackground(new java.awt.Color(223, 82, 127));
-        btnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/icon pensil.png"))); // NOI18N
-        btnEdit.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnEdit.setPreferredSize(new java.awt.Dimension(61, 42));
+        bEdit.setBackground(new java.awt.Color(223, 82, 127));
+        bEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/icon pensil.png"))); // NOI18N
+        bEdit.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        bEdit.setPreferredSize(new java.awt.Dimension(61, 42));
 
-        btnHapus.setBackground(new java.awt.Color(223, 82, 127));
-        btnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/icon sampah.png"))); // NOI18N
-        btnHapus.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnHapus.setPreferredSize(new java.awt.Dimension(61, 42));
-        btnHapus.addActionListener(this::btnHapusActionPerformed);
+        bSampah.setBackground(new java.awt.Color(223, 82, 127));
+        bSampah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/icon sampah.png"))); // NOI18N
+        bSampah.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        bSampah.setPreferredSize(new java.awt.Dimension(61, 42));
+        bSampah.addActionListener(this::bSampahActionPerformed);
 
-        btnCetak.setBackground(new java.awt.Color(223, 82, 127));
-        btnCetak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/trolli.png"))); // NOI18N
-        btnCetak.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnCetak.setPreferredSize(new java.awt.Dimension(61, 42));
-        btnCetak.addActionListener(this::btnCetakActionPerformed);
+        bCetak.setBackground(new java.awt.Color(223, 82, 127));
+        bCetak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/trolli.png"))); // NOI18N
+        bCetak.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        bCetak.setPreferredSize(new java.awt.Dimension(61, 42));
+        bCetak.addActionListener(this::bCetakActionPerformed);
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -166,11 +168,11 @@ public class tabelProses extends javax.swing.JPanel {
                 .addGap(16, 16, 16)
                 .addComponent(pnlCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 128, Short.MAX_VALUE)
-                .addComponent(btnCetak, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(bCetak, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnEdit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(bEdit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(bSampah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15))
         );
         jPanel5Layout.setVerticalGroup(
@@ -178,11 +180,11 @@ public class tabelProses extends javax.swing.JPanel {
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(btnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bSampah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addComponent(pnlCari, javax.swing.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE)
-                        .addComponent(btnEdit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnCetak, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(bEdit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(bCetak, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap(11, Short.MAX_VALUE))
         );
 
@@ -191,18 +193,34 @@ public class tabelProses extends javax.swing.JPanel {
         pnlUtama.setBackground(new java.awt.Color(255, 255, 255));
         pnlUtama.setOpaque(false);
         pnlUtama.setLayout(new java.awt.BorderLayout());
+
+        tProses.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(tProses);
+
+        pnlUtama.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
         add(pnlUtama, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField5jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5jTextField1ActionPerformed
+    private void tCarijTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tCarijTextField1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField5jTextField1ActionPerformed
+    }//GEN-LAST:event_tCarijTextField1ActionPerformed
 
-    private void btnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakActionPerformed
+    private void bCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bCetakActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnCetakActionPerformed
+    }//GEN-LAST:event_bCetakActionPerformed
 
-    private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
+    private void bSampahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bSampahActionPerformed
         // TODO add your handling code here:
         Frame parent = (Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
 
@@ -211,16 +229,18 @@ public class tabelProses extends javax.swing.JPanel {
 
         popup.setLocationRelativeTo(parent);
         popup.setVisible(true);
-    }//GEN-LAST:event_btnHapusActionPerformed
+    }//GEN-LAST:event_bSampahActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCetak;
-    private javax.swing.JButton btnEdit;
-    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton bCetak;
+    private javax.swing.JButton bEdit;
+    private javax.swing.JButton bSampah;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JTextField jTextField5;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPanel pnlCari;
     private javax.swing.JPanel pnlUtama;
+    private javax.swing.JTextField tCari;
+    private javax.swing.JTable tProses;
     // End of variables declaration//GEN-END:variables
 }

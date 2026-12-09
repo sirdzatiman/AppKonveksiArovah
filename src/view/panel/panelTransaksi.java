@@ -10,9 +10,16 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
-import javax.swing.JPanel;
+import java.time.LocalDate;
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import model.modelPesanan;
+import model.modelProfilUsaha;
+import model.modelTransaksi;
+import model.session;
+import java.util.ArrayList;
+import java.util.List;
 
 
 /**
@@ -20,15 +27,20 @@ import javax.swing.JPanel;
  * @author Sirdzat
  */
 public class panelTransaksi extends javax.swing.JPanel {
+    private final String[] daftarUkuran = {"S", "M", "L", "XL"};
+    
+
 
     /**
      * Creates new form panelTransaksi
      */
     public panelTransaksi() {
         initComponents();
+        
+
         btnBatal.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        btnSampah.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        btnUkuran.putClientProperty(FlatClientProperties.STYLE, "arc:20");
+        bSampah.putClientProperty(FlatClientProperties.STYLE, "arc:20");
+        bTambahUkuran.putClientProperty(FlatClientProperties.STYLE, "arc:20");
         btnSimpan.putClientProperty(FlatClientProperties.STYLE, "arc:20");
         pnlRincian.putClientProperty(FlatClientProperties.STYLE, "arc:20");
         tBiaya.putClientProperty(FlatClientProperties.STYLE, "arc:20");
@@ -48,6 +60,7 @@ public class panelTransaksi extends javax.swing.JPanel {
         panelLengkungGaris(pnlTotal);
         panelLengkungGaris(jPanel5);
         
+        siapkanForm();
     }
 
     void panelLengkung(JPanel p) {
@@ -120,7 +133,217 @@ public class panelTransaksi extends javax.swing.JPanel {
         
         p.repaint();
     }
+    
+    private final List<JComboBox<String>> combo = new ArrayList<>();
+    private final List<JTextField> jumlah = new ArrayList<>();
+    private DocumentListener ketik;
 
+    private void siapkanForm() {
+        ketik = new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                hitung();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                hitung();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                hitung();
+            }
+        };
+
+        jPanel21.setLayout(new BoxLayout(jPanel21, BoxLayout.Y_AXIS));
+        jPanel22.setLayout(new BoxLayout(jPanel22, BoxLayout.Y_AXIS));
+        jScrollPane1.getVerticalScrollBar().setModel(jScrollPane2.getVerticalScrollBar().getModel());
+
+        tTotal.getDocument().addDocumentListener(ketik);
+        tDp.getDocument().addDocumentListener(ketik);
+        tBiaya.getDocument().addDocumentListener(ketik);
+        tSisa.setEditable(false);
+
+        kosongkan();
+    }
+
+    private void tambahBaris() {
+        JComboBox<String> c = new JComboBox<>(daftarUkuran);
+        JTextField t = new JTextField();
+        c.setFont(new java.awt.Font("Poppins", 0, 14));
+        t.setFont(new java.awt.Font("Poppins", 0, 14));
+        c.setSelectedIndex(Math.min(combo.size(), 3));
+        c.addActionListener(e -> hitung());
+        t.getDocument().addDocumentListener(ketik);
+
+        combo.add(c);
+        jumlah.add(t);
+        jPanel21.add(bungkus(c));
+        jPanel22.add(bungkus(t));
+        segarkan();
+    }
+
+    private JPanel bungkus(JComponent isi) {
+        JPanel p = new JPanel(new java.awt.BorderLayout());
+        p.setOpaque(false);
+        p.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
+        p.setPreferredSize(new java.awt.Dimension(100, 50));
+        p.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 50));
+        p.add(isi);
+        return p;
+    }
+
+    private void segarkan() {
+        jPanel21.revalidate();
+        jPanel22.revalidate();
+        jPanel21.repaint();
+        jPanel22.repaint();
+    }
+
+    private void tambahUkuran() {
+        if (combo.size() >= 4) {
+            pesan("Maksimal 4 baris ukuran");
+            return;
+        }
+        tambahBaris();
+        // gulir ke baris yang baru
+        SwingUtilities.invokeLater(() -> jScrollPane2.getVerticalScrollBar()
+                .setValue(jScrollPane2.getVerticalScrollBar().getMaximum()));
+        hitung();
+    }
+    
+
+    private void hapusUkuran() {
+        int akhir = combo.size() - 1;
+        if (akhir < 1) {
+            return; // minimal satu baris
+        }
+        jPanel21.remove(combo.remove(akhir).getParent());
+        jPanel22.remove(jumlah.remove(akhir).getParent());
+        segarkan();
+        hitung();
+    }
+    
+    private int angka(String isi) {
+        String s = isi.replaceAll("[^0-9]", "");
+        if (s.isEmpty()) {
+            return 0;
+        }
+        return (int) Math.min(Long.parseLong(s.substring(0, Math.min(s.length(), 10))), Integer.MAX_VALUE);
+    }
+
+    // menghitung jumlah pesanan dan sisa pembayaran
+    private void hitung() {
+        modelPesanan p = isiAngka();
+        jLabel7.setText(String.valueOf(p.getJumlahPesanan()));
+        tSisa.setText(String.valueOf(p.getSisaPembayaran()));
+    }
+    
+    private modelPesanan isiAngka() {
+        int[] total = new int[4]; // S, M, L, XL
+        for (int i = 0; i < combo.size(); i++) {
+            total[combo.get(i).getSelectedIndex()] += angka(jumlah.get(i).getText());
+        }
+
+        modelPesanan p = new modelPesanan();
+        p.setUkuranS(total[0]);
+        p.setUkuranM(total[1]);
+        p.setUkuranL(total[2]);
+        p.setUkuranXl(total[3]);
+        p.setTotalHarga(angka(tTotal.getText()));
+        p.setDp(angka(tDp.getText()));
+        p.setBiayaTambahan(angka(tBiaya.getText()));
+        p.hitung();
+        return p;
+    }
+
+    private void kosongkan() {
+        tambahBaris();
+    }
+
+    private void simpan() {
+        String nama = tNama.getText().trim();
+        String whatsapp = tWa.getText().trim();
+        String item = tItem.getText().trim();
+        String kain = tKain.getText().trim();
+        String warna = tWarna.getText().trim();
+
+        boolean ukuranLengkap = !jumlah.isEmpty();
+        for (JTextField f : jumlah) {
+            if (angka(f.getText()) == 0) {
+                ukuranLengkap = false;
+            }
+        }
+
+        String kosong = "";
+        if (nama.isEmpty()) kosong += "\n- Nama Pelanggan";
+        if (whatsapp.isEmpty()) kosong += "\n- No. WhatsApp";
+        if (item.isEmpty()) kosong += "\n- Item";
+        if (kain.isEmpty()) kosong += "\n- Kain";
+        if (warna.isEmpty()) kosong += "\n- Warna";
+        if (!ukuranLengkap) kosong += "\n- Rincian Ukuran & Jumlah";
+        if (jDedline.getDate() == null) kosong += "\n- Deadline";
+
+        if (!kosong.isEmpty()) {
+            pesan("Wajib diisi:" + kosong);
+            return;
+        }
+        if (!whatsapp.matches("[0-9]{8,15}")) {
+            pesan("No. WhatsApp harus 8-15 digit angka");
+            return;
+        }
+
+        modelPesanan p = isiAngka();
+        if (p.getTotalHarga() == 0 || p.getDp() > p.getTotalHarga() + p.getBiayaTambahan()) {
+            pesan("Periksa total pembayaran dan DP");
+            return;
+        }
+
+        java.sql.Date hariIni = java.sql.Date.valueOf(LocalDate.now());
+        java.sql.Date deadline = new java.sql.Date(jDedline.getDate().getTime());
+        if (deadline.toLocalDate().isBefore(LocalDate.now())) {
+            pesan("Deadline tidak boleh sebelum hari ini");
+            return;
+        }
+
+        modelProfilUsaha profil = new modelProfilUsaha().tampil();
+        if (profil == null || session.idPengguna == null) {
+            pesan("Login dulu dan pastikan data profil usaha ada");
+            return;
+        }
+
+        p.setIdPengguna(session.idPengguna);
+        p.setIdProfil(profil.getIdProfil());
+        p.setNamaPelanggan(nama);
+        p.setNoWhatsapp(whatsapp);
+        p.setItem(item);
+        p.setKain(kain);
+        p.setModel(tModel.getText().trim());
+        p.setWarna(warna);
+        p.setRequest(jTextArea2.getText().trim());
+        p.setTanggalPesan(hariIni);
+        p.setDeadline(deadline);
+        if (p.getSisaPembayaran() == 0) {
+            p.setTanggalLunas(hariIni);
+        }
+
+        modelTransaksi transaksi = new modelTransaksi();
+        transaksi.setIdPengguna(session.idPengguna);
+        transaksi.setTanggal(hariIni);
+
+        if (transaksi.simpanPesanan(p)) {
+            pesan("Pesanan " + p.getNoPesanan() + " berhasil disimpan");
+            kosongkan();
+        } else {
+            pesan("Pesanan gagal disimpan, cek pesan di Output NetBeans");
+        }
+    }
+
+    private void pesan(String isi) {
+        JOptionPane.showMessageDialog(this, isi);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -182,8 +405,8 @@ public class panelTransaksi extends javax.swing.JPanel {
         jPanel13 = new javax.swing.JPanel();
         jPanel31 = new javax.swing.JPanel();
         jPanel23 = new javax.swing.JPanel();
-        btnSampah = new javax.swing.JButton();
-        btnUkuran = new javax.swing.JButton();
+        bSampah = new javax.swing.JButton();
+        bTambahUkuran = new javax.swing.JButton();
         jLabel14 = new javax.swing.JLabel();
         jPanel33 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
@@ -201,15 +424,9 @@ public class panelTransaksi extends javax.swing.JPanel {
         jPanel20 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jPanel21 = new javax.swing.JPanel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jComboBox11 = new javax.swing.JComboBox<>();
-        jComboBox12 = new javax.swing.JComboBox<>();
         jPanel19 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jPanel22 = new javax.swing.JPanel();
-        jTextField11 = new javax.swing.JTextField();
-        jTextField12 = new javax.swing.JTextField();
-        jTextField13 = new javax.swing.JTextField();
 
         setBackground(new java.awt.Color(252, 244, 246));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 18, 18, 20));
@@ -262,11 +479,13 @@ public class panelTransaksi extends javax.swing.JPanel {
         btnSimpan.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnSimpan.setForeground(new java.awt.Color(255, 255, 255));
         btnSimpan.setText("Simpan Pesanan");
+        btnSimpan.addActionListener(this::btnSimpanActionPerformed);
 
         btnBatal.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnBatal.setForeground(new java.awt.Color(126, 118, 120));
         btnBatal.setText("Batal ");
         btnBatal.setPreferredSize(new java.awt.Dimension(120, 50));
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
         jPanel9.setLayout(jPanel9Layout);
@@ -405,7 +624,6 @@ public class panelTransaksi extends javax.swing.JPanel {
         jTextArea2.setColumns(20);
         jTextArea2.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
         jTextArea2.setRows(5);
-        jTextArea2.setText("Contoh Tambah bordir, ukuran dll");
         jRequest.setViewportView(jTextArea2);
 
         jPanel34.add(jRequest, java.awt.BorderLayout.CENTER);
@@ -443,17 +661,14 @@ public class panelTransaksi extends javax.swing.JPanel {
         jPanel26.setLayout(new java.awt.GridLayout(1, 3, 15, 0));
 
         tNama.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        tNama.setText("masukan nama pelanggan");
         tNama.addActionListener(this::tNamaActionPerformed);
         jPanel26.add(tNama);
 
         tWa.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        tWa.setText("085234567897");
         tWa.setPreferredSize(new java.awt.Dimension(116, 30));
         jPanel26.add(tWa);
 
         tItem.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        tItem.setText("contoh : gamis ");
         tItem.setPreferredSize(new java.awt.Dimension(121, 30));
         jPanel26.add(tItem);
 
@@ -491,16 +706,14 @@ public class panelTransaksi extends javax.swing.JPanel {
         jPanel30.setLayout(new java.awt.GridLayout(1, 3, 15, 0));
 
         tKain.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        tKain.setText("masukan jenis kain");
         tKain.setPreferredSize(new java.awt.Dimension(71, 20));
+        tKain.addActionListener(this::tKainActionPerformed);
         jPanel30.add(tKain);
 
         tModel.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        tModel.setText("masukan model");
         jPanel30.add(tModel);
 
         tWarna.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        tWarna.setText("masukan model ");
         jPanel30.add(tWarna);
 
         jPanel29.add(jPanel30, java.awt.BorderLayout.CENTER);
@@ -528,14 +741,15 @@ public class panelTransaksi extends javax.swing.JPanel {
         jPanel23.setOpaque(false);
         jPanel23.setPreferredSize(new java.awt.Dimension(230, 40));
 
-        btnSampah.setBackground(new java.awt.Color(223, 82, 127));
-        btnSampah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Ikon Tempat Sampah Putih Minimalis 2 (2).png"))); // NOI18N
-        btnSampah.addActionListener(this::btnSampahActionPerformed);
+        bSampah.setBackground(new java.awt.Color(223, 82, 127));
+        bSampah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Ikon Tempat Sampah Putih Minimalis 2 (2).png"))); // NOI18N
+        bSampah.addActionListener(this::bSampahActionPerformed);
 
-        btnUkuran.setBackground(new java.awt.Color(223, 82, 127));
-        btnUkuran.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
-        btnUkuran.setForeground(new java.awt.Color(255, 255, 255));
-        btnUkuran.setText("Tambah Ukuran ");
+        bTambahUkuran.setBackground(new java.awt.Color(223, 82, 127));
+        bTambahUkuran.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
+        bTambahUkuran.setForeground(new java.awt.Color(255, 255, 255));
+        bTambahUkuran.setText("Tambah Ukuran ");
+        bTambahUkuran.addActionListener(this::bTambahUkuranActionPerformed);
 
         javax.swing.GroupLayout jPanel23Layout = new javax.swing.GroupLayout(jPanel23);
         jPanel23.setLayout(jPanel23Layout);
@@ -543,15 +757,15 @@ public class panelTransaksi extends javax.swing.JPanel {
             jPanel23Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel23Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
-                .addComponent(btnSampah, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(bSampah, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnUkuran)
+                .addComponent(bTambahUkuran)
                 .addContainerGap(15, Short.MAX_VALUE))
         );
         jPanel23Layout.setVerticalGroup(
             jPanel23Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(btnUkuran, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE)
-            .addComponent(btnSampah, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(bTambahUkuran, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE)
+            .addComponent(bSampah, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         jPanel31.add(jPanel23, java.awt.BorderLayout.LINE_END);
@@ -670,32 +884,15 @@ public class panelTransaksi extends javax.swing.JPanel {
         jPanel21.setBackground(new java.awt.Color(255, 255, 255));
         jPanel21.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
-        jComboBox1.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        jComboBox11.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jComboBox11.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        jComboBox12.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jComboBox12.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
         javax.swing.GroupLayout jPanel21Layout = new javax.swing.GroupLayout(jPanel21);
         jPanel21.setLayout(jPanel21Layout);
         jPanel21Layout.setHorizontalGroup(
             jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jComboBox11, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jComboBox12, 0, 406, Short.MAX_VALUE)
+            .addGap(0, 406, Short.MAX_VALUE)
         );
         jPanel21Layout.setVerticalGroup(
             jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel21Layout.createSequentialGroup()
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(15, 15, 15)
-                .addComponent(jComboBox11, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(15, 15, 15)
-                .addComponent(jComboBox12, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0))
+            .addGap(0, 170, Short.MAX_VALUE)
         );
 
         jScrollPane1.setViewportView(jPanel21);
@@ -713,38 +910,15 @@ public class panelTransaksi extends javax.swing.JPanel {
         jPanel22.setBackground(new java.awt.Color(255, 255, 255));
         jPanel22.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
-        jTextField11.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jTextField11.setText("jTextField11");
-        jTextField11.addActionListener(this::jTextField11ActionPerformed);
-
-        jTextField12.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jTextField12.setText("jTextField11");
-        jTextField12.addActionListener(this::jTextField12ActionPerformed);
-
-        jTextField13.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jTextField13.setText("jTextField11");
-        jTextField13.addActionListener(this::jTextField13ActionPerformed);
-
         javax.swing.GroupLayout jPanel22Layout = new javax.swing.GroupLayout(jPanel22);
         jPanel22.setLayout(jPanel22Layout);
         jPanel22Layout.setHorizontalGroup(
             jPanel22Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel22Layout.createSequentialGroup()
-                .addGroup(jPanel22Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jTextField11, javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTextField12)
-                    .addComponent(jTextField13, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE))
-                .addContainerGap())
+            .addGap(0, 406, Short.MAX_VALUE)
         );
         jPanel22Layout.setVerticalGroup(
             jPanel22Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel22Layout.createSequentialGroup()
-                .addComponent(jTextField11, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jTextField12, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(15, 15, 15)
-                .addComponent(jTextField13, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 202, Short.MAX_VALUE))
+            .addGap(0, 340, Short.MAX_VALUE)
         );
 
         jScrollPane2.setViewportView(jPanel22);
@@ -776,33 +950,37 @@ public class panelTransaksi extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_tNamaActionPerformed
 
-    private void jTextField11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField11ActionPerformed
+    private void bSampahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bSampahActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField11ActionPerformed
+        hapusUkuran();
+    }//GEN-LAST:event_bSampahActionPerformed
 
-    private void jTextField12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField12ActionPerformed
+    private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField12ActionPerformed
+        simpan();
+    }//GEN-LAST:event_btnSimpanActionPerformed
 
-    private void jTextField13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField13ActionPerformed
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField13ActionPerformed
+        kosongkan();
+    }//GEN-LAST:event_btnBatalActionPerformed
 
-    private void btnSampahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSampahActionPerformed
+    private void bTambahUkuranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bTambahUkuranActionPerformed
         // TODO add your handling code here:
-        
-    }//GEN-LAST:event_btnSampahActionPerformed
+        tambahUkuran();
+    }//GEN-LAST:event_bTambahUkuranActionPerformed
+
+    private void tKainActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tKainActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tKainActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton bSampah;
+    private javax.swing.JButton bTambahUkuran;
     private javax.swing.JButton btnBatal;
-    private javax.swing.JButton btnSampah;
     private javax.swing.JButton btnSimpan;
-    private javax.swing.JButton btnUkuran;
     private com.toedter.calendar.JCalendar jCalendar1;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox11;
-    private javax.swing.JComboBox<String> jComboBox12;
     private com.toedter.calendar.JDateChooser jDedline;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
@@ -860,9 +1038,6 @@ public class panelTransaksi extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextArea jTextArea2;
-    private javax.swing.JTextField jTextField11;
-    private javax.swing.JTextField jTextField12;
-    private javax.swing.JTextField jTextField13;
     private javax.swing.JPanel pnlRincian;
     private javax.swing.JPanel pnlTotal;
     private javax.swing.JTextField tBiaya;

@@ -137,11 +137,11 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="1" attributes="0">
                           <EmptySpace pref="11" max="32767" attributes="0"/>
-                          <Component id="btnSemua" min="-2" max="-2" attributes="0"/>
+                          <Component id="bSemua" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="btnProses" min="-2" max="-2" attributes="0"/>
+                          <Component id="bProses" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="btnSelesai" min="-2" max="-2" attributes="0"/>
+                          <Component id="bSelesai" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
                   </Group>
@@ -151,9 +151,9 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="btnSemua" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="btnProses" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="btnSelesai" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="bSemua" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="bProses" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="bSelesai" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace pref="14" max="32767" attributes="0"/>
                       </Group>
@@ -161,7 +161,7 @@
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Component class="javax.swing.JToggleButton" name="btnSelesai">
+                <Component class="javax.swing.JToggleButton" name="bSelesai">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Poppins" size="18" style="1"/>
@@ -178,7 +178,7 @@
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jToggleButton4ActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="javax.swing.JToggleButton" name="btnProses">
+                <Component class="javax.swing.JToggleButton" name="bProses">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Poppins" size="18" style="1"/>
@@ -195,7 +195,7 @@
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jToggleButton5ActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="javax.swing.JToggleButton" name="btnSemua">
+                <Component class="javax.swing.JToggleButton" name="bSemua">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Poppins" size="18" style="1"/>
@@ -216,7 +216,7 @@
             </Container>
           </SubComponents>
         </Container>
-        <Container class="javax.swing.JPanel" name="jPanel4">
+        <Container class="javax.swing.JPanel" name="pnlIsi">
           <Properties>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">

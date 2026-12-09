@@ -184,6 +184,9 @@
                         </Property>
                         <Property name="text" type="java.lang.String" value="Simpan Pesanan"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSimpanActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="btnBatal">
                       <Properties>
@@ -198,6 +201,9 @@
                           <Dimension value="[120, 50]"/>
                         </Property>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBatalActionPerformed"/>
+                      </Events>
                     </Component>
                   </SubComponents>
                 </Container>
@@ -456,7 +462,6 @@
                                   <Font name="Poppins" size="14" style="0"/>
                                 </Property>
                                 <Property name="rows" type="int" value="5"/>
-                                <Property name="text" type="java.lang.String" value="Contoh Tambah bordir, ukuran dll"/>
                               </Properties>
                             </Component>
                           </SubComponents>
@@ -566,7 +571,6 @@
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                   <Font name="Poppins Medium" size="14" style="0"/>
                                 </Property>
-                                <Property name="text" type="java.lang.String" value="masukan nama pelanggan"/>
                               </Properties>
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="tNamaActionPerformed"/>
@@ -577,7 +581,6 @@
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                   <Font name="Poppins Medium" size="14" style="0"/>
                                 </Property>
-                                <Property name="text" type="java.lang.String" value="085234567897"/>
                                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                                   <Dimension value="[116, 30]"/>
                                 </Property>
@@ -588,7 +591,6 @@
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                   <Font name="Poppins Medium" size="14" style="0"/>
                                 </Property>
-                                <Property name="text" type="java.lang.String" value="contoh : gamis "/>
                                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                                   <Dimension value="[121, 30]"/>
                                 </Property>
@@ -710,18 +712,19 @@
                                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                           <Font name="Poppins Medium" size="14" style="0"/>
                                         </Property>
-                                        <Property name="text" type="java.lang.String" value="masukan jenis kain"/>
                                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                                           <Dimension value="[71, 20]"/>
                                         </Property>
                                       </Properties>
+                                      <Events>
+                                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="tKainActionPerformed"/>
+                                      </Events>
                                     </Component>
                                     <Component class="javax.swing.JTextField" name="tModel">
                                       <Properties>
                                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                           <Font name="Poppins Medium" size="14" style="0"/>
                                         </Property>
-                                        <Property name="text" type="java.lang.String" value="masukan model"/>
                                       </Properties>
                                     </Component>
                                     <Component class="javax.swing.JTextField" name="tWarna">
@@ -729,7 +732,6 @@
                                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                           <Font name="Poppins Medium" size="14" style="0"/>
                                         </Property>
-                                        <Property name="text" type="java.lang.String" value="masukan model "/>
                                       </Properties>
                                     </Component>
                                   </SubComponents>
@@ -811,22 +813,22 @@
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="102" alignment="1" attributes="0">
                                           <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
-                                          <Component id="btnSampah" min="-2" pref="37" max="-2" attributes="0"/>
+                                          <Component id="bSampah" min="-2" pref="37" max="-2" attributes="0"/>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                          <Component id="btnUkuran" min="-2" max="-2" attributes="0"/>
+                                          <Component id="bTambahUkuran" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace pref="15" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                 </DimensionLayout>
                                 <DimensionLayout dim="1">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="btnUkuran" pref="34" max="32767" attributes="0"/>
-                                      <Component id="btnSampah" alignment="1" max="32767" attributes="0"/>
+                                      <Component id="bTambahUkuran" pref="34" max="32767" attributes="0"/>
+                                      <Component id="bSampah" alignment="1" max="32767" attributes="0"/>
                                   </Group>
                                 </DimensionLayout>
                               </Layout>
                               <SubComponents>
-                                <Component class="javax.swing.JButton" name="btnSampah">
+                                <Component class="javax.swing.JButton" name="bSampah">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="7f" green="52" red="df" type="rgb"/>
@@ -836,10 +838,10 @@
                                     </Property>
                                   </Properties>
                                   <Events>
-                                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSampahActionPerformed"/>
+                                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="bSampahActionPerformed"/>
                                   </Events>
                                 </Component>
-                                <Component class="javax.swing.JButton" name="btnUkuran">
+                                <Component class="javax.swing.JButton" name="bTambahUkuran">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="7f" green="52" red="df" type="rgb"/>
@@ -852,6 +854,9 @@
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="Tambah Ukuran "/>
                                   </Properties>
+                                  <Events>
+                                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="bTambahUkuranActionPerformed"/>
+                                  </Events>
                                 </Component>
                               </SubComponents>
                             </Container>
@@ -1146,80 +1151,15 @@
                                           <Layout>
                                             <DimensionLayout dim="0">
                                               <Group type="103" groupAlignment="0" attributes="0">
-                                                  <Component id="jComboBox1" max="32767" attributes="0"/>
-                                                  <Component id="jComboBox11" max="32767" attributes="0"/>
-                                                  <Component id="jComboBox12" pref="406" max="32767" attributes="0"/>
+                                                  <EmptySpace min="0" pref="406" max="32767" attributes="0"/>
                                               </Group>
                                             </DimensionLayout>
                                             <DimensionLayout dim="1">
                                               <Group type="103" groupAlignment="0" attributes="0">
-                                                  <Group type="102" alignment="0" attributes="0">
-                                                      <Component id="jComboBox1" min="-2" pref="35" max="-2" attributes="0"/>
-                                                      <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                                                      <Component id="jComboBox11" min="-2" pref="35" max="-2" attributes="0"/>
-                                                      <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                                                      <Component id="jComboBox12" min="-2" pref="35" max="-2" attributes="0"/>
-                                                      <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
-                                                  </Group>
+                                                  <EmptySpace min="0" pref="170" max="32767" attributes="0"/>
                                               </Group>
                                             </DimensionLayout>
                                           </Layout>
-                                          <SubComponents>
-                                            <Component class="javax.swing.JComboBox" name="jComboBox1">
-                                              <Properties>
-                                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                                  <Font name="Poppins" size="14" style="0"/>
-                                                </Property>
-                                                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                                                  <StringArray count="4">
-                                                    <StringItem index="0" value="Item 1"/>
-                                                    <StringItem index="1" value="Item 2"/>
-                                                    <StringItem index="2" value="Item 3"/>
-                                                    <StringItem index="3" value="Item 4"/>
-                                                  </StringArray>
-                                                </Property>
-                                              </Properties>
-                                              <AuxValues>
-                                                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
-                                              </AuxValues>
-                                            </Component>
-                                            <Component class="javax.swing.JComboBox" name="jComboBox11">
-                                              <Properties>
-                                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                                  <Font name="Poppins" size="14" style="0"/>
-                                                </Property>
-                                                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                                                  <StringArray count="4">
-                                                    <StringItem index="0" value="Item 1"/>
-                                                    <StringItem index="1" value="Item 2"/>
-                                                    <StringItem index="2" value="Item 3"/>
-                                                    <StringItem index="3" value="Item 4"/>
-                                                  </StringArray>
-                                                </Property>
-                                              </Properties>
-                                              <AuxValues>
-                                                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
-                                              </AuxValues>
-                                            </Component>
-                                            <Component class="javax.swing.JComboBox" name="jComboBox12">
-                                              <Properties>
-                                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                                  <Font name="Poppins" size="14" style="0"/>
-                                                </Property>
-                                                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                                                  <StringArray count="4">
-                                                    <StringItem index="0" value="Item 1"/>
-                                                    <StringItem index="1" value="Item 2"/>
-                                                    <StringItem index="2" value="Item 3"/>
-                                                    <StringItem index="3" value="Item 4"/>
-                                                  </StringArray>
-                                                </Property>
-                                              </Properties>
-                                              <AuxValues>
-                                                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
-                                              </AuxValues>
-                                            </Component>
-                                          </SubComponents>
                                         </Container>
                                       </SubComponents>
                                     </Container>
@@ -1266,64 +1206,15 @@
                                           <Layout>
                                             <DimensionLayout dim="0">
                                               <Group type="103" groupAlignment="0" attributes="0">
-                                                  <Group type="102" alignment="1" attributes="0">
-                                                      <Group type="103" groupAlignment="1" attributes="0">
-                                                          <Component id="jTextField11" alignment="0" max="32767" attributes="0"/>
-                                                          <Component id="jTextField12" alignment="1" max="32767" attributes="0"/>
-                                                          <Component id="jTextField13" alignment="0" pref="400" max="32767" attributes="0"/>
-                                                      </Group>
-                                                      <EmptySpace max="-2" attributes="0"/>
-                                                  </Group>
+                                                  <EmptySpace min="0" pref="406" max="32767" attributes="0"/>
                                               </Group>
                                             </DimensionLayout>
                                             <DimensionLayout dim="1">
                                               <Group type="103" groupAlignment="0" attributes="0">
-                                                  <Group type="102" alignment="0" attributes="0">
-                                                      <Component id="jTextField11" min="-2" pref="35" max="-2" attributes="0"/>
-                                                      <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
-                                                      <Component id="jTextField12" min="-2" pref="35" max="-2" attributes="0"/>
-                                                      <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                                                      <Component id="jTextField13" min="-2" pref="35" max="-2" attributes="0"/>
-                                                      <EmptySpace min="0" pref="202" max="32767" attributes="0"/>
-                                                  </Group>
+                                                  <EmptySpace min="0" pref="340" max="32767" attributes="0"/>
                                               </Group>
                                             </DimensionLayout>
                                           </Layout>
-                                          <SubComponents>
-                                            <Component class="javax.swing.JTextField" name="jTextField11">
-                                              <Properties>
-                                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                                  <Font name="Poppins" size="14" style="0"/>
-                                                </Property>
-                                                <Property name="text" type="java.lang.String" value="jTextField11"/>
-                                              </Properties>
-                                              <Events>
-                                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTextField11ActionPerformed"/>
-                                              </Events>
-                                            </Component>
-                                            <Component class="javax.swing.JTextField" name="jTextField12">
-                                              <Properties>
-                                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                                  <Font name="Poppins" size="14" style="0"/>
-                                                </Property>
-                                                <Property name="text" type="java.lang.String" value="jTextField11"/>
-                                              </Properties>
-                                              <Events>
-                                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTextField12ActionPerformed"/>
-                                              </Events>
-                                            </Component>
-                                            <Component class="javax.swing.JTextField" name="jTextField13">
-                                              <Properties>
-                                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                                  <Font name="Poppins" size="14" style="0"/>
-                                                </Property>
-                                                <Property name="text" type="java.lang.String" value="jTextField11"/>
-                                              </Properties>
-                                              <Events>
-                                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTextField13ActionPerformed"/>
-                                              </Events>
-                                            </Component>
-                                          </SubComponents>
                                         </Container>
                                       </SubComponents>
                                     </Container>

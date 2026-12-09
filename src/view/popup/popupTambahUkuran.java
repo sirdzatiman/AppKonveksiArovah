@@ -9,6 +9,7 @@ package view.popup;
  * @author Sirdzat
  */
 public class popupTambahUkuran extends javax.swing.JDialog {
+    private boolean disimpan = false;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(popupTambahUkuran.class.getName());
 
@@ -18,7 +19,15 @@ public class popupTambahUkuran extends javax.swing.JDialog {
     public popupTambahUkuran(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"S", "M", "L", "XL"}));
+        jTextField1.setText("");
     }
+    
+    public boolean isDisimpan() { return disimpan; }
+    public int getUkuran() { return jComboBox1.getSelectedIndex(); }
+    public String getJumlah() { return jTextField1.getText().trim(); }
+    
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -61,10 +70,12 @@ public class popupTambahUkuran extends javax.swing.JDialog {
         btnLogout.setForeground(new java.awt.Color(255, 255, 255));
         btnLogout.setText("Simpan");
         btnLogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
         btnBatal.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         btnBatal.setText("Batal");
         btnBatal.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -127,6 +138,21 @@ public class popupTambahUkuran extends javax.swing.JDialog {
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        // TODO add your handling code here:
+        if (!getJumlah().matches("[1-9][0-9]{0,5}")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Isi jumlah dengan angka lebih dari 0");
+            return;
+        }
+        disimpan = true;
+        dispose();
+    }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_btnBatalActionPerformed
 
     /**
      * @param args the command line arguments
