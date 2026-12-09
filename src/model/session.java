@@ -11,7 +11,15 @@ package model;
 public class session {
     public static String idPengguna, namaPengguna, username, password, role;
 
-    public static boolean isLogin(){
+    public static boolean isLogin() {
         return idPengguna != null;
+    }
+
+    public static void logout() {
+        idPengguna = null;
+        namaPengguna = null;
+        username = null;
+        password = null;
+        role = null;
     }
 }

@@ -3,12 +3,25 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
+
 import komponen.komponenCustom;
+import model.modelProfilUsaha;
+import java.io.File;
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import java.awt.Image;
+
 /**
  *
  * @author Sirdzat
  */
 public class panelProfil extends javax.swing.JPanel {
+
+    private modelProfilUsaha dataProfil;
+    private File logoDipilih;
+    private String lokasiLogo;
 
     /**
      * Creates new form panelProfil
@@ -23,7 +36,191 @@ public class panelProfil extends javax.swing.JPanel {
         komponenCustom.panelLengkungGaris(pnlLogo);
         komponenCustom.panelLengkungGaris(pnlNama);
         komponenCustom.panelLengkungGaris(palamat);
+        btnsimpan.setText("Simpan Perubahan");
+        muatProfil();
     }
+
+    private void muatProfil() {
+
+        dataProfil = new modelProfilUsaha().tampil();
+
+        if (dataProfil != null) {
+
+            tnama.setText(dataProfil.getNamaAplikasi());
+            talamat.setText(dataProfil.getAlamat());
+            ttelpon.setText(dataProfil.getNoTelepon());
+            tcatatan.setText(dataProfil.getFooterStruk());
+
+            lokasiLogo = dataProfil.getLogo();
+
+            if (lokasiLogo != null && !lokasiLogo.isEmpty()) {
+                tampilkanLogo(lokasiLogo);
+            }
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Data profil usaha tidak ditemukan!"
+            );
+        }
+    }
+
+    private void pilihLogo() {
+
+        JFileChooser chooser = new JFileChooser();
+
+        chooser.setDialogTitle("Pilih Logo Aplikasi");
+
+        chooser.setFileFilter(
+                new FileNameExtensionFilter(
+                        "Gambar PNG / JPG",
+                        "png", "jpg", "jpeg"
+                )
+        );
+
+        chooser.setAcceptAllFileFilterUsed(false);
+
+        int hasil = chooser.showOpenDialog(this);
+
+        if (hasil == JFileChooser.APPROVE_OPTION) {
+
+            File file = chooser.getSelectedFile();
+
+            String nama = file.getName().toLowerCase();
+
+            if (!nama.endsWith(".png")
+                    && !nama.endsWith(".jpg")
+                    && !nama.endsWith(".jpeg")) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Format logo harus PNG atau JPG!"
+                );
+                return;
+            }
+
+            if (file.length() > 2 * 1024 * 1024) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Ukuran logo maksimal 2 MB!"
+                );
+                return;
+            }
+
+            logoDipilih = file;
+
+            tampilkanLogo(file.getAbsolutePath());
+        }
+    }
+
+    private void tampilkanLogo(String path) {
+
+        ImageIcon icon = new ImageIcon(path);
+
+        int lebar = jLabel5.getWidth();
+        int tinggi = jLabel5.getHeight();
+
+        if (lebar <= 0) {
+            lebar = 130;
+        }
+
+        if (tinggi <= 0) {
+            tinggi = 130;
+        }
+
+        Image gambar = icon.getImage().getScaledInstance(
+                lebar,
+                tinggi,
+                Image.SCALE_SMOOTH
+        );
+
+        jLabel5.setText("");
+        jLabel5.setIcon(new ImageIcon(gambar));
+
+        jLabel5.revalidate();
+        jLabel5.repaint();
+    }
+
+    private void simpanProfil() {
+
+        // Mengambil data dari form
+        String nama = tnama.getText().trim();
+        String alamat = talamat.getText().trim();
+        String telepon = ttelpon.getText().trim();
+        String footer = tcatatan.getText().trim();
+
+        // Mengambil data profil beserta ID dari database
+        dataProfil = new modelProfilUsaha().tampil();
+
+        if (dataProfil == null) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Data profil tidak ditemukan!"
+            );
+            return;
+        }
+
+        // Memasukkan data ke model
+        dataProfil.setNamaAplikasi(nama);
+        dataProfil.setAlamat(alamat);
+        dataProfil.setNoTelepon(telepon);
+        dataProfil.setFooterStruk(footer);
+
+        // Validasi data
+        String pesan = dataProfil.validasi();
+
+        if (pesan != null) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    pesan,
+                    "Peringatan",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        // Menyimpan logo baru jika dipilih
+        if (logoDipilih != null) {
+
+            if (!dataProfil.simpanLogo(logoDipilih)) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Gagal menyimpan logo!"
+                );
+                return;
+            }
+
+            lokasiLogo = dataProfil.getLogo();
+        }
+
+        // Menyimpan perubahan ke database
+        if (dataProfil.ubah()) {
+
+            logoDipilih = null;
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Profil aplikasi berhasil diperbarui!",
+                    "Berhasil",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Gagal memperbarui profil aplikasi!",
+                    "Gagal",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -104,7 +301,9 @@ public class panelProfil extends javax.swing.JPanel {
         btnsimpan.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnsimpan.setForeground(new java.awt.Color(255, 255, 255));
         btnsimpan.setText("Simpan Perunahan");
+        btnsimpan.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnsimpan.setPreferredSize(new java.awt.Dimension(188, 50));
+        btnsimpan.addActionListener(this::btnsimpanActionPerformed);
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
@@ -180,7 +379,9 @@ public class panelProfil extends javax.swing.JPanel {
 
         btnlogo.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnlogo.setText("Pilih Logo");
+        btnlogo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnlogo.setPreferredSize(new java.awt.Dimension(123, 52));
+        btnlogo.addActionListener(this::btnlogoActionPerformed);
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
         jPanel11.setLayout(jPanel11Layout);
@@ -382,6 +583,16 @@ public class panelProfil extends javax.swing.JPanel {
     private void tnamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tnamaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_tnamaActionPerformed
+
+    private void btnsimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsimpanActionPerformed
+        // TODO add your handling code here:
+        simpanProfil();
+    }//GEN-LAST:event_btnsimpanActionPerformed
+
+    private void btnlogoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnlogoActionPerformed
+        // TODO add your handling code here:
+        pilihLogo();
+    }//GEN-LAST:event_btnlogoActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

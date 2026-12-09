@@ -1,6 +1,6 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+     * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+     * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
 
@@ -10,6 +10,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import config.koneksi;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
 /**
  *
@@ -102,11 +108,13 @@ public class modelProfilUsaha {
         }
         return null;
     }
+// Mengubah data profil usaha
 
-    //ubah
     public boolean ubah() {
-        String sql = "UPDATE profil_usaha SET nama_aplikasi = ?, alamat = ?, "
-                + "no_telepon = ?, logo = ?, footer_struk = ? WHERE id_profil = ?";
+
+        String sql = "UPDATE profil_usaha SET nama_aplikasi = ?, "
+                + "alamat = ?, no_telepon = ?, logo = ?, "
+                + "footer_struk = ? WHERE id_profil = ?";
 
         try {
             Connection conn = koneksi.getConnection();
@@ -120,14 +128,83 @@ public class modelProfilUsaha {
             ps.setString(6, idProfil);
 
             return ps.executeUpdate() > 0;
+
         } catch (SQLException e) {
+
             System.out.println("Gagal mengubah profil: " + e.getMessage());
             return false;
         }
     }
+    // Menyimpan file logo
+
+    public boolean simpanLogo(File file) {
+
+        if (file == null || !file.exists()) {
+            return false;
+        }
+
+        String nama = file.getName().toLowerCase();
+
+        if (!nama.endsWith(".png")
+                && !nama.endsWith(".jpg")
+                && !nama.endsWith(".jpeg")) {
+
+            System.out.println("Format logo harus PNG atau JPG!");
+            return false;
+        }
+
+        if (file.length() > 2 * 1024 * 1024) {
+
+            System.out.println("Ukuran logo maksimal 2 MB!");
+            return false;
+        }
+
+        try {
+
+            String ekstensi = nama.substring(nama.lastIndexOf("."));
+
+            Path folder = Paths.get(
+                    System.getProperty("user.home"),
+                    ".konveksi_arofah",
+                    "logo"
+            );
+
+            Files.createDirectories(folder);
+
+            Path tujuan = folder.resolve("logo_arofah" + ekstensi);
+
+            Files.copy(
+                    file.toPath(),
+                    tujuan,
+                    StandardCopyOption.REPLACE_EXISTING
+            );
+
+            this.logo = tujuan.toAbsolutePath().toString();
+
+            return true;
+
+        } catch (IOException e) {
+
+            System.out.println("Gagal menyimpan logo: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public String validasi() {
+
+        if (namaAplikasi == null || namaAplikasi.trim().isEmpty()) {
+            return "Nama aplikasi wajib diisi!";
+        }
+
+        if (alamat == null || alamat.trim().isEmpty()) {
+            return "Alamat wajib diisi!";
+        }
+
+        if (noTelepon == null || noTelepon.trim().isEmpty()) {
+            return "Nomor telepon wajib diisi!";
+        }
+
+        return null;
+    }
+
 }
-
-
-    
-    
-
