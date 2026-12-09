@@ -3,22 +3,21 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
-import java.awt.*;
 import javax.swing.*;
 import com.formdev.flatlaf.FlatClientProperties;
-import java.awt.Color;
-import java.awt.BasicStroke;
-import javax.swing.JPanel;
 import javax.swing.JOptionPane;
 import model.modelPengguna;
-
+import model.modelProfilUsaha;
+import java.awt.Image;
+import javax.swing.ImageIcon;
+import java.io.File;
+import komponen.komponenCustom;
 /**
  *
  * @author Sirdzat
  */
 public class frameLogin extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frameLogin.class.getName());
 
     /**
@@ -26,12 +25,13 @@ public class frameLogin extends javax.swing.JFrame {
      */
     public frameLogin() {
         initComponents();
-    
+        muatProfilUsaha();
+
         tUsername.setText("");
         tPassword.setText("");
         tUsername.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Username");
         tPassword.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Password");
-            
+
         // JTextField username
         tUsername.setOpaque(false);
         tUsername.setBorder(BorderFactory.createEmptyBorder());
@@ -39,100 +39,58 @@ public class frameLogin extends javax.swing.JFrame {
         // JPasswordField password
         tPassword.setOpaque(false);
         tPassword.setBorder(BorderFactory.createEmptyBorder());
-
-        // Melengkungkan tombol Masuk
-        btnMasuk.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
         
-        panelLengkung(panelUtama);
-        panelLengkung(jPanel16);
-        panelLengkung(jPanel9);
-        panelLengkung(jPanel8);
-        panelLengkung(jPanel19);
-        panelLengkung(jPanel18);
-        panelLengkungGaris(panelKanan);
+        komponenCustom.lengkungButton(btnMasuk);
+        komponenCustom.panelLengkung(panelUtama);
+        komponenCustom.panelLengkung(jPanel16);
+        komponenCustom.panelLengkung(jPanel9);
+        komponenCustom.panelLengkung(jPanel8);
+        komponenCustom.panelLengkung(jPanel19);
+        komponenCustom.panelLengkung(jPanel18);
+        komponenCustom.panelLengkungGaris(panelKanan);
         // Panel username dan password
-        panelLengkung(panelUsername);
-        panelLengkung(panelPassword);
+        komponenCustom.panelLengkungGaris(panelUsername);
+        komponenCustom.panelLengkungGaris(panelPassword);
     }
-    
-    void panelLengkung(JPanel p) {
-        p.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-                
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(0, 0, c.getWidth(), c.getHeight(), 20, 20);
 
-                // Pinggiran abu-abu hanya untuk dua panel
-                if (c == panelUsername || c == panelPassword) {
-                    g2.setColor(new Color(190, 190, 190));
-                    g2.setStroke(new BasicStroke(1f));
-                    g2.drawRoundRect(
-                            0, 0, c.getWidth() - 1, c.getHeight() - 1, 20, 20
+    private void muatProfilUsaha() {
+
+        modelProfilUsaha profil = new modelProfilUsaha().tampil();
+
+        if (profil != null) {
+
+            // Mengubah nama aplikasi
+            if (profil.getNamaAplikasi() != null) {
+                jLabel6.setText(profil.getNamaAplikasi());
+            }
+
+            // Mengambil lokasi logo dari database
+            String lokasiLogo = profil.getLogo();
+
+            if (lokasiLogo != null && !lokasiLogo.trim().isEmpty()) {
+
+                File fileLogo = new File(lokasiLogo);
+
+                if (fileLogo.exists()) {
+
+                    ImageIcon icon = new ImageIcon(lokasiLogo);
+
+                    Image gambar = icon.getImage().getScaledInstance(
+                            250,
+                            250,
+                            Image.SCALE_SMOOTH
                     );
+
+                    jLabel4.setIcon(new ImageIcon(gambar));
+                    return;
                 }
-                
-                g2.dispose();
-                super.paint(g, c);
             }
-        });
-        
-        p.setOpaque(false);
-        p.repaint();
-    }
+        }
 
-    void panelLengkungGaris(JPanel p) {
-        p.setOpaque(false);
-        
-        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-                
-                int arc = 20;
-
-                // Background panel
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                // Garis border panel
-                g2.setColor(new Color(210, 185, 195));
-                g2.setStroke(new BasicStroke(1.2f));
-                
-                g2.drawRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-                
-                g2.dispose();
-            }
-        });
-        
-        p.repaint();
+        // Menggunakan logo bawaan jika logo database tidak tersedia
+        jLabel4.setIcon(new ImageIcon(
+                getClass().getResource("/icon/Logo konveksi arovah.png")
+        ));
     }
 
     /**
@@ -637,9 +595,9 @@ public class frameLogin extends javax.swing.JFrame {
 
     private void bMataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bMataActionPerformed
         // TODO add your handling code here:
-        if (bMata.isSelected()){
-            tPassword.setEchoChar((char)0);
-        }else {
+        if (bMata.isSelected()) {
+            tPassword.setEchoChar((char) 0);
+        } else {
             tPassword.setEchoChar('\u2022');
         }
     }//GEN-LAST:event_bMataActionPerformed
@@ -654,13 +612,12 @@ public class frameLogin extends javax.swing.JFrame {
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
         com.formdev.flatlaf.FlatLightLaf.setup();
-        
+
         java.awt.EventQueue.invokeLater(() -> {
             new frameLogin().setVisible(true);
         });
         //</editor-fold>
 
-       
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

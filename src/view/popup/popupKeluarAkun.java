@@ -4,7 +4,14 @@
  */
 package view.popup;
 
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Window;
+import javax.swing.JComponent;
+import javax.swing.JPanel;
+import javax.swing.RootPaneContainer;
 import view.frameLogin;
+import model.session;
 
 /**
  *
@@ -20,6 +27,79 @@ public class popupKeluarAkun extends javax.swing.JDialog {
     public popupKeluarAkun(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(parent);
+        aktifkanOverlay();
+
+        // Tombol Batal
+        btnBatal.addActionListener(e -> {
+            dispose();
+        });
+
+        // Tombol Logout
+        btnLogout.addActionListener(e -> {
+            // Mengakhiri sesi pengguna
+            session.logout();
+
+            // Menutup popup
+            dispose();
+
+            // Menutup dashboard
+            if (parent != null) {
+                parent.dispose();
+            }
+
+            // Membuka halaman login
+            frameLogin login = new frameLogin();
+            login.setLocationRelativeTo(null);
+            login.setVisible(true);
+        });
+    }
+
+    private void aktifkanOverlay() {
+
+        Window parent = getOwner();
+
+        if (!(parent instanceof RootPaneContainer)) {
+            return;
+        }
+
+        RootPaneContainer root
+                = (RootPaneContainer) parent;
+
+        JComponent glassPane
+                = (JComponent) root.getGlassPane();
+
+        // Simpan glass pane sebelumnya
+        Component glassLama = root.getGlassPane();
+
+        JPanel overlay = new JPanel() {
+
+            @Override
+            protected void paintComponent(java.awt.Graphics g) {
+                super.paintComponent(g);
+
+                g.setColor(new Color(0, 0, 0, 120));
+
+                g.fillRect(0, 0, getWidth(), getHeight());
+            }
+        };
+
+        overlay.setOpaque(false);
+
+        root.setGlassPane(overlay);
+        overlay.setVisible(true);
+
+        // Kembalikan tampilan setelah popup ditutup
+        addWindowListener(new java.awt.event.WindowAdapter() {
+
+            @Override
+            public void windowClosed(
+                    java.awt.event.WindowEvent e) {
+
+                root.setGlassPane(glassLama);
+                glassLama.setVisible(false);
+            }
+        });
     }
 
     /**
