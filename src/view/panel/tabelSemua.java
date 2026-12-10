@@ -4,16 +4,32 @@
  */
 package view.panel;
 
-import com.formdev.flatlaf.FlatClientProperties;
 import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Frame;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import javax.swing.BorderFactory;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+import com.formdev.flatlaf.FlatClientProperties;
+import java.awt.Frame;
+import java.awt.Window;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.table.DefaultTableModel;
+import model.modelPesanan;
+import model.modelTransaksi;
+import view.popup.cetakPesanan;
+import view.popup.editPesanan;
 import view.popup.popupKonfirmasiHapus;
 
 /**
@@ -38,6 +54,8 @@ public class tabelSemua extends javax.swing.JPanel {
         );
         panelLengkungGaris(pnlCari);
         panelLengkungGaris(pnlUtama);
+
+        siapkanTabel();
     }
 
     void panelLengkungGaris(JPanel p) {
@@ -82,6 +100,182 @@ public class tabelSemua extends javax.swing.JPanel {
         });
 
         p.repaint();
+    }
+
+    private static final String[] KOLOM = {"No. Pesanan", "Nama Pelanggan", "Tanggal",
+        "Deadline", "Status", "Pembayaran"};
+
+    private DefaultTableModel modelTabel;
+    private final List<String> daftarId = new ArrayList<>(); // id_pesanan sejajar dengan baris tabel
+    private final SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", new Locale("id", "ID"));
+    private String status = ""; // "" = semua, "proses", "selesai"
+    private Timer tunda;
+
+    private void siapkanTabel() {
+        modelTabel = new DefaultTableModel(KOLOM, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        jTable1.setModel(modelTabel);
+        jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        jTable1.getTableHeader().setReorderingAllowed(false);
+        jTable1.setRowHeight(42);
+        jTable1.setShowGrid(false);
+        jTable1.setIntercellSpacing(new java.awt.Dimension(0, 0));
+        jTable1.setFont(new java.awt.Font("Poppins", 0, 14));
+
+        javax.swing.table.JTableHeader header = jTable1.getTableHeader();
+        header.setFont(new java.awt.Font("Poppins SemiBold", 0, 14));
+        header.setBackground(new java.awt.Color(252, 228, 236));
+        header.setPreferredSize(new java.awt.Dimension(header.getPreferredSize().width, 42));
+        if (header.getDefaultRenderer() instanceof javax.swing.table.DefaultTableCellRenderer) {
+            ((javax.swing.table.DefaultTableCellRenderer) header.getDefaultRenderer())
+                    .setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        }
+
+        javax.swing.table.DefaultTableCellRenderer tengah = new javax.swing.table.DefaultTableCellRenderer();
+        tengah.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        for (int i = 2; i < KOLOM.length; i++) {
+            jTable1.getColumnModel().getColumn(i).setCellRenderer(tengah);
+        }
+
+        // teks awal "Cari nama/no.pesanan" jadi placeholder agar tidak ikut dicari
+        String awal = jTextField8.getText();
+        if (!awal.isEmpty()) {
+            jTextField8.setText("");
+            jTextField8.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, awal);
+        }
+
+        // cari: tunggu 300 ms setelah selesai mengetik
+        tunda = new Timer(300, e -> muat());
+        tunda.setRepeats(false);
+        jTextField8.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                tunda.restart();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                tunda.restart();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                tunda.restart();
+            }
+        });
+
+        // data dimuat ulang setiap panel ini tampil (mis. setelah transaksi baru disimpan)
+        jTable1.addHierarchyListener(e -> {
+            if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0
+                    && jTable1.isShowing()) {
+                muat();
+            }
+        });
+
+        aturTombolEdit();
+    }
+
+// dipanggil panelPesanan saat tombol filter diklik: "", "proses", atau "selesai"
+    public void setStatus(String statusBaru) {
+        status = statusBaru;
+        aturTombolEdit();
+        muat();
+    }
+
+// tombol pensil hanya tampil pada filter Proses
+    private void aturTombolEdit() {
+        btnEdit.setVisible("proses".equals(status));
+    }
+
+    public void muat() {
+        List<modelPesanan> daftar = new modelPesanan().tampilsemua(status, jTextField8.getText());
+        modelTabel.setRowCount(0);
+        daftarId.clear();
+
+        for (modelPesanan p : daftar) {
+            modelTabel.addRow(new Object[]{
+                p.getNoPesanan(),
+                p.getNamaPelanggan(),
+                format.format(p.getTanggalPesan()),
+                format.format(p.getDeadline()),
+                "selesai".equals(p.getStatusPesanan()) ? "Selesai" : "Proses",
+                "lunas".equals(p.getStatusPembayaran()) ? "Lunas" : "DP"
+            });
+            daftarId.add(p.getIdPesanan());
+        }
+    }
+
+// baris terpilih (indeks model), -1 jika belum ada yang dipilih
+    private int barisTerpilih() {
+        int baris = jTable1.getSelectedRow();
+        if (baris < 0) {
+            JOptionPane.showMessageDialog(this, "Pilih pesanan pada tabel terlebih dahulu");
+            return -1;
+        }
+        return jTable1.convertRowIndexToModel(baris);
+    }
+
+    private Frame frame() {
+        Window w = SwingUtilities.getWindowAncestor(this);
+        return w instanceof Frame ? (Frame) w : null;
+    }
+
+    private void cetak() {
+        int baris = barisTerpilih();
+        if (baris < 0) {
+            return;
+        }
+
+        cetakPesanan popup = new cetakPesanan(frame(), true);
+        popup.setIdPesanan(daftarId.get(baris));
+        popup.setLocationRelativeTo(frame());
+        popup.setVisible(true);
+
+        muat();
+    }
+
+    private void edit() {
+        int baris = barisTerpilih();
+        if (baris < 0) {
+            return;
+        }
+
+        editPesanan panel = new editPesanan();
+        panel.setIdPesanan(daftarId.get(baris));
+
+        javax.swing.JDialog dialog = new javax.swing.JDialog(frame(), "Edit Pesanan", true);
+        dialog.setContentPane(panel);
+        dialog.pack();
+        dialog.setLocationRelativeTo(frame());
+        dialog.setVisible(true);
+
+        muat();
+    }
+
+    private void hapus() {
+        int baris = barisTerpilih();
+        if (baris < 0) {
+            return;
+        }
+        String noPesanan = String.valueOf(modelTabel.getValueAt(baris, 0));
+
+        popupKonfirmasiHapus popup = new popupKonfirmasiHapus(frame(), true);
+        popup.setLocationRelativeTo(frame());
+        popup.setVisible(true); // modal, berhenti di sini sampai popup ditutup
+        if (!popup.isYa()) {
+            return;
+        }
+
+        if (new modelTransaksi().hapusPesanan(daftarId.get(baris))) {
+            JOptionPane.showMessageDialog(this, "Pesanan " + noPesanan + " berhasil dihapus");
+        } else {
+            JOptionPane.showMessageDialog(this, "Pesanan gagal dihapus, cek pesan di Output NetBeans");
+        }
+        muat();
     }
 
     /**
@@ -215,21 +409,17 @@ public class tabelSemua extends javax.swing.JPanel {
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
         // TODO add your handling code here:
+        edit();
     }//GEN-LAST:event_btnEditActionPerformed
 
     private void btnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakActionPerformed
         // TODO add your handling code here:
+        cetak();
     }//GEN-LAST:event_btnCetakActionPerformed
 
     private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
         // TODO add your handling code here:
-        Frame parent = (Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
-
-        popupKonfirmasiHapus popup
-                = new popupKonfirmasiHapus(parent, true);
-
-        popup.setLocationRelativeTo(parent);
-        popup.setVisible(true);
+        hapus();
     }//GEN-LAST:event_btnHapusActionPerformed
 
 

@@ -28,6 +28,13 @@ public class popupKonfirmasiHapus extends javax.swing.JDialog {
         initComponents();
         komponenCustom.panelLengkungGaris(jPanel1);
         aktifkanOverlay();
+        btnLogout.addActionListener(e -> { ya = true; dispose(); });  
+    }
+    
+    private boolean ya = false;
+
+    public boolean isYa() {
+        return ya;
     }
 
     private void aktifkanOverlay() {

@@ -15,56 +15,42 @@ import javax.swing.JToggleButton;
  */
 public class panelPesanan extends javax.swing.JPanel {
 
-    private final CardLayout cardLayout = new CardLayout();
+    private final tabelSemua tabel = new tabelSemua();
     private final ButtonGroup grupTombol = new ButtonGroup();
 
     private final Color warnaAktif = new Color(223, 82, 127);
     private final Color warnaTidakAktif = new Color(252, 244, 246);
 
-    private final Color warnaBorder = new Color(223, 82, 127);
+    // style tombol: sudut membulat + warna saat terpilih (FlatLaf punya warna terpilih sendiri)
+    private static final String STYLE_TOMBOL
+            = "arc: 20; selectedBackground: #DF527F; selectedForeground: #FFFFFF";
 
     /**
      * Creates new form panelPesanan
      */
     public panelPesanan() {
         initComponents();
-     
+        
         grupTombol.add(bSemua); // Semua
         grupTombol.add(bProses); // Proses
         grupTombol.add(bSelesai); // Selesai
 
-        // Mengatur CardLayout
-        pnlIsi.setLayout(cardLayout);
-
-        // Memasukkan ketiga tabel ke dalam CardLayout
-        pnlIsi.add(new tabelSemua(), "SEMUA");
-        pnlIsi.add(new tabelProses(), "PROSES");
-        pnlIsi.add(new tabelSelesai(), "SELESAI");
-
-        // Mengatur tombol default
-        bSemua.setSelected(true);
-
-        // Menampilkan tabel Semua saat pertama kali dibuka
-        cardLayout.show(pnlIsi, "SEMUA");
-
-        // Mengatur warna tombol
-        aturWarnaTombol();
+        // panel isi diisi satu tabel
+        pnlIsi.setLayout(new java.awt.BorderLayout());
+        pnlIsi.add(tabel, java.awt.BorderLayout.CENTER);
 
         // Style sudut tombol
-        bSelesai.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
+        bSemua.putClientProperty(FlatClientProperties.STYLE, STYLE_TOMBOL);
+        bProses.putClientProperty(FlatClientProperties.STYLE, STYLE_TOMBOL);
+        bSelesai.putClientProperty(FlatClientProperties.STYLE, STYLE_TOMBOL);
 
-        bProses.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
-
-        bSemua.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
+        // Tombol default: Semua
+        bSemua.setSelected(true);
+        aturWarnaTombol();
+        tabel.setStatus("");
     }
-    // Mengatur warna tombol berdasarkan status aktif
 
+    // Mengatur warna tombol berdasarkan status aktif
     private void aturWarnaTombol() {
 
         aturWarna(bSemua); // Semua
@@ -214,17 +200,20 @@ public class panelPesanan extends javax.swing.JPanel {
     private void jToggleButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton4ActionPerformed
         // TODO add your handling code here:
         aturWarnaTombol();
+        tabel.setStatus("selesai");
 
     }//GEN-LAST:event_jToggleButton4ActionPerformed
 
     private void jToggleButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton5ActionPerformed
         // TODO add your handling code here:
-         aturWarnaTombol();
+        aturWarnaTombol();
+        tabel.setStatus("proses");
     }//GEN-LAST:event_jToggleButton5ActionPerformed
 
     private void jToggleButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton6ActionPerformed
         // TODO add your handling code here:
         aturWarnaTombol();
+        tabel.setStatus("");
     }//GEN-LAST:event_jToggleButton6ActionPerformed
 
 

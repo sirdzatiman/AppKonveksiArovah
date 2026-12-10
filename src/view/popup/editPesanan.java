@@ -15,6 +15,21 @@ public class editPesanan extends javax.swing.JPanel {
      */
     public editPesanan() {
         initComponents();
+      
+        jButton1.addActionListener(e -> tutup());
+    }
+    
+    private String idPesanan;
+    
+    public void setIdPesanan(String id) {
+        this.idPesanan = id;
+    }
+
+    private void tutup() {
+        java.awt.Window w = javax.swing.SwingUtilities.getWindowAncestor(this);
+        if (w != null) {
+            w.dispose();
+        }
     }
 
     /**
