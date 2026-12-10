@@ -25,8 +25,9 @@ public class frameLogin extends javax.swing.JFrame {
      */
     public frameLogin() {
         initComponents();
+        getRootPane().setDefaultButton(btnMasuk);
         muatProfilUsaha();
-
+        
         tUsername.setText("");
         tPassword.setText("");
         tUsername.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Username");
@@ -588,9 +589,10 @@ public class frameLogin extends javax.swing.JFrame {
             tPassword.setText("");
         }
     }//GEN-LAST:event_btnMasukActionPerformed
-
+ 
     private void tUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tUsernameActionPerformed
         // TODO add your handling code here:
+        tPassword.requestFocus();
     }//GEN-LAST:event_tUsernameActionPerformed
 
     private void bMataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bMataActionPerformed
