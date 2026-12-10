@@ -10,6 +10,7 @@ import java.util.Locale;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import model.modelDasboard;
+import model.session;
 /**
  *
  * @author Sirdzat
@@ -80,6 +81,12 @@ public class panelDasboard extends javax.swing.JPanel {
     }
 
     public void muat() {
+        String role = session.role;
+        if (role == null || role.isEmpty()){
+            lblSelamatDatang.setText("Selamat datang!");
+        } else {
+            lblSelamatDatang.setText("Selamat datang, "+ role.substring(0, 1).toUpperCase()+ role.substring(1)+ "!" );
+        }
         modelDasboard d = new modelDasboard();
         if (!d.tampilRingkasan()) {
             return;
@@ -125,7 +132,7 @@ public class panelDasboard extends javax.swing.JPanel {
 
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        lblSelamatDatang = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
@@ -158,8 +165,8 @@ public class panelDasboard extends javax.swing.JPanel {
         jLabel1.setFont(new java.awt.Font("Poppins SemiBold", 0, 24)); // NOI18N
         jLabel1.setText("Dashboard");
 
-        jLabel2.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel2.setText("Selamat datang, Owner!");
+        lblSelamatDatang.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        lblSelamatDatang.setText("Selamat datang, Owner!");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -169,7 +176,7 @@ public class panelDasboard extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel2))
+                    .addComponent(lblSelamatDatang))
                 .addContainerGap(769, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -178,7 +185,7 @@ public class panelDasboard extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
+                .addComponent(lblSelamatDatang)
                 .addContainerGap(20, Short.MAX_VALUE))
         );
 
@@ -386,7 +393,6 @@ public class panelDasboard extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel6;
@@ -405,6 +411,7 @@ public class panelDasboard extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDeadlineTerdekat;
     private javax.swing.JLabel lblPesananSelesai;
+    private javax.swing.JLabel lblSelamatDatang;
     private javax.swing.JLabel lblSisaHari;
     private javax.swing.JLabel lblTotalPesanan;
     private javax.swing.JTable tblPesananTerbaru;
