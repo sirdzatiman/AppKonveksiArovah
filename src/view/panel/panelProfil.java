@@ -151,11 +151,10 @@ public class panelProfil extends javax.swing.JPanel {
         String telepon = ttelpon.getText().trim();
         String footer = tcatatan.getText().trim();
 
-        // Mengambil data profil beserta ID dari database
+        // Mengambil data profil dari database
         dataProfil = new modelProfilUsaha().tampil();
 
         if (dataProfil == null) {
-
             JOptionPane.showMessageDialog(
                     this,
                     "Data profil tidak ditemukan!"
@@ -173,7 +172,6 @@ public class panelProfil extends javax.swing.JPanel {
         String pesan = dataProfil.validasi();
 
         if (pesan != null) {
-
             JOptionPane.showMessageDialog(
                     this,
                     pesan,
@@ -187,7 +185,6 @@ public class panelProfil extends javax.swing.JPanel {
         if (logoDipilih != null) {
 
             if (!dataProfil.simpanLogo(logoDipilih)) {
-
                 JOptionPane.showMessageDialog(
                         this,
                         "Gagal menyimpan logo!"
@@ -202,6 +199,14 @@ public class panelProfil extends javax.swing.JPanel {
         if (dataProfil.ubah()) {
 
             logoDipilih = null;
+
+            // Memperbarui logo sidebar
+            java.awt.Window window
+                    = javax.swing.SwingUtilities.getWindowAncestor(this);
+
+            if (window instanceof view.frameMain) {
+                ((view.frameMain) window).muatLogoSidebar();
+            }
 
             JOptionPane.showMessageDialog(
                     this,

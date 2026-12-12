@@ -18,6 +18,10 @@ import view.panel.panelProfil;
 import view.panel.panelPengguna;
 import view.popup.popupKeluarAkun;
 import model.session;
+import model.modelProfilUsaha;
+import java.awt.Image;
+import java.io.File;
+import javax.swing.ImageIcon;
 
 /**
  *
@@ -34,13 +38,15 @@ public class frameMain extends javax.swing.JFrame {
      */
     public frameMain() {
         initComponents();
+        muatLogoSidebar();
+
         panelLengkung(pnlNama);
         setActiveMenu(pnlDasboard);
         cardLayout = (CardLayout) pConten.getLayout();
         tambahPanel();
         cardLayout.show(pConten, "dashboard");
         setLocationRelativeTo(null);
-        
+
         if (session.isLogin()) {
 
             if ("kasir".equals(session.role)) {
@@ -51,9 +57,40 @@ public class frameMain extends javax.swing.JFrame {
 
             jLabel3.setText(session.namaPengguna);
         }
-        
+
         jam();
 
+    }
+
+    public void muatLogoSidebar() {
+
+        modelProfilUsaha profil = new modelProfilUsaha().tampil();
+
+        if (profil != null) {
+
+            String lokasiLogo = profil.getLogo();
+
+            if (lokasiLogo != null && !lokasiLogo.trim().isEmpty()) {
+
+                File fileLogo = new File(lokasiLogo);
+
+                if (fileLogo.exists()) {
+
+                    ImageIcon icon = new ImageIcon(lokasiLogo);
+
+                    Image gambar = icon.getImage().getScaledInstance(
+                            140,
+                            140,
+                            Image.SCALE_SMOOTH
+                    );
+
+                    jLabel4.setIcon(new ImageIcon(gambar));
+                    jLabel4.setText("");
+                    jLabel4.revalidate();
+                    jLabel4.repaint();
+                }
+            }
+        }
     }
 
     void setActiveMenu(JPanel active) {
@@ -95,7 +132,7 @@ public class frameMain extends javax.swing.JFrame {
                 15
         ));
     }
-    
+
     void jam() {
         java.time.format.DateTimeFormatter formatTanggal = java.time.format.DateTimeFormatter
                 .ofPattern("EEEE, dd-MM-yyyy", java.util.Locale.forLanguageTag("id-ID"));
@@ -120,7 +157,6 @@ public class frameMain extends javax.swing.JFrame {
         pConten.add(new panelProfil(), "profil");
         pConten.add(new panelPengguna(), "pengguna");
     }
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -662,12 +698,13 @@ public class frameMain extends javax.swing.JFrame {
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
+
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */ com.formdev.flatlaf.FlatLightLaf.setup();
 
-         java.awt.EventQueue.invokeLater(() -> {
+        java.awt.EventQueue.invokeLater(() -> {
             new frameMain().setVisible(true);
         });
     }
