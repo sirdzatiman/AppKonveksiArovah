@@ -3,22 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
-
-import com.formdev.flatlaf.FlatClientProperties;
-import java.awt.BasicStroke;
-import java.awt.Color;
 import java.awt.Frame;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.util.List;
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.table.DefaultTableModel;
 import model.modelPengguna;
 import view.popup.popupKonfirmasiHapus;
+import komponen.komponenCustom;
+import model.session;
 
 /**
  *
@@ -33,58 +25,17 @@ public class panelPengguna extends javax.swing.JPanel {
         initComponents();
         cRole.addItem("owner");
         cRole.addItem("kasir");
+
+        komponenCustom.panelLengkungGaris(pnlJenis);
+        komponenCustom.lengkung(bBatal, bHapus, bSimpan);
+        komponenCustom.tabel(tPengguna, jScrollPane2, 0, 1);
         loadTable();
-        panelLengkungGaris(pnlJenis);
-        bBatal.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        bHapus.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        bSimpan.putClientProperty(FlatClientProperties.STYLE, "arc:20");
+        bersihkan(); 
+        roleTerpilih = null;
     }
 
     String idTerpilih = null;
-    
-    void panelLengkungGaris(JPanel p) {
-        p.setOpaque(false);
-
-        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
-
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-
-                int arc = 20;
-
-                // Background panel
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                // Garis border panel
-                g2.setColor(new Color(210, 185, 195));
-                g2.setStroke(new BasicStroke(1.2f));
-
-                g2.drawRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                g2.dispose();
-            }
-        });
-
-        p.repaint();
-    }
+    String roleTerpilih = null;
 
     void loadTable() {
         DefaultTableModel tabel = new DefaultTableModel();
@@ -424,42 +375,46 @@ public class panelPengguna extends javax.swing.JPanel {
     private void tPenggunaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tPenggunaMouseClicked
         // TODO add your handling code here:
         int baris = tPengguna.getSelectedRow();
+        if (baris < 0) {
+            return;
+        }
+        baris = tPengguna.convertRowIndexToModel(baris);
 
-        String id = tPengguna.getModel().getValueAt(baris, 0).toString();
-        String nama = tPengguna.getModel().getValueAt(baris, 1).toString();
-        String username = tPengguna.getModel().getValueAt(baris, 2).toString();
-        String role = tPengguna.getModel().getValueAt(baris, 3).toString();
-
-        idTerpilih = id;
-        tNama.setText(nama);
-        tUser.setText(username);
-        cRole.setSelectedItem(role);
+        idTerpilih = tPengguna.getModel().getValueAt(baris, 0).toString();
+        tNama.setText(tPengguna.getModel().getValueAt(baris, 1).toString());
+        tUser.setText(tPengguna.getModel().getValueAt(baris, 2).toString());
+        roleTerpilih = tPengguna.getModel().getValueAt(baris, 3).toString();
+        cRole.setSelectedItem(roleTerpilih);
         tPassword.setText("");
         bSimpan.setText("Ubah Pengguna");
     }//GEN-LAST:event_tPenggunaMouseClicked
 
     private void bHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bHapusActionPerformed
         // TODO add your handling code here:
-        Frame parent = (Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
-
-        popupKonfirmasiHapus popup
-                = new popupKonfirmasiHapus(parent, true);
-
-        popup.setLocationRelativeTo(parent);
-        popup.setVisible(true);
         if (idTerpilih == null) {
             JOptionPane.showMessageDialog(null, "Pilih data yang ingin dihapus!");
             return;
         }
+        if (idTerpilih.equals(session.idPengguna)) {
+            JOptionPane.showMessageDialog(null, "Akun yang sedang dipakai tidak bisa dihapus!");
+            return;
+        }
 
-        modelPengguna pengguna = new modelPengguna(idTerpilih, "", "", "", "");
+        Frame parent = (Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
+        popupKonfirmasiHapus popup = new popupKonfirmasiHapus(parent, true);
+        popup.setLocationRelativeTo(parent);
+        popup.setVisible(true);
+        if (!popup.isYa()) {
+            return;
+        }
 
-        boolean hapus = pengguna.hapus();
-        if (hapus == true) {
+        modelPengguna pengguna = new modelPengguna(idTerpilih, "", "", "", roleTerpilih);
+        if (pengguna.hapus()) {
             JOptionPane.showMessageDialog(null, "Data Berhasil Dihapus");
             bersihkan();
         } else {
-            JOptionPane.showMessageDialog(null, "Data Gagal Dihapus");
+            JOptionPane.showMessageDialog(null,
+                    "Data Gagal Dihapus. Owner terakhir atau pengguna yang punya transaksi tidak bisa dihapus.");
         }
         loadTable();
     }//GEN-LAST:event_bHapusActionPerformed

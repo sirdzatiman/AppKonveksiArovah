@@ -28,14 +28,7 @@ public class panelProfil extends javax.swing.JPanel {
      */
     public panelProfil() {
         initComponents();
-        komponenCustom.lengkungKomponen(tnama);
-        komponenCustom.lengkungScrollPane(tcatat);
-        komponenCustom.lengkungKomponen(ttelpon);
-        komponenCustom.lengkungButton(btnlogo);
-        komponenCustom.lengkungButton(btnsimpan);
-        komponenCustom.panelLengkungGaris(pnlLogo);
-        komponenCustom.panelLengkungGaris(pnlNama);
-        komponenCustom.panelLengkungGaris(palamat);
+        komponenCustom.lengkung (tnama, tcatat, ttelpon, btnlogo, btnsimpan);
         btnsimpan.setText("Simpan Perubahan");
         muatProfil();
     }

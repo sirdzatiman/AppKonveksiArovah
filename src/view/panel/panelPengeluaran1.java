@@ -21,14 +21,9 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
      */
     public panelPengeluaran1() {
         initComponents();
-        komponenCustom.lengkungKomponen(tJumlah);
-        komponenCustom.lengkungKomponen(tJenis);
-        komponenCustom.lengkungKomponen(tTotal);
-        komponenCustom.lengkungScrollPane(jJumlah);
-        komponenCustom.lengkungComboBox(cSatuan);
-        komponenCustom.lengkungButton(btnHapus);
-        komponenCustom.lengkungButton(btnSimpan);
+        komponenCustom.lengkung(tJumlah, tJenis, tTotal, jJumlah, cSatuan, btnHapus, btnSimpan, btnBatal1);
         komponenCustom.panelLengkungGaris(pnlJenis);
+        komponenCustom.tabel(tPengeluaran, jScrollPane2, 1, 4);   
         loadTable();
         bersihkan();
         
@@ -36,7 +31,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
     String idTerpilih = null;
     String penggunaTerpilih = null;
     java.sql.Date tanggalTerpilih = null;    
-   void loadTable() {
+    void loadTable() {
         DefaultTableModel tabel = new DefaultTableModel() {
             @Override
             public boolean isCellEditable(int row, int column) {
