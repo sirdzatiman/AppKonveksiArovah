@@ -6,11 +6,12 @@ package view.panel;
 import java.awt.Frame;
 import java.util.List;
 import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
 import model.modelPengguna;
 import view.popup.popupKonfirmasiHapus;
 import komponen.komponenCustom;
 import model.session;
+import komponen.komponenTabel;
+import java.util.ArrayList;
 
 /**
  *
@@ -28,52 +29,33 @@ public class panelPengguna extends javax.swing.JPanel {
 
         komponenCustom.panelLengkungGaris(pnlJenis);
         komponenCustom.lengkung(bBatal, bHapus, bSimpan);
-        komponenCustom.tabel(tPengguna, jScrollPane2, 0, 1);
+        komponenTabel.gaya(tPengguna, jScrollPane2);
         loadTable();
         bersihkan(); 
-        roleTerpilih = null;
+        
     }
 
     String idTerpilih = null;
     String roleTerpilih = null;
 
     void loadTable() {
-        DefaultTableModel tabel = new DefaultTableModel();
-
-        tabel.addColumn("ID Pengguna");
-        tabel.addColumn("Nama");
-        tabel.addColumn("Username");
-        tabel.addColumn("Role");
-
-        modelPengguna pengguna = new modelPengguna();
-        List<modelPengguna> daftar = pengguna.tampilSemua();
-
-        for (int i = 0; i < daftar.size(); i++) {
-            String id = daftar.get(i).getIdPengguna();
-            String nama = daftar.get(i).getNamaPengguna();
-            String username = daftar.get(i).getUsername();
-            String role = daftar.get(i).getRole();
-
-            Object[] baris = {
-                id, nama, username, role
-            };
-
-            tabel.addRow(baris);
+        List<Object[]> data = new ArrayList<>();
+        for (modelPengguna p : new modelPengguna().tampilSemua()) {
+            data.add(new Object[]{p.getIdPengguna(), p.getNamaPengguna(), p.getUsername(), p.getRole()});
         }
-
-        tPengguna.setModel(tabel);
-        // kolom ID disembunyikan, datanya tetap bisa dibaca lewat getModel()
-        tPengguna.removeColumn(tPengguna.getColumnModel().getColumn(0));
+        komponenTabel.isi(tPengguna, new String[]{"ID Pengguna", "Nama", "Username", "Role"}, data, 0);
     }
 
     void bersihkan() {
         idTerpilih = null;
+        roleTerpilih = null;
         tNama.setText("");
         tUser.setText("");
         tPassword.setText("");
         cRole.setSelectedIndex(0);
         tPengguna.clearSelection();
         bSimpan.setText("Simpan Pengguna");
+        
     }
 
     /**

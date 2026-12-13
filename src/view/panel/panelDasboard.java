@@ -11,6 +11,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import model.modelDasboard;
 import model.session;
+import komponen.komponenTabel;
 /**
  *
  * @author Sirdzat
@@ -30,7 +31,7 @@ public class panelDasboard extends javax.swing.JPanel {
         komponenCustom.panelLengkungGaris(jPanel6);
         siapkanTabel();   // <- tambah
     }
-     private static final String[] KOLOM = {"No", "No. Pesanan", "Nama Pelanggan", "Tanggal",
+    private static final String[] KOLOM = {"No", "No. Pesanan", "Nama Pelanggan", "Tanggal",
         "Deadline", "Status", "Pembayaran"};
     private DefaultTableModel modelTabel;
     private final SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", new Locale("id", "ID"));
@@ -43,34 +44,8 @@ public class panelDasboard extends javax.swing.JPanel {
             }
         };
         tblPesananTerbaru.setModel(modelTabel);
-        tblPesananTerbaru.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        tblPesananTerbaru.getTableHeader().setReorderingAllowed(false);
-        tblPesananTerbaru.setRowHeight(42);
-        tblPesananTerbaru.setShowGrid(false);
-        tblPesananTerbaru.setIntercellSpacing(new java.awt.Dimension(0, 0));
-        tblPesananTerbaru.setFont(new java.awt.Font("Poppins", 0, 14));
-        tblPesananTerbaru.setSelectionBackground(new java.awt.Color(252, 228, 236));
-        tblPesananTerbaru.setSelectionForeground(java.awt.Color.BLACK);
-        tblPesananTerbaru.setFillsViewportHeight(true);
-        jScrollPane1.getViewport().setBackground(java.awt.Color.WHITE);
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(210, 185, 195)));
-
-        javax.swing.table.JTableHeader header = tblPesananTerbaru.getTableHeader();
-        header.setFont(new java.awt.Font("Poppins SemiBold", 0, 14));
-        header.setBackground(new java.awt.Color(252, 228, 236));
-        header.setPreferredSize(new java.awt.Dimension(header.getPreferredSize().width, 42));
-        if (header.getDefaultRenderer() instanceof javax.swing.table.DefaultTableCellRenderer) {
-            ((javax.swing.table.DefaultTableCellRenderer) header.getDefaultRenderer())
-                    .setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        }
-
-        javax.swing.table.DefaultTableCellRenderer tengah = new javax.swing.table.DefaultTableCellRenderer();
-        tengah.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        for (int i = 3; i < KOLOM.length; i++) {
-            tblPesananTerbaru.getColumnModel().getColumn(i).setCellRenderer(tengah);
-        }
-        tblPesananTerbaru.getColumnModel().getColumn(0).setCellRenderer(tengah);
-        tblPesananTerbaru.getColumnModel().getColumn(0).setMaxWidth(50);
+        komponenTabel.gaya(tblPesananTerbaru, jScrollPane1, 1, 2);   // No. Pesanan dan Nama rata kiri
+        komponenTabel.lebar(tblPesananTerbaru, 0, 50);               // kolom No sempit
 
         // data dimuat ulang setiap panel tampil (mis. setelah ada transaksi baru)
         addHierarchyListener(e -> {

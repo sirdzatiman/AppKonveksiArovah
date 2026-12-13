@@ -4,12 +4,12 @@
  */
 package view.panel;
 import java.util.List;
+import java.util.ArrayList;
 import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
 import model.modelPengeluaran;
 import model.session;
 import komponen.komponenCustom;
-
+import komponen.komponenTabel;
 /**
  *
  * @author Sirdzat
@@ -22,8 +22,8 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
     public panelPengeluaran1() {
         initComponents();
         komponenCustom.lengkung(tJumlah, tJenis, tTotal, jJumlah, cSatuan, btnHapus, btnSimpan, btnBatal1);
-        komponenCustom.panelLengkungGaris(pnlJenis);
-        komponenCustom.tabel(tPengeluaran, jScrollPane2, 1, 4);   
+        komponenCustom.panelLengkungGaris(pnlJenis); 
+        komponenTabel.gaya(tPengeluaran, jScrollPane2);
         loadTable();
         bersihkan();
         
@@ -32,55 +32,22 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
     String penggunaTerpilih = null;
     java.sql.Date tanggalTerpilih = null;    
     void loadTable() {
-        DefaultTableModel tabel = new DefaultTableModel() {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-
-        tabel.addColumn("ID Pengeluaran");
-        tabel.addColumn("ID Pengguna");
-        tabel.addColumn("Tanggal");
-        tabel.addColumn("Jenis Kain");
-        tabel.addColumn("Jumlah");
-        tabel.addColumn("Satuan");
-        tabel.addColumn("Kebutuhan Lain");
-        tabel.addColumn("Total Harga");
-
-        modelPengeluaran pengeluaran = new modelPengeluaran();
-        List<modelPengeluaran> daftar = pengeluaran.tampilSemua();
-
-        for (int i = 0; i < daftar.size(); i++) {
-            String id = daftar.get(i).getIdPengeluaran();
-            String pengguna = daftar.get(i).getIdPengguna();
-            java.sql.Date tanggal = daftar.get(i).getTanggal();
-            String jenis = daftar.get(i).getJenisKain();
-            String lain = daftar.get(i).getKebutuhanLain();
-            int total = daftar.get(i).getTotalHarga();
-
+        List<Object[]> data = new ArrayList<>();
+        for (modelPengeluaran p : new modelPengeluaran().tampilSemua()) {
             // jumlah 0 berarti tidak diisi, 20.00 -> 20
             String jumlah = "";
             String satuan = "";
-            if (daftar.get(i).getJumlah() > 0) {
-                jumlah = java.math.BigDecimal.valueOf(daftar.get(i).getJumlah())
-                        .stripTrailingZeros().toPlainString();
-                satuan = daftar.get(i).getSatuan() == null ? "" : daftar.get(i).getSatuan();
+            if (p.getJumlah() > 0) {
+                jumlah = java.math.BigDecimal.valueOf(p.getJumlah()).stripTrailingZeros().toPlainString();
+                satuan = p.getSatuan() == null ? "" : p.getSatuan();
             }
-
-            Object[] baris = {
-                id, pengguna, tanggal, jenis, jumlah, satuan, lain, total
-            };
-
-            tabel.addRow(baris);
+            data.add(new Object[]{p.getIdPengeluaran(), p.getIdPengguna(), p.getTanggal(),
+                p.getJenisKain(), jumlah, satuan, p.getKebutuhanLain(), p.getTotalHarga()});
         }
-
-        tPengeluaran.setModel(tabel);
-        // kolom ID Pengeluaran dan ID Pengguna disembunyikan, datanya tetap bisa dibaca lewat getModel()
-        tPengeluaran.removeColumn(tPengeluaran.getColumnModel().getColumn(0));
-        tPengeluaran.removeColumn(tPengeluaran.getColumnModel().getColumn(0));
-
-   }
+        komponenTabel.isi(tPengeluaran, new String[]{"ID Pengeluaran", "ID Pengguna", "Tanggal",
+            "Jenis Kain", "Jumlah", "Satuan", "Kebutuhan Lain", "Total Harga"}, data, 0, 1);
+    }
+   
    void bersihkan() {
         idTerpilih = null;
         penggunaTerpilih = null;

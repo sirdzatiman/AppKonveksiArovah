@@ -4,14 +4,6 @@
  */
 package view.panel;
 
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
-import javax.swing.JPanel;
 import com.formdev.flatlaf.FlatClientProperties;
 import java.awt.Frame;
 import java.awt.Window;
@@ -20,7 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import javax.swing.JOptionPane;
-import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import javax.swing.event.DocumentEvent;
@@ -31,6 +22,8 @@ import model.modelTransaksi;
 import view.popup.cetakPesanan;
 import view.popup.editPesanan;
 import view.popup.popupKonfirmasiHapus;
+import komponen.komponenTabel;
+import komponen.komponenCustom;
 
 /**
  *
@@ -43,65 +36,14 @@ public class tabelSemua extends javax.swing.JPanel {
      */
     public tabelSemua() {
         initComponents();
-        btnCetak.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
-        btnEdit.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
-        btnHapus.putClientProperty(
-                FlatClientProperties.STYLE, "arc: 20"
-        );
-        panelLengkungGaris(pnlCari);
-        panelLengkungGaris(pnlUtama);
+
+        komponenCustom.lengkung(btnCetak, btnEdit, btnHapus);
+        komponenCustom.panelLengkungGaris(pnlCari);
+        komponenCustom.panelLengkungGaris(pnlUtama);
 
         siapkanTabel();
     }
-
-    void panelLengkungGaris(JPanel p) {
-        p.setOpaque(false);
-
-        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
-
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-
-                int arc = 20;
-
-                // Background panel
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                // Garis border panel
-                g2.setColor(new Color(210, 185, 195));
-                g2.setStroke(new BasicStroke(1.2f));
-
-                g2.drawRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                g2.dispose();
-            }
-        });
-
-        p.repaint();
-    }
-
+ 
     private static final String[] KOLOM = {"No. Pesanan", "Nama Pelanggan", "Tanggal",
         "Deadline", "Status", "Pembayaran"};
 
@@ -119,27 +61,7 @@ public class tabelSemua extends javax.swing.JPanel {
             }
         };
         jTable1.setModel(modelTabel);
-        jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        jTable1.getTableHeader().setReorderingAllowed(false);
-        jTable1.setRowHeight(42);
-        jTable1.setShowGrid(false);
-        jTable1.setIntercellSpacing(new java.awt.Dimension(0, 0));
-        jTable1.setFont(new java.awt.Font("Poppins", 0, 14));
-
-        javax.swing.table.JTableHeader header = jTable1.getTableHeader();
-        header.setFont(new java.awt.Font("Poppins SemiBold", 0, 14));
-        header.setBackground(new java.awt.Color(252, 228, 236));
-        header.setPreferredSize(new java.awt.Dimension(header.getPreferredSize().width, 42));
-        if (header.getDefaultRenderer() instanceof javax.swing.table.DefaultTableCellRenderer) {
-            ((javax.swing.table.DefaultTableCellRenderer) header.getDefaultRenderer())
-                    .setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        }
-
-        javax.swing.table.DefaultTableCellRenderer tengah = new javax.swing.table.DefaultTableCellRenderer();
-        tengah.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        for (int i = 2; i < KOLOM.length; i++) {
-            jTable1.getColumnModel().getColumn(i).setCellRenderer(tengah);
-        }
+        komponenTabel.gaya(jTable1, jScrollPane1);
 
         // teks awal "Cari nama/no.pesanan" jadi placeholder agar tidak ikut dicari
         String awal = jTextField8.getText();

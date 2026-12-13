@@ -27,6 +27,7 @@ public class komponenTabel {
     private komponenTabel() {
     }
     private static final int TINGGI_BARIS = 42;
+    private static final Color PINK_MUDA = new Color(252, 228, 236);
 
     public static void gaya(JTable tabel, JScrollPane scroll) {
         gaya(tabel, scroll, 0, 1);
@@ -38,6 +39,9 @@ public class komponenTabel {
         tabel.setShowGrid(false);
         tabel.setIntercellSpacing(new Dimension(0, 0));
         tabel.setFont(new Font("Poppins", Font.PLAIN, 14));
+        
+        tabel.setSelectionBackground(PINK_MUDA);
+        tabel.setSelectionForeground(Color.BLACK);
 
         JTableHeader kepala = tabel.getTableHeader();
         kepala.setReorderingAllowed(false);

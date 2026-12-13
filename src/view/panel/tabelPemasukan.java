@@ -4,8 +4,8 @@
  */
 package view.panel;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
 import model.modelLaporan;
+import komponen.komponenTabel;
 /**
  *
  * @author Sirdzat
@@ -15,29 +15,20 @@ public class tabelPemasukan extends javax.swing.JPanel {
     /**
      * Creates new form tabelPemasukan
      */
-    public tabelPemasukan() {
-        initComponents();
-    }
-    public void tampilData(int bulan, int tahun) {
-    DefaultTableModel tm = new DefaultTableModel(new String[]{
+    private static final String[] KOLOM = {
         "ID", "No Pesanan", "Nama Pelanggan", "Tanggal Pesan",
         "Deadline", "Status Pesanan", "Status Pembayaran"
-    }, 0) {
-        @Override
-        public boolean isCellEditable(int row, int column) {
-            return false;
-        }
     };
-
-    List<Object[]> data = model.tabelPemasukan(bulan, tahun);
-    for (Object[] baris : data) {
-        tm.addRow(baris);
+    public tabelPemasukan() {
+        initComponents();
+        komponenTabel.gaya(tblPemasukan, jScrollPane1, 1);
     }
-    tblPemasukan.setModel(tm);
+    public void tampilData(int bulan, int tahun) {
+        List<Object[]> data = model.tabelPemasukan(bulan, tahun);
 
-    // sembunyikan kolom ID, datanya tetap ada di model
-    tblPemasukan.getColumnModel().removeColumn(tblPemasukan.getColumnModel().getColumn(0));
-}
+        // kolom 0 (ID) disembunyikan, datanya tetap ada di model
+        komponenTabel.isi(tblPemasukan, KOLOM, data, 0);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.

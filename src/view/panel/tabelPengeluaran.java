@@ -6,8 +6,8 @@ package view.panel;
 import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
-import javax.swing.table.DefaultTableModel;
 import model.modelLaporan;
+import komponen.komponenTabel;
 /**
  *
  * @author Sirdzat
@@ -17,31 +17,30 @@ public class tabelPengeluaran extends javax.swing.JPanel {
     /**
      * Creates new form tabelPengeluaran
      */
+    private static final String[] KOLOM = {
+        "Tanggal", "Jenis Kain", "Jumlah", "Satuan",
+        "Kebutuhan Lain", "Total Harga"
+    };
     public tabelPengeluaran() {
         initComponents();
+        komponenTabel.gaya(tblPengeluaran, jScrollPane1, 1, 4);
     }
     
     public void tampilData(int bulan, int tahun) {
-    DefaultTableModel tm = new DefaultTableModel(new String[]{
-        "Tanggal", "Jenis Kain", "Jumlah", "Satuan",
-        "Kebutuhan Lain", "Total Harga"
-    }, 0) {
-        @Override
-        public boolean isCellEditable(int row, int column) {
-            return false;
-        }
-    };
-
     NumberFormat nf = NumberFormat.getInstance(new Locale("id", "ID"));
-    List<Object[]> data = model.tabelPengeluaran(bulan, tahun);
-    for (Object[] baris : data) {
-        if (baris[5] != null) {
-            baris[5] = "Rp " + nf.format(((Number) baris[5]).longValue());
+        List<Object[]> data = model.tabelPengeluaran(bulan, tahun);
+
+        for (Object[] baris : data) {
+            if (baris[5] != null) {
+                baris[5] = "Rp " + nf.format(((Number) baris[5]).longValue());
+            }
         }
-        tm.addRow(baris);
+
+        komponenTabel.isi(tblPengeluaran, KOLOM, data);
     }
-    tblPengeluaran.setModel(tm);
-}
+
+    // initComponents() dan variabel tetap seperti semula
+
 
     /**
      * This method is called from within the constructor to initialize the form.
