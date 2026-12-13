@@ -93,7 +93,6 @@ public class komponenTabel {
     public static void sembunyikan(JTable tabel, int... kolom) {
         int[] urut = kolom.clone();
         Arrays.sort(urut);
-        // dihapus dari belakang supaya nomor kolom lain tidak bergeser
         for (int i = urut.length - 1; i >= 0; i--) {
             tabel.removeColumn(tabel.getColumnModel().getColumn(urut[i]));
         }

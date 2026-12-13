@@ -3,6 +3,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.popup;
+import java.awt.BorderLayout;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import model.modelPesanan;
 
 /**
  *
@@ -10,19 +21,222 @@ package view.popup;
  */
 public class editPesanan extends javax.swing.JPanel {
 
+    private String idPesanan;
+    private modelPesanan pesanan;
+    private int sudahDibayar;
+
+    private JTextField txtNama, txtWa, txtItem, txtKain, txtModel, txtWarna, txtTotal, txtBiaya;
+    private JSpinner spS, spM, spL, spXl;
+
     /**
      * Creates new form editPesanan
      */
     public editPesanan() {
         initComponents();
-      
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Proses", "Selesai"}));
+
+        txtNama = jadikanIsian(jLabel5, jPanel7);
+        txtWa = jadikanIsian(jLabel8, jPanel11);
+        txtItem = jadikanIsian(jLabel10, jPanel13);
+        txtKain = jadikanIsian(jLabel12, jPanel16);
+        txtModel = jadikanIsian(jLabel14, jPanel18);
+        txtWarna = jadikanIsian(jLabel16, jPanel20);
+        txtTotal = jadikanIsian(jLabel23, jPanel25);
+        txtBiaya = jadikanIsian(jLabel25, jPanel27);
+
+        jPanel42.setLayout(new javax.swing.BoxLayout(jPanel42, javax.swing.BoxLayout.Y_AXIS));
+        jPanel45.setLayout(new javax.swing.BoxLayout(jPanel45, javax.swing.BoxLayout.Y_AXIS));
+
+        spS = buatSpinner("S", jPanel42);
+        spM = buatSpinner("M", jPanel42);
+        spL = buatSpinner("L", jPanel45);
+        spXl = buatSpinner("XL", jPanel45);
+
+        spS.addChangeListener(e -> hitungUlang());
+        spM.addChangeListener(e -> hitungUlang());
+        spL.addChangeListener(e -> hitungUlang());
+        spXl.addChangeListener(e -> hitungUlang());
+
+        DocumentListener dl = new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                hitungUlang();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                hitungUlang();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                hitungUlang();
+            }
+        };
+        txtTotal.getDocument().addDocumentListener(dl);
+        txtBiaya.getDocument().addDocumentListener(dl);
+
         jButton1.addActionListener(e -> tutup());
+        jButton2.addActionListener(e -> simpan());
     }
-    
-    private String idPesanan;
-    
+
+    private JTextField jadikanIsian(JLabel label, JPanel induk) {
+        JTextField t = new JTextField();
+        t.setFont(label.getFont());
+        t.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)),
+                label.getBorder()));
+        induk.remove(label);
+        induk.add(t, BorderLayout.CENTER);
+        induk.revalidate();
+        induk.repaint();
+        return t;
+    }
+
+    private JSpinner buatSpinner(String judul, JPanel induk) {
+        JSpinner sp = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
+        sp.setFont(new java.awt.Font("Poppins", 0, 14));
+        sp.setPreferredSize(new java.awt.Dimension(120, 36));
+
+        JLabel lbl = new JLabel(judul);
+        lbl.setFont(new java.awt.Font("Poppins", 1, 14));
+        lbl.setPreferredSize(new java.awt.Dimension(36, 36));
+
+        JPanel baris = new JPanel(new BorderLayout(8, 0));
+        baris.setOpaque(false);
+        baris.add(lbl, BorderLayout.WEST);
+        baris.add(sp, BorderLayout.CENTER);
+
+        JPanel pembungkus = new JPanel(new BorderLayout());
+        pembungkus.setOpaque(false);
+        pembungkus.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+        pembungkus.add(baris, BorderLayout.NORTH);
+        pembungkus.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 56));
+
+        induk.add(pembungkus);
+        return sp;
+    }
+
+    private int angka(JTextField t) {
+        String s = t.getText().replaceAll("[^0-9]", "");
+        if (s.isEmpty()) {
+            return 0;
+        }
+        return (int) Math.min(Long.parseLong(s.substring(0, Math.min(s.length(), 10))), Integer.MAX_VALUE);
+    }
+
+    private int nilai(JSpinner sp) {
+        try {
+            sp.commitEdit();
+        } catch (java.text.ParseException ex) {
+
+        }
+        return (Integer) sp.getValue();
+    }
+
+    private String rupiah(int angka) {
+        return "Rp " + String.format("%,d", angka).replace(',', '.');
+    }
+
+    private void hitungUlang() {
+        if (spXl == null || txtBiaya == null) {
+            return; 
+        }
+        int jumlah = nilai(spS) + nilai(spM) + nilai(spL) + nilai(spXl);
+        jLabel20.setText(String.valueOf(jumlah));
+        int sisa = Math.max(angka(txtTotal) + angka(txtBiaya) - sudahDibayar, 0);
+        jLabel29.setText(rupiah(sisa));
+    }
+
     public void setIdPesanan(String id) {
         this.idPesanan = id;
+        muatData();
+    }
+
+    private void muatData() {
+        pesanan = new modelPesanan().cariId(idPesanan);
+
+        if (pesanan == null) {
+            JOptionPane.showMessageDialog(this, "Data pesanan tidak ditemukan");
+            return;
+        }
+
+        sudahDibayar = Math.max(pesanan.getTotalHarga() + pesanan.getBiayaTambahan()
+                - pesanan.getSisaPembayaran(), 0);
+
+        txtNama.setText(pesanan.getNamaPelanggan());
+        txtWa.setText(pesanan.getNoWhatsapp());
+        txtItem.setText(pesanan.getItem());
+        txtKain.setText(pesanan.getKain());
+        txtModel.setText(pesanan.getModel());
+        txtWarna.setText(pesanan.getWarna());
+        txtTotal.setText(String.valueOf(pesanan.getTotalHarga()));
+        txtBiaya.setText(String.valueOf(pesanan.getBiayaTambahan()));
+
+        spS.setValue(pesanan.getUkuranS());
+        spM.setValue(pesanan.getUkuranM());
+        spL.setValue(pesanan.getUkuranL());
+        spXl.setValue(pesanan.getUkuranXl());
+
+        jLabel27.setText(rupiah(pesanan.getDp())); // DP hanya tampil
+
+        jDateChooser2.setDate(pesanan.getDeadline());
+        jComboBox1.setSelectedItem("selesai".equals(pesanan.getStatusPesanan()) ? "Selesai" : "Proses");
+        jTextArea1.setText(pesanan.getRequest() == null ? "" : pesanan.getRequest());
+
+        hitungUlang();
+    }
+
+    private boolean kosong(JTextField t) {
+        return t.getText().trim().isEmpty();
+    }
+
+    private void simpan() {
+        if (pesanan == null) {
+            return;
+        }
+        if (kosong(txtNama) || kosong(txtWa) || kosong(txtItem) || kosong(txtKain)
+                || kosong(txtWarna)) {
+            JOptionPane.showMessageDialog(this, "Field bertanda * harus diisi");
+            return;
+        }
+        if (!txtWa.getText().trim().matches("[0-9]{8,15}")) {
+            JOptionPane.showMessageDialog(this, "No. WhatsApp harus 8-15 digit angka");
+            return;
+        }
+        if (jDateChooser2.getDate() == null) {
+            JOptionPane.showMessageDialog(this, "Deadline harus diisi");
+            return;
+        }
+        int jumlah = nilai(spS) + nilai(spM) + nilai(spL) + nilai(spXl);
+        if (jumlah <= 0) {
+            JOptionPane.showMessageDialog(this, "Jumlah ukuran minimal 1");
+            return;
+        }
+
+        pesanan.setNamaPelanggan(txtNama.getText().trim());
+        pesanan.setNoWhatsapp(txtWa.getText().trim());
+        pesanan.setItem(txtItem.getText().trim());
+        pesanan.setKain(txtKain.getText().trim());
+        pesanan.setModel(txtModel.getText().trim());
+        pesanan.setWarna(txtWarna.getText().trim());
+        pesanan.setTotalHarga(angka(txtTotal));
+        pesanan.setBiayaTambahan(angka(txtBiaya));
+        pesanan.setUkuranS(nilai(spS));
+        pesanan.setUkuranM(nilai(spM));
+        pesanan.setUkuranL(nilai(spL));
+        pesanan.setUkuranXl(nilai(spXl));
+        pesanan.setDeadline(new java.sql.Date(jDateChooser2.getDate().getTime()));
+        pesanan.setStatusPesanan("Selesai".equals(jComboBox1.getSelectedItem()) ? "selesai" : "proses");
+        pesanan.setRequest(jTextArea1.getText());
+
+        if (pesanan.ubah()) {
+            JOptionPane.showMessageDialog(this, "Perubahan berhasil disimpan");
+            tutup();
+        } else {
+            JOptionPane.showMessageDialog(this, "Gagal menyimpan, cek pesan di Output NetBeans");
+        }
     }
 
     private void tutup() {
@@ -31,6 +245,7 @@ public class editPesanan extends javax.swing.JPanel {
             w.dispose();
         }
     }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -119,16 +334,13 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel36 = new javax.swing.JPanel();
         jPanel39 = new javax.swing.JPanel();
         jPanel40 = new javax.swing.JPanel();
-        jPanel41 = new javax.swing.JPanel();
-        jLabel33 = new javax.swing.JLabel();
         jPanel42 = new javax.swing.JPanel();
         jPanel43 = new javax.swing.JPanel();
-        jPanel44 = new javax.swing.JPanel();
-        jLabel34 = new javax.swing.JLabel();
         jPanel45 = new javax.swing.JPanel();
 
         setLayout(new java.awt.BorderLayout());
 
+        jPanel1.setBackground(new java.awt.Color(252, 244, 246));
         jPanel1.setPreferredSize(new java.awt.Dimension(976, 100));
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -205,9 +417,10 @@ public class editPesanan extends javax.swing.JPanel {
 
         jPanel3.add(jPanel38, java.awt.BorderLayout.EAST);
 
+        jPanel37.setBackground(new java.awt.Color(255, 255, 255));
         jPanel37.setLayout(new java.awt.BorderLayout());
 
-        jLabel32.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel32.setBackground(new java.awt.Color(252, 244, 246));
         jLabel32.setFont(new java.awt.Font("Poppins SemiBold", 0, 15)); // NOI18N
         jLabel32.setText("Request");
         jLabel32.setMaximumSize(new java.awt.Dimension(43, 25));
@@ -349,13 +562,17 @@ public class editPesanan extends javax.swing.JPanel {
 
         jPanel2.add(jPanel4, java.awt.BorderLayout.LINE_END);
 
+        jPanel5.setBackground(new java.awt.Color(252, 244, 246));
         jPanel5.setLayout(new java.awt.BorderLayout());
 
+        jPanel8.setBackground(new java.awt.Color(255, 255, 255));
         jPanel8.setPreferredSize(new java.awt.Dimension(656, 80));
         jPanel8.setLayout(new java.awt.GridLayout(1, 1, 10, 0));
 
+        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
         jPanel6.setLayout(new java.awt.BorderLayout(0, 7));
 
+        jLabel4.setBackground(new java.awt.Color(255, 255, 255));
         jLabel4.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
         jLabel4.setText("Nama Pelanggan* ");
         jLabel4.setPreferredSize(new java.awt.Dimension(37, 25));
@@ -373,6 +590,7 @@ public class editPesanan extends javax.swing.JPanel {
 
         jPanel8.add(jPanel6);
 
+        jPanel9.setBackground(new java.awt.Color(255, 255, 255));
         jPanel9.setLayout(new java.awt.BorderLayout(5, 7));
 
         jLabel6.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
@@ -406,8 +624,10 @@ public class editPesanan extends javax.swing.JPanel {
 
         jPanel8.add(jPanel9);
 
+        jPanel12.setBackground(new java.awt.Color(255, 255, 255));
         jPanel12.setLayout(new java.awt.BorderLayout(0, 7));
 
+        jLabel9.setBackground(new java.awt.Color(252, 244, 246));
         jLabel9.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
         jLabel9.setText("Item*");
         jLabel9.setPreferredSize(new java.awt.Dimension(37, 25));
@@ -427,9 +647,11 @@ public class editPesanan extends javax.swing.JPanel {
 
         jPanel5.add(jPanel8, java.awt.BorderLayout.PAGE_START);
 
+        jPanel14.setBackground(new java.awt.Color(255, 255, 255));
         jPanel14.setPreferredSize(new java.awt.Dimension(656, 80));
         jPanel14.setLayout(new java.awt.GridLayout(1, 1, 10, 0));
 
+        jPanel15.setBackground(new java.awt.Color(255, 255, 255));
         jPanel15.setLayout(new java.awt.BorderLayout(0, 7));
 
         jLabel11.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
@@ -449,6 +671,7 @@ public class editPesanan extends javax.swing.JPanel {
 
         jPanel14.add(jPanel15);
 
+        jPanel17.setBackground(new java.awt.Color(255, 255, 255));
         jPanel17.setLayout(new java.awt.BorderLayout(0, 7));
 
         jLabel13.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
@@ -468,6 +691,7 @@ public class editPesanan extends javax.swing.JPanel {
 
         jPanel14.add(jPanel17);
 
+        jPanel19.setBackground(new java.awt.Color(255, 255, 255));
         jPanel19.setLayout(new java.awt.BorderLayout(0, 7));
 
         jLabel15.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
@@ -490,6 +714,7 @@ public class editPesanan extends javax.swing.JPanel {
 
         jPanel5.add(jPanel14, java.awt.BorderLayout.PAGE_END);
 
+        jPanel21.setBackground(new java.awt.Color(255, 255, 255));
         jPanel21.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 1, 1, 1));
         jPanel21.setLayout(new java.awt.BorderLayout());
 
@@ -500,6 +725,7 @@ public class editPesanan extends javax.swing.JPanel {
         jLabel17.setPreferredSize(new java.awt.Dimension(43, 20));
         jPanel21.add(jLabel17, java.awt.BorderLayout.PAGE_START);
 
+        jPanel22.setBackground(new java.awt.Color(255, 255, 255));
         jPanel22.setPreferredSize(new java.awt.Dimension(654, 40));
 
         jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -508,6 +734,7 @@ public class editPesanan extends javax.swing.JPanel {
         jLabel19.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
         jLabel19.setText("Jumlah Pesanan    :");
 
+        jLabel20.setBackground(new java.awt.Color(252, 244, 246));
         jLabel20.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
         jLabel20.setText("100");
 
@@ -542,56 +769,18 @@ public class editPesanan extends javax.swing.JPanel {
 
         jPanel40.setLayout(new java.awt.BorderLayout());
 
-        jPanel41.setPreferredSize(new java.awt.Dimension(173, 35));
-
-        jLabel33.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
-        jLabel33.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel33.setText("Ukuran");
-
-        javax.swing.GroupLayout jPanel41Layout = new javax.swing.GroupLayout(jPanel41);
-        jPanel41.setLayout(jPanel41Layout);
-        jPanel41Layout.setHorizontalGroup(
-            jPanel41Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel33, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 317, Short.MAX_VALUE)
-        );
-        jPanel41Layout.setVerticalGroup(
-            jPanel41Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel33, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
-        );
-
-        jPanel40.add(jPanel41, java.awt.BorderLayout.PAGE_START);
-
         jPanel42.setBackground(new java.awt.Color(255, 255, 255));
         jPanel42.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 1, 10));
-        jPanel42.setLayout(new java.awt.GridLayout());
+        jPanel42.setLayout(new java.awt.GridLayout(1, 0));
         jPanel40.add(jPanel42, java.awt.BorderLayout.CENTER);
 
         jPanel39.add(jPanel40);
 
         jPanel43.setLayout(new java.awt.BorderLayout());
 
-        jPanel44.setPreferredSize(new java.awt.Dimension(173, 35));
-
-        jLabel34.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
-        jLabel34.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel34.setText("Ukuran");
-
-        javax.swing.GroupLayout jPanel44Layout = new javax.swing.GroupLayout(jPanel44);
-        jPanel44.setLayout(jPanel44Layout);
-        jPanel44Layout.setHorizontalGroup(
-            jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel34, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 317, Short.MAX_VALUE)
-        );
-        jPanel44Layout.setVerticalGroup(
-            jPanel44Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel34, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
-        );
-
-        jPanel43.add(jPanel44, java.awt.BorderLayout.PAGE_START);
-
         jPanel45.setBackground(new java.awt.Color(255, 255, 255));
         jPanel45.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 1, 10));
-        jPanel45.setLayout(new java.awt.GridLayout());
+        jPanel45.setLayout(new java.awt.GridLayout(1, 0));
         jPanel43.add(jPanel45, java.awt.BorderLayout.CENTER);
 
         jPanel39.add(jPanel43);
@@ -639,8 +828,6 @@ public class editPesanan extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
     private javax.swing.JLabel jLabel32;
-    private javax.swing.JLabel jLabel33;
-    private javax.swing.JLabel jLabel34;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
@@ -682,10 +869,8 @@ public class editPesanan extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel39;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel40;
-    private javax.swing.JPanel jPanel41;
     private javax.swing.JPanel jPanel42;
     private javax.swing.JPanel jPanel43;
-    private javax.swing.JPanel jPanel44;
     private javax.swing.JPanel jPanel45;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;

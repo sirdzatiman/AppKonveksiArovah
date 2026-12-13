@@ -8,8 +8,6 @@ import java.awt.*;
 import javax.swing.*;
 import javax.swing.plaf.PanelUI;
 import com.formdev.flatlaf.FlatClientProperties;
-import javax.swing.table.DefaultTableCellRenderer;
-import javax.swing.table.JTableHeader;
 
 /**
  *
@@ -17,9 +15,6 @@ import javax.swing.table.JTableHeader;
  */
 public class komponenCustom {
 
-    // =====================================
-    // PANEL LENGKUNG + GARIS BORDER
-    // =====================================
     public static void panelLengkungGaris(JPanel p) {
 
         p.setOpaque(false);
@@ -68,9 +63,6 @@ public class komponenCustom {
         p.repaint();
     }
 
-    // =====================================
-    // PANEL LENGKUNG TANPA BORDER
-    // =====================================
     public static void panelLengkung(JPanel p) {
 
         p.setBorder(
@@ -107,9 +99,6 @@ public class komponenCustom {
         p.repaint();
     }
 
-    // =====================================
-    // PANEL GARIS
-    // =====================================
     public static void panelGaris(JPanel p) {
 
         p.setOpaque(false);
@@ -139,9 +128,6 @@ public class komponenCustom {
         p.repaint();
     }
 
-    // =====================================
-    // KOMPONEN LENGKUNG FLATLAF
-    // =====================================
     public static void lengkungKomponen(
             JTextField... fields
     ) {
@@ -197,9 +183,6 @@ public class komponenCustom {
         }
     }
 
-    // =====================================
-    // TOMBOL UTAMA: latar pink, tulisan putih (contoh: Simpan)
-    // =====================================
     public static void tombolPink(JButton... tombol) {
         for (JButton b : tombol) {
             b.setBackground(PINK);
@@ -233,49 +216,5 @@ public class komponenCustom {
         kolom.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, teks);
         kolom.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, teks);
         
-    }
-    
-    public static void tabel(JTable tabel, JScrollPane scroll, int... kolomKiri) {
-        tabel.setRowHeight(42);
-        tabel.setShowGrid(false);
-        tabel.setIntercellSpacing(new Dimension(0, 0));
-        tabel.setFont(new Font("Poppins", Font.PLAIN, 14));
-        tabel.setSelectionBackground(PINK_HEADER);
-        tabel.setSelectionForeground(Color.BLACK);
-        tabel.setFillsViewportHeight(true);
-        tabel.getTableHeader().setReorderingAllowed(false);
-
-        JTableHeader kepala = tabel.getTableHeader();
-        kepala.setFont(new Font("Poppins SemiBold", Font.PLAIN, 14));
-        kepala.setBackground(PINK_HEADER);
-        kepala.setPreferredSize(new Dimension(kepala.getPreferredSize().width, 42));
-        if (kepala.getDefaultRenderer() instanceof DefaultTableCellRenderer) {
-            ((DefaultTableCellRenderer) kepala.getDefaultRenderer())
-                    .setHorizontalAlignment(SwingConstants.CENTER);
-        }
-        
-        DefaultTableCellRenderer isi = new DefaultTableCellRenderer() {
-            @Override
-            public Component getTableCellRendererComponent(JTable t, Object nilai,
-                    boolean dipilih, boolean fokus, int baris, int kolom) {
-                super.getTableCellRendererComponent(t, nilai, dipilih, fokus, baris, kolom);
-                boolean kiri = false;
-                for (int k : kolomKiri) {
-                    if (k == kolom) {
-                        kiri = true;
-                    }
-                }
-                setHorizontalAlignment(kiri ? SwingConstants.LEFT : SwingConstants.CENTER);
-                return this;
-            }
-        };
-        tabel.setDefaultRenderer(Object.class, isi);
-        tabel.setDefaultRenderer(Number.class, isi);
-
-        if (scroll != null) {
-            scroll.getViewport().setBackground(Color.WHITE);
-            scroll.setBorder(BorderFactory.createLineBorder(GARIS));
-        }
-    }
-  
+    }  
 }

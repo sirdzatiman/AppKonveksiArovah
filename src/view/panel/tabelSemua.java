@@ -11,6 +11,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
@@ -30,6 +31,12 @@ import komponen.komponenCustom;
  * @author Sirdzat
  */
 public class tabelSemua extends javax.swing.JPanel {
+    private static final String[] KOLOM = {"No. Pesanan", "Nama Pelanggan", "Tanggal","Deadline", "Status", "Pembayaran"};
+    private DefaultTableModel modelTabel;
+    private final List<String> daftarId = new ArrayList<>(); 
+    private final SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", new Locale("id", "ID"));
+    private String status = ""; 
+    private Timer tunda;
 
     /**
      * Creates new form tabelSemua
@@ -43,16 +50,7 @@ public class tabelSemua extends javax.swing.JPanel {
 
         siapkanTabel();
     }
- 
-    private static final String[] KOLOM = {"No. Pesanan", "Nama Pelanggan", "Tanggal",
-        "Deadline", "Status", "Pembayaran"};
-
-    private DefaultTableModel modelTabel;
-    private final List<String> daftarId = new ArrayList<>(); // id_pesanan sejajar dengan baris tabel
-    private final SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", new Locale("id", "ID"));
-    private String status = ""; // "" = semua, "proses", "selesai"
-    private Timer tunda;
-
+    
     private void siapkanTabel() {
         modelTabel = new DefaultTableModel(KOLOM, 0) {
             @Override
@@ -63,14 +61,14 @@ public class tabelSemua extends javax.swing.JPanel {
         jTable1.setModel(modelTabel);
         komponenTabel.gaya(jTable1, jScrollPane1);
 
-        // teks awal "Cari nama/no.pesanan" jadi placeholder agar tidak ikut dicari
+        // teks awal "Cari nama/no.pesanan" dijadikan placeholder agar tidak ikut dicari
         String awal = jTextField8.getText();
         if (!awal.isEmpty()) {
             jTextField8.setText("");
             jTextField8.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, awal);
         }
 
-        // cari: tunggu 300 ms setelah selesai mengetik
+        // cari otomatis 300 ms setelah selesai mengetik
         tunda = new Timer(300, e -> muat());
         tunda.setRepeats(false);
         jTextField8.getDocument().addDocumentListener(new DocumentListener() {
@@ -90,7 +88,7 @@ public class tabelSemua extends javax.swing.JPanel {
             }
         });
 
-        // data dimuat ulang setiap panel ini tampil (mis. setelah transaksi baru disimpan)
+        // muat ulang setiap panel ini tampil (mis. setelah transaksi baru disimpan)
         jTable1.addHierarchyListener(e -> {
             if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0
                     && jTable1.isShowing()) {
@@ -101,14 +99,14 @@ public class tabelSemua extends javax.swing.JPanel {
         aturTombolEdit();
     }
 
-// dipanggil panelPesanan saat tombol filter diklik: "", "proses", atau "selesai"
+    // dipanggil panelPesanan saat tombol filter diklik: "", "proses", atau "selesai"
     public void setStatus(String statusBaru) {
         status = statusBaru;
         aturTombolEdit();
         muat();
     }
 
-// tombol pensil hanya tampil pada filter Proses
+    // tombol pensil hanya tampil pada filter Proses
     private void aturTombolEdit() {
         btnEdit.setVisible("proses".equals(status));
     }
@@ -131,7 +129,7 @@ public class tabelSemua extends javax.swing.JPanel {
         }
     }
 
-// baris terpilih (indeks model), -1 jika belum ada yang dipilih
+    // indeks model baris terpilih, -1 jika belum ada yang dipilih
     private int barisTerpilih() {
         int baris = jTable1.getSelectedRow();
         if (baris < 0) {
@@ -169,9 +167,10 @@ public class tabelSemua extends javax.swing.JPanel {
         editPesanan panel = new editPesanan();
         panel.setIdPesanan(daftarId.get(baris));
 
-        javax.swing.JDialog dialog = new javax.swing.JDialog(frame(), "Edit Pesanan", true);
+        JDialog dialog = new JDialog(frame(), "Edit Pesanan", true);
         dialog.setContentPane(panel);
         dialog.pack();
+        dialog.setSize(1000, 720);
         dialog.setLocationRelativeTo(frame());
         dialog.setVisible(true);
 
@@ -199,6 +198,8 @@ public class tabelSemua extends javax.swing.JPanel {
         }
         muat();
     }
+
+     
 
     /**
      * This method is called from within the constructor to initialize the form.
