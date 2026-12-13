@@ -4,12 +4,26 @@
  */
 package view.popup;
 
+import komponen.komponenCustom;
+import java.awt.Frame;
+import java.sql.Date;
+import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import javax.swing.JOptionPane;
+import model.modelPesanan;
+import model.modelTransaksi;
+import model.session;
+
 /**
  *
  * @author Sirdzat
  */
 public class cetakPesanan extends javax.swing.JDialog {
-    
+
+    private String idPesanan;
+    private modelPesanan dataPesanan;
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(cetakPesanan.class.getName());
 
     /**
@@ -18,12 +32,305 @@ public class cetakPesanan extends javax.swing.JDialog {
     public cetakPesanan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        komponenCustom.panelLengkungGaris(jPanel30);
+
+        jTextArea6.setEditable(false);
+        jTextArea1.setEditable(false);
+
+        jTextArea6.setLineWrap(true);
+        jTextArea1.setLineWrap(true);
+
+        jTextArea6.setWrapStyleWord(true);
+        jTextArea1.setWrapStyleWord(true);
+
+        jButton3.setVisible(false);
+
+        jButton2.addActionListener(e -> aksiTombol());
     }
-    
-    private String idPesanan;
-    
-    public void setIdPesanan(String id){
+
+    public void setIdPesanan(String id) {
         this.idPesanan = id;
+        muatDetailPesanan();
+
+    }
+
+    private void muatDetailPesanan() {
+
+        if (idPesanan == null || idPesanan.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "ID pesanan tidak ditemukan.");
+            dispose();
+            return;
+        }
+
+        dataPesanan = new modelPesanan().cariId(idPesanan);
+
+        if (dataPesanan == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Data pesanan tidak ditemukan.");
+            dispose();
+            return;
+        }
+
+        modelPesanan p = dataPesanan;
+
+        // Informasi pesanan
+        jLabel47.setText(teks(p.getNoPesanan()));
+        jLabel50.setText(formatTanggal(p.getTanggalPesan()));
+        jLabel53.setText(formatTanggal(p.getTanggalSelesai()));
+
+        jLabel56.setText(
+                "selesai".equalsIgnoreCase(p.getStatusPesanan())
+                ? "Selesai" : "Proses"
+        );
+
+        // Informasi pelanggan
+        jLabel24.setText(teks(p.getNamaPelanggan()));
+        jLabel27.setText(teks(p.getNoWhatsapp()));
+
+        // Informasi barang
+        jLabel30.setText(teks(p.getItem()));
+        jLabel33.setText(teks(p.getKain()));
+        jLabel36.setText(teks(p.getModel()));
+        jLabel39.setText(teks(p.getWarna()));
+
+        // Ukuran dan request
+        jTextArea6.setText(rincianUkuran(p));
+        jTextArea1.setText(teks(p.getRequest()));
+
+        // Pembayaran
+        jLabel18.setText(
+                "lunas".equalsIgnoreCase(p.getStatusPembayaran())
+                ? "Lunas" : "DP / Belum Lunas"
+        );
+
+        jLabel21.setText(formatTanggal(p.getTanggalLunas()));
+
+        jLabel60.setText(String.valueOf(p.getJumlahPesanan()));
+
+        jLabel6.setText(rupiah(p.getTotalHarga()));
+        jLabel8.setText(rupiah(p.getBiayaTambahan()));
+        jLabel10.setText(rupiah(p.getDp()));
+        jLabel12.setText(rupiah(p.getSisaPembayaran()));
+        jLabel14.setText(rupiah(p.getTunai()));
+        jLabel15.setText(rupiah(p.getKembalian()));
+
+        // Tombol pembayaran
+        boolean belumLunas = p.getSisaPembayaran() > 0;
+
+        jButton2.setEnabled(true);
+        jButton2.setText(belumLunas ? "Bayar" : "Cetak");
+    }
+
+    private String rincianUkuran(modelPesanan p) {
+
+        StringBuilder sb = new StringBuilder();
+
+        if (p.getUkuranS() > 0) {
+            sb.append("S : ").append(p.getUkuranS()).append(" pcs\n");
+        }
+
+        if (p.getUkuranM() > 0) {
+            sb.append("M : ").append(p.getUkuranM()).append(" pcs\n");
+        }
+
+        if (p.getUkuranL() > 0) {
+            sb.append("L : ").append(p.getUkuranL()).append(" pcs\n");
+        }
+
+        if (p.getUkuranXl() > 0) {
+            sb.append("XL : ").append(p.getUkuranXl()).append(" pcs\n");
+        }
+
+        return sb.length() == 0 ? "-" : sb.toString().trim();
+    }
+
+    private String teks(String nilai) {
+        return nilai == null || nilai.trim().isEmpty()
+                ? "-" : nilai;
+    }
+
+    private String formatTanggal(Date tanggal) {
+
+        if (tanggal == null) {
+            return "-";
+        }
+
+        return new SimpleDateFormat(
+                "dd/MM/yyyy",
+                new Locale("id", "ID")
+        ).format(tanggal);
+    }
+
+    private String rupiah(int nilai) {
+
+        return "Rp" + NumberFormat.getNumberInstance(
+                new Locale("id", "ID")
+        ).format(nilai);
+    }
+
+    private void prosesBayar() {
+
+        if (dataPesanan == null) {
+            return;
+        }
+
+        int sisaAwal = dataPesanan.getSisaPembayaran();
+
+        if (sisaAwal <= 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Pesanan sudah lunas.");
+            return;
+        }
+
+        if (!session.isLogin()) {
+            JOptionPane.showMessageDialog(this,
+                    "Sesi pengguna tidak ditemukan.");
+            return;
+        }
+
+        String input = JOptionPane.showInputDialog(
+                this,
+                "Sisa pembayaran: " + rupiah(sisaAwal)
+                + "\nMasukkan nominal uang tunai:",
+                String.valueOf(sisaAwal)
+        );
+
+        if (input == null) {
+            return;
+        }
+
+        String angka = input.replaceAll("[^0-9]", "");
+
+        if (angka.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Nominal tunai tidak valid.");
+            return;
+        }
+
+        final int tunai;
+
+        try {
+            long nominal = Long.parseLong(angka);
+
+            if (nominal <= 0 || nominal > Integer.MAX_VALUE) {
+                JOptionPane.showMessageDialog(this,
+                        "Nominal tunai tidak valid.");
+                return;
+            }
+
+            tunai = (int) nominal;
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Nominal terlalu besar.");
+            return;
+        }
+
+        // Proses pembayaran
+        modelTransaksi transaksi = new modelTransaksi();
+
+        transaksi.setIdPesanan(idPesanan);
+        transaksi.setIdPengguna(session.idPengguna);
+        transaksi.setTanggal(new Date(System.currentTimeMillis()));
+
+        int kembalian = transaksi.bayar(tunai);
+
+        if (kembalian < 0) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Pembayaran gagal. Periksa Output NetBeans.",
+                    "Gagal Membayar",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        // Ambil data terbaru
+        modelPesanan terbaru
+                = new modelPesanan().cariId(idPesanan);
+
+        if (terbaru == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Pembayaran berhasil, tetapi data gagal dimuat ulang.");
+            dispose();
+            return;
+        }
+
+        int jumlahDibayar = tunai - kembalian;
+
+        Date tanggalBayar
+                = new Date(System.currentTimeMillis());
+
+        Frame parent = getOwner() instanceof Frame
+                ? (Frame) getOwner() : null;
+
+        // Buka popup cetakStruk milik kamu
+        cetakStruk popup = new cetakStruk(parent, true);
+
+        popup.setData(
+                terbaru,
+                tunai,
+                jumlahDibayar,
+                kembalian,
+                tanggalBayar
+        );
+
+        dispose();
+
+        popup.setLocationRelativeTo(parent);
+        popup.setVisible(true);
+    }
+    // Mengatur aksi tombol sesuai status pembayaran
+
+    private void aksiTombol() {
+
+        if (dataPesanan == null) {
+            return;
+        }
+
+        if (dataPesanan.getSisaPembayaran() > 0) {
+            prosesBayar();
+        } else {
+            cetakUlangStruk();
+        }
+    }
+
+// Membuka kembali struk pesanan yang sudah lunas
+    private void cetakUlangStruk() {
+
+        int tunai = dataPesanan.getTunai();
+        int kembalian = dataPesanan.getKembalian();
+
+        int jumlahDibayar = tunai - kembalian;
+
+        if (jumlahDibayar < 0) {
+            jumlahDibayar = 0;
+        }
+
+        Date tanggalBayar = dataPesanan.getTanggalLunas();
+
+        if (tanggalBayar == null) {
+            tanggalBayar = new Date(System.currentTimeMillis());
+        }
+
+        Frame parent = getOwner() instanceof Frame
+                ? (Frame) getOwner() : null;
+
+        cetakStruk popup = new cetakStruk(parent, true);
+
+        popup.setData(
+                dataPesanan,
+                tunai,
+                jumlahDibayar,
+                kembalian,
+                tanggalBayar
+        );
+
+        dispose();
+
+        popup.setLocationRelativeTo(parent);
+        popup.setVisible(true);
     }
 
     /**

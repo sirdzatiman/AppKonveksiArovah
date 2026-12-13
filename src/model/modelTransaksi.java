@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
+
 import config.koneksi;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,6 +18,7 @@ import java.util.UUID;
  * @author NADIRA
  */
 public class modelTransaksi {
+
     private String idPembayaran, idPesanan, idPengguna;
     private Date tanggal;
     private String jenisPembayaran;
@@ -129,54 +131,145 @@ public class modelTransaksi {
     }
 
     //Bayar cicilan / pelunasan, hasil: kembalian, atau -1 jika gagal
+    // Bayar cicilan / pelunasan
+// Mengembalikan kembalian atau -1 jika pembayaran gagal
     public int bayar(int tunai) {
+
+        // Validasi data awal
+        if (idPesanan == null || idPesanan.trim().isEmpty()) {
+            System.out.println("ID pesanan tidak ditemukan.");
+            return -1;
+        }
+
+        if (session.idPengguna == null
+                || session.idPengguna.trim().isEmpty()) {
+            System.out.println("ID pengguna belum tersedia.");
+            return -1;
+        }
+
+        if (tunai <= 0) {
+            System.out.println("Nominal tunai tidak valid.");
+            return -1;
+        }
+
+        Connection conn = null;
+        boolean autoCommitAwal = true;
+
         try {
-            Connection conn = koneksi.getConnection();
-            Statement st = conn.createStatement();
+
+            conn = koneksi.getConnection();
+
+            autoCommitAwal = conn.getAutoCommit();
             conn.setAutoCommit(false);
 
             try {
-                st.execute("LOCK TABLES pesanan WRITE, pembayaran_pesanan WRITE");
 
-                PreparedStatement ps = conn.prepareStatement(
-                        "SELECT sisa_pembayaran FROM pesanan WHERE id_pesanan = ?");
-                ps.setString(1, idPesanan);
-                ResultSet rs = ps.executeQuery();
-                int sisa = rs.next() ? rs.getInt(1) : 0;
+                // Ambil sisa pembayaran dan kunci data pesanan
+                int sisa;
 
-                if (tunai <= 0 || sisa <= 0) {
-                    conn.rollback();
-                    return -1;
+                String sql = "SELECT sisa_pembayaran "
+                        + "FROM pesanan "
+                        + "WHERE id_pesanan = ? FOR UPDATE";
+
+                try (PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                    ps.setString(1, idPesanan);
+
+                    try (ResultSet rs = ps.executeQuery()) {
+
+                        if (!rs.next()) {
+                            throw new SQLException("Pesanan tidak ditemukan.");
+                        }
+
+                        sisa = rs.getInt("sisa_pembayaran");
+                    }
                 }
 
+                if (sisa <= 0) {
+                    throw new SQLException("Pesanan sudah lunas.");
+                }
+
+                // Identitas pembayaran
+                idPengguna = session.idPengguna;
+                tanggal = new Date(System.currentTimeMillis());
+
+                // Perhitungan pembayaran
                 jumlahBayar = Math.min(tunai, sisa);
-                jenisPembayaran = jumlahBayar == sisa ? "pelunasan" : "cicilan";
+
+                jenisPembayaran = jumlahBayar == sisa
+                        ? "pelunasan" : "cicilan";
+
                 int sisaBaru = sisa - jumlahBayar;
-                int kembalian = tunai - jumlahBayar;
+                int uangKembalian = tunai - jumlahBayar;
+
+                // Simpan riwayat pembayaran
                 tambahPembayaran(conn);
 
-                ps = conn.prepareStatement("UPDATE pesanan SET sisa_pembayaran = ?, tunai = ?, "
-                        + "kembalian = ?, status_pembayaran = ?, tanggal_lunas = ? WHERE id_pesanan = ?");
-                ps.setInt(1, sisaBaru);
-                ps.setInt(2, tunai);
-                ps.setInt(3, kembalian);
-                ps.setString(4, sisaBaru == 0 ? "lunas" : "dp");
-                ps.setDate(5, sisaBaru == 0 ? tanggal : null);
-                ps.setString(6, idPesanan);
-                ps.executeUpdate();
+                // Update data pesanan
+                String update = "UPDATE pesanan SET "
+                        + "sisa_pembayaran = ?, "
+                        + "tunai = ?, "
+                        + "kembalian = ?, "
+                        + "status_pembayaran = ?, "
+                        + "tanggal_lunas = ? "
+                        + "WHERE id_pesanan = ?";
 
+                try (PreparedStatement ps = conn.prepareStatement(update)) {
+
+                    ps.setInt(1, sisaBaru);
+                    ps.setInt(2, tunai);
+                    ps.setInt(3, uangKembalian);
+
+                    ps.setString(4,
+                            sisaBaru == 0 ? "lunas" : "dp");
+
+                    ps.setDate(5,
+                            sisaBaru == 0 ? tanggal : null);
+
+                    ps.setString(6, idPesanan);
+
+                    if (ps.executeUpdate() == 0) {
+                        throw new SQLException(
+                                "Gagal memperbarui data pesanan.");
+                    }
+                }
+
+                // Simpan transaksi
                 conn.commit();
-                return kembalian;
+
+                System.out.println("Pembayaran berhasil.");
+                System.out.println("ID Pengguna: " + idPengguna);
+                System.out.println("Jumlah Bayar: " + jumlahBayar);
+                System.out.println("Sisa Pembayaran: " + sisaBaru);
+                System.out.println("Kembalian: " + uangKembalian);
+
+                return uangKembalian;
+
             } catch (SQLException e) {
+
                 conn.rollback();
                 throw e;
-            } finally {
-                st.execute("UNLOCK TABLES");
-                conn.setAutoCommit(true);
             }
+
         } catch (SQLException e) {
-            System.out.println("Gagal melakukan pembayaran: " + e.getMessage());
+
+            System.out.println(
+                    "Gagal melakukan pembayaran: " + e.getMessage()
+            );
+
             return -1;
+
+        } finally {
+
+            if (conn != null) {
+                try {
+                    conn.setAutoCommit(autoCommitAwal);
+                } catch (SQLException e) {
+                    System.out.println(
+                            "Gagal mengatur AutoCommit: " + e.getMessage()
+                    );
+                }
+            }
         }
     }
 
