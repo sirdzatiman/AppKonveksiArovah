@@ -20,6 +20,7 @@ import model.modelTransaksi;
 import model.session;
 import java.util.ArrayList;
 import java.util.List;
+import komponen.komponenCustom;
 
 
 /**
@@ -36,104 +37,16 @@ public class panelTransaksi extends javax.swing.JPanel {
      */
     public panelTransaksi() {
         initComponents();
-        
 
-        btnBatal.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        bSampah.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        bTambahUkuran.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        btnSimpan.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        pnlRincian.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tBiaya.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tDp.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tItem.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tKain.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tModel.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tNama.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tSisa.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tTotal.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tWa.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        tWarna.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        jDedline.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        jRequest.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        jPanel31.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        jPanel5.putClientProperty(FlatClientProperties.STYLE, "arc:20");
-        panelLengkungGaris(pnlTotal);
-        panelLengkungGaris(jPanel5);
+        komponenCustom.lengkung(btnBatal, bSampah, bTambahUkuran, btnSimpan, pnlRincian, tBiaya, tDp,
+                tItem, tKain, tModel, tNama, tSisa, tTotal, tWa, tWarna, jDedline, jRequest,
+                jPanel31, jPanel5);
+        komponenCustom.panelLengkungGaris(pnlTotal);
+        komponenCustom.panelLengkungGaris(jPanel5);
         
         siapkanForm();
     }
 
-    void panelLengkung(JPanel p) {
-        p.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-                
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(0, 0, c.getWidth(), c.getHeight(), 20, 20);
-                
-                g2.dispose();
-                
-                super.paint(g, c);
-            }
-        });
-        
-        p.setOpaque(false);
-        p.repaint();
-        
-    }
-    
-    void panelLengkungGaris(JPanel p) {
-        p.setOpaque(false);
-        
-        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                
-                g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON
-                );
-                
-                int arc = 20;
-
-                // Background panel
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-
-                // Garis border panel
-                g2.setColor(new Color(210, 185, 195));
-                g2.setStroke(new BasicStroke(1.2f));
-                
-                g2.drawRoundRect(
-                        0, 0,
-                        c.getWidth() - 1,
-                        c.getHeight() - 1,
-                        arc, arc
-                );
-                
-                g2.dispose();
-            }
-        });
-        
-        p.repaint();
-    }
-    
     private final List<JComboBox<String>> combo = new ArrayList<>();
     private final List<JTextField> jumlah = new ArrayList<>();
     private DocumentListener ketik;

@@ -3,25 +3,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
-
-import com.formdev.flatlaf.FlatClientProperties;
-import java.awt.BasicStroke;
 import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.util.Locale;
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import model.modelLaporan;
+import komponen.komponenCustom;
 
 /**
  *
@@ -47,65 +38,23 @@ import model.modelLaporan;
     public panelLaporan() {
         initComponents();
 
-        // Melengkungkan JComboBox
-        cBulan.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-        cJenis.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-
-        // Melengkungkan JTextField
-        tTahun.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-
-        // Melengkungkan JButton
-        jButton1.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-        jButton2.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-
-        // Melengkungkan JPanel (kartu ringkasan + panel putih bawah)
-        panelLengkung(pnlPemasukan);
-        panelLengkung(pnlPengeluaran);
-        panelLengkung(pnlLabaBersih);
-        panelLengkung(jPanel12);
-
+        komponenCustom.lengkung(cBulan, cJenis, tTahun, jButton1, jButton2);
+        komponenCustom.panelLengkungGaris(pnlPemasukan);
+        komponenCustom.panelLengkungGaris(pnlPengeluaran);
+        komponenCustom.panelLengkungGaris(pnlLabaBersih);
+        komponenCustom.panelLengkungGaris(jPanel12);
+        
         siapkanPanelTabel();
         siapkanFilter();
         tampilLaporan();
     }
 
-    void panelLengkung(JPanel p) {
-        p.setOpaque(false);
-        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
-
-        p.setUI(new javax.swing.plaf.PanelUI() {
-            @Override
-            public void paint(Graphics g, JComponent c) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-                        RenderingHints.VALUE_ANTIALIAS_ON);
-
-                int arc = 20;
-
-                // Background panel
-                g2.setColor(c.getBackground());
-                g2.fillRoundRect(0, 0, c.getWidth() - 1, c.getHeight() - 1, arc, arc);
-
-                // Garis border panel
-                g2.setColor(new Color(210, 185, 195));
-                g2.setStroke(new BasicStroke(1.2f));
-                g2.drawRoundRect(0, 0, c.getWidth() - 1, c.getHeight() - 1, arc, arc);
-
-                g2.dispose();
-            }
-        });
-
-        p.repaint();
-    }
-
-    // ================= PANEL TABEL =================
     private void siapkanPanelTabel() {
         // jPanel8 sudah ber-CardLayout dari Design, jadi cukup tambahkan
         jPanel8.add(viewPemasukan, KARTU_PEMASUKAN);
         jPanel8.add(viewPengeluaran, KARTU_PENGELUARAN);
     }
 
-    // ================= FILTER =================
     private void siapkanFilter() {
         cBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
             "Januari", "Februari", "Maret", "April", "Mei", "Juni",
@@ -146,7 +95,6 @@ import model.modelLaporan;
         });
     }
 
-    // ================= TAMPIL LAPORAN =================
     private void tampilLaporan() {
         String teksTahun = tTahun.getText().trim();
         if (teksTahun.length() != 4) {
