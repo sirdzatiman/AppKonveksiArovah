@@ -79,6 +79,13 @@ public class editPesanan extends javax.swing.JPanel {
 
         jButton1.addActionListener(e -> tutup());
         jButton2.addActionListener(e -> simpan());
+        jLabel7.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel7.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                hubungiPelanggan();
+            }
+        });
     }
 
     private JTextField jadikanIsian(JLabel label, JPanel induk) {
@@ -237,6 +244,20 @@ public class editPesanan extends javax.swing.JPanel {
         } else {
             JOptionPane.showMessageDialog(this, "Gagal menyimpan, cek pesan di Output NetBeans");
         }
+    }
+    
+    private void hubungiPelanggan() {
+        String wa = txtWa.getText().trim();
+        if (wa.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No. WhatsApp belum diisi");
+            return;
+        }
+
+        hubungiPelanggan popup = new hubungiPelanggan(
+                javax.swing.SwingUtilities.getWindowAncestor(this), true);
+        popup.setData(txtNama.getText().trim(), wa);
+        popup.setLocationRelativeTo(this);
+        popup.setVisible(true);
     }
 
     private void tutup() {

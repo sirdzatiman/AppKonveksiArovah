@@ -3,21 +3,66 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package view.popup;
-
+import java.awt.Desktop;
+import java.awt.Window;
+import java.net.URI;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Sirdzat
  */
 public class hubungiPelanggan extends javax.swing.JDialog {
-    
+
+    private String noWa = "";
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(hubungiPelanggan.class.getName());
 
     /**
      * Creates new form popupHubunganPelanggan
      */
-    public hubungiPelanggan(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    public hubungiPelanggan(Window parent, boolean modal) {
+        super(parent, modal ? ModalityType.APPLICATION_MODAL : ModalityType.MODELESS);
         initComponents();
+
+        btnBatal.addActionListener(e -> dispose());
+        btnHubungi.addActionListener(e -> hubungi());
+    }
+
+    public void setData(String nama, String nomor) {
+        noWa = nomor;
+        jLabel3.setText("Nama Pelanggan : " + nama);
+        jLabel4.setText("No Whatsapp : " + nomor);
+    }
+
+    private String formatNomor(String nomor) {
+        String d = nomor.replaceAll("[^0-9]", "");
+        if (d.startsWith("0")) {
+            d = "62" + d.substring(1);
+        } else if (d.startsWith("8")) {
+            d = "62" + d;
+        }
+        return d;
+    }
+
+    private void hubungi() {
+        String nomor = formatNomor(noWa);
+        if (nomor.length() < 8) {
+            JOptionPane.showMessageDialog(this, "Nomor WhatsApp tidak valid");
+            return;
+        }
+
+        try {
+            if (!Desktop.isDesktopSupported()
+                    || !Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+                JOptionPane.showMessageDialog(this, "Browser tidak bisa dibuka di komputer ini");
+                return;
+            }
+            Desktop.getDesktop().browse(new URI("https://web.whatsapp.com/send?phone=" + nomor));
+            dispose();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Gagal membuka WhatsApp Web");
+            System.out.println("Gagal membuka WhatsApp: " + ex.getMessage());
+        }
     }
 
     /**
@@ -34,7 +79,7 @@ public class hubungiPelanggan extends javax.swing.JDialog {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         btnBatal = new javax.swing.JButton();
-        btnLogout = new javax.swing.JButton();
+        btnHubungi = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -56,11 +101,11 @@ public class hubungiPelanggan extends javax.swing.JDialog {
         btnBatal.setText("Batal");
         btnBatal.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
-        btnLogout.setBackground(new java.awt.Color(223, 82, 127));
-        btnLogout.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
-        btnLogout.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogout.setText("Hubungi");
-        btnLogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnHubungi.setBackground(new java.awt.Color(223, 82, 127));
+        btnHubungi.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
+        btnHubungi.setForeground(new java.awt.Color(255, 255, 255));
+        btnHubungi.setText("Hubungi");
+        btnHubungi.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
         jLabel4.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -78,7 +123,7 @@ public class hubungiPelanggan extends javax.swing.JDialog {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(46, 46, 46)
-                                .addComponent(btnLogout))
+                                .addComponent(btnHubungi))
                             .addComponent(jLabel3)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(10, 10, 10)
@@ -105,7 +150,7 @@ public class hubungiPelanggan extends javax.swing.JDialog {
                 .addGap(16, 16, 16)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnHubungi, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(48, 48, 48))
         );
 
@@ -162,7 +207,7 @@ public class hubungiPelanggan extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBatal;
-    private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnHubungi;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
