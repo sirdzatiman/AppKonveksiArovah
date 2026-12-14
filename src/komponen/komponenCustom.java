@@ -218,4 +218,36 @@ public class komponenCustom {
         
     } 
     
+    public static JTextField label(JLabel label, String petunjuk) {
+        JTextField kolom = new JTextField();
+        kolom.setFont(label.getFont());
+        kolom.setForeground(label.getForeground());
+        kolom.setBorder(label.getBorder());
+        kolom.setOpaque(false);
+        kolom.setBackground(new Color(0, 0, 0, 0));
+        kolom.setHorizontalAlignment(label.getHorizontalAlignment());
+
+        if (petunjuk != null) {
+            kolom.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, petunjuk);
+        }
+
+        Container induk = label.getParent();
+        if (induk == null) {
+            return kolom;
+        }
+
+        if (induk.getLayout() instanceof GroupLayout) {
+            ((GroupLayout) induk.getLayout()).replace(label, kolom);
+        } else {
+            // layout lain (Flow, Grid, dan sejenisnya): ganti pada urutan yang sama
+            int urutan = induk.getComponentZOrder(label);
+            induk.remove(label);
+            induk.add(kolom, urutan);
+        }
+
+        induk.revalidate();
+        induk.repaint();
+        return kolom;
+    }
+     
 }

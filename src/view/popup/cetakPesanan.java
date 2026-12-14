@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package view.popup;
-import javax.swing.BorderFactory;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
@@ -12,6 +11,7 @@ import java.text.SimpleDateFormat;
 import java.util.Locale;
 import model.modelPesanan;
 import model.modelTransaksi;
+import komponen.komponenCustom;
 
 /**
  *
@@ -34,17 +34,7 @@ public class cetakPesanan extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
 
-        txtTunai = new JTextField();
-        txtTunai.setFont(lblTunai.getFont());
-        txtTunai.setForeground(lblTunai.getForeground());
-        txtTunai.setBorder(lblTunai.getBorder());   // padding kiri sama seperti label
-        txtTunai.setOpaque(false);                  // latar ikut warna panel
-        txtTunai.setBackground(new java.awt.Color(0, 0, 0, 0));
-        txtTunai.putClientProperty(com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
-                "Kosongkan jika belum bayar");
-        ((javax.swing.GroupLayout) jPanel3.getLayout()).replace(lblTunai, txtTunai);
-        jPanel3.revalidate();
-        jPanel3.repaint();
+        txtTunai = komponenCustom.label(lblTunai, "Kosongkan jika belum bayar");
 
         txtTunai.getDocument().addDocumentListener(new DocumentListener() {
             @Override
