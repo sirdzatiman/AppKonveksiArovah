@@ -4,6 +4,12 @@
  */
 package view.popup;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import javax.swing.JOptionPane;
+import model.modelPesanan;
+
 /**
  *
  * @author Sirdzat
@@ -12,13 +18,70 @@ public class detailPemasukan extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(detailPemasukan.class.getName());
 
+    private final SimpleDateFormat format =
+            new SimpleDateFormat("dd/MM/yyyy", Locale.forLanguageTag("id-ID"));
     /**
      * Creates new form DetailPemasukan
      */
     public detailPemasukan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+
+        txtSize.setEditable(false);
+        txtRequest.setEditable(false);
+        btnTutup.addActionListener(e -> dispose());
+        setLocationRelativeTo(parent);
     }
+
+    private String tanggal(Date d) {
+        return d == null ? "-" : format.format(d);
+    }
+
+    private String nilai(String teks) {
+        return teks == null || teks.trim().isEmpty() ? "-" : teks;
+    }
+
+    private void tambahUkuran(StringBuilder sb, String label, int jumlah) {
+        if (jumlah > 0) {
+            sb.append(label).append(" : ").append(jumlah).append("\n");
+        }
+    }
+    
+        public void setIdPesanan(String idPesanan) {
+        modelPesanan pesanan = new modelPesanan().cariId(idPesanan);
+        if (pesanan == null) {
+            JOptionPane.showMessageDialog(this, "Data pesanan tidak ditemukan");
+            return;
+        }
+
+        boolean lunas = "lunas".equals(pesanan.getStatusPembayaran());
+
+        noPesanan.setText(nilai(pesanan.getNoPesanan()));
+        lblTanggalPesanan.setText(tanggal(pesanan.getTanggalPesan()));
+        lblTanggalSelesai.setText(tanggal(pesanan.getTanggalSelesai()));
+        lblStatus.setText("selesai".equals(pesanan.getStatusPesanan()) ? "Selesai" : "Proses");
+        lblPembayaran.setText(lunas ? "Lunas" : "DP");
+        lblTanggalLunas.setText(lunas ? tanggal(pesanan.getTanggalLunas()) : "-");
+
+        lblNamaPelanggan.setText(nilai(pesanan.getNamaPelanggan()));
+        lblWa.setText(nilai(pesanan.getNoWhatsapp()));
+        lblItem.setText(nilai(pesanan.getItem()));   // sesuaikan nama getter di modelPesanan
+        lblKain.setText(nilai(pesanan.getKain()));
+        lblModel.setText(nilai(pesanan.getModel()));
+        lblWarna.setText(nilai(pesanan.getWarna()));
+
+        StringBuilder size = new StringBuilder();
+        tambahUkuran(size, "S", pesanan.getUkuranS());
+        tambahUkuran(size, "M", pesanan.getUkuranM());
+        tambahUkuran(size, "L", pesanan.getUkuranL());
+        tambahUkuran(size, "XL", pesanan.getUkuranXl()); // sesuaikan nama getter
+        txtSize.setText(size.toString());
+
+        txtRequest.setText(pesanan.getRequest() == null ? "" : pesanan.getRequest());
+        lbltotalPesanan.setText(String.valueOf(pesanan.getJumlahPesanan()));
+    }  
+        
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
