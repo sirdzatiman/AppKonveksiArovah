@@ -52,7 +52,7 @@ public class cetakStruk extends javax.swing.JDialog {
         jLabel36.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel36.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
 
-        jButton1.addActionListener(e -> cetakKePrinter());
+        btnCetak.addActionListener(e -> cetakKePrinter());
 
         setLocationRelativeTo(parent);
     }
@@ -127,7 +127,7 @@ public class cetakStruk extends javax.swing.JDialog {
 
                     if (rs.next()) {
 
-                        jLabel37.setText(rs.getString("nama_aplikasi"));
+                        lblNamaAplikasi.setText(rs.getString("nama_aplikasi"));
                         String alamat = rs.getString("alamat");
 
                         if (alamat == null) {
@@ -139,12 +139,12 @@ public class cetakStruk extends javax.swing.JDialog {
                                 .replace(">", "&gt;")
                                 .replace("\n", "<br>");
 
-                        jLabel38.setText(
+                        lblAlamat.setText(
                                 "<html><div style='width:330px; text-align:center;'>"
                                 + alamat
                                 + "</div></html>"
                         );
-                        jLabel39.setText(rs.getString("no_telepon"));
+                        lblWa.setText(rs.getString("no_telepon"));
 
                         // Ambil lokasi logo dari database
                         String lokasiLogo = rs.getString("logo");
@@ -155,7 +155,7 @@ public class cetakStruk extends javax.swing.JDialog {
                         // Footer struk
                         String footer = rs.getString("footer_struk");
 
-                        jLabel59.setText(footer == null ? "" : footer);
+                        lblFooter.setText(footer == null ? "" : footer);
                     }
                 }
             }
@@ -198,18 +198,18 @@ public class cetakStruk extends javax.swing.JDialog {
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
         // Nomor transaksi
-        jLabel42.setText(pesanan.getNoPesanan());
+        lblTrx.setText(pesanan.getNoPesanan());
 
         // Tanggal pembayaran
-        jLabel44.setText(
+        lblTanggal.setText(
                 tanggalBayar == null ? "-" : sdf.format(tanggalBayar)
         );
 
         // Informasi pelanggan
-        jLabel46.setText(pesanan.getNamaPelanggan());
+        lblNama.setText(pesanan.getNamaPelanggan());
 
         // Informasi item
-        jLabel48.setText(pesanan.getItem());
+        lblItem.setText(pesanan.getItem());
 
         // Informasi ukuran
         StringBuilder ukuran = new StringBuilder();
@@ -234,7 +234,7 @@ public class cetakStruk extends javax.swing.JDialog {
             ukuran.setLength(ukuran.length() - 2);
         }
 
-        jLabel50.setText(
+        lblUkuran.setText(
                 ukuran.length() == 0 ? "-" : ukuran.toString()
         );
 
@@ -242,18 +242,18 @@ public class cetakStruk extends javax.swing.JDialog {
         int totalTagihan = pesanan.getTotalHarga()
                 + pesanan.getBiayaTambahan();
 
-        jLabel65.setText("Rp " + nf.format(totalTagihan));
-        jLabel66.setText("Rp " + nf.format(pesanan.getDp()));
+        lblTotalHarga.setText("Rp " + nf.format(totalTagihan));
+        lblDp.setText("Rp " + nf.format(pesanan.getDp()));
 
-        jLabel67.setText(
+        lblSisa.setText(
                 "Rp " + nf.format(pesanan.getSisaPembayaran())
         );
 
-        jLabel68.setText("Rp " + nf.format(tunai));
-        jLabel69.setText("Rp " + nf.format(kembalian));
+        lblTunai.setText("Rp " + nf.format(tunai));
+        lblKembalian.setText("Rp " + nf.format(kembalian));
 
         // Status pembayaran
-        jLabel57.setText(
+        lblStatus.setText(
                 "lunas".equalsIgnoreCase(pesanan.getStatusPembayaran())
                 ? "STATUS LUNAS"
                 : "STATUS BELUM LUNAS"
@@ -360,42 +360,42 @@ public class cetakStruk extends javax.swing.JDialog {
         jScrollPane1 = new javax.swing.JScrollPane();
         jPanel5 = new javax.swing.JPanel();
         jLabel36 = new javax.swing.JLabel();
-        jLabel37 = new javax.swing.JLabel();
-        jLabel38 = new javax.swing.JLabel();
-        jLabel39 = new javax.swing.JLabel();
+        lblNamaAplikasi = new javax.swing.JLabel();
+        lblAlamat = new javax.swing.JLabel();
+        lblWa = new javax.swing.JLabel();
         jLabel40 = new javax.swing.JLabel();
         jLabel41 = new javax.swing.JLabel();
-        jLabel42 = new javax.swing.JLabel();
+        lblTrx = new javax.swing.JLabel();
         jLabel43 = new javax.swing.JLabel();
-        jLabel44 = new javax.swing.JLabel();
+        lblTanggal = new javax.swing.JLabel();
         jLabel45 = new javax.swing.JLabel();
-        jLabel46 = new javax.swing.JLabel();
+        lblNama = new javax.swing.JLabel();
         jLabel47 = new javax.swing.JLabel();
-        jLabel48 = new javax.swing.JLabel();
+        lblItem = new javax.swing.JLabel();
         jLabel49 = new javax.swing.JLabel();
-        jLabel50 = new javax.swing.JLabel();
+        lblUkuran = new javax.swing.JLabel();
         jLabel51 = new javax.swing.JLabel();
         jLabel52 = new javax.swing.JLabel();
         jLabel53 = new javax.swing.JLabel();
         jLabel54 = new javax.swing.JLabel();
         jLabel55 = new javax.swing.JLabel();
         jLabel56 = new javax.swing.JLabel();
-        jLabel57 = new javax.swing.JLabel();
+        lblStatus = new javax.swing.JLabel();
         jLabel58 = new javax.swing.JLabel();
-        jLabel59 = new javax.swing.JLabel();
+        lblFooter = new javax.swing.JLabel();
         jLabel60 = new javax.swing.JLabel();
         jLabel61 = new javax.swing.JLabel();
         jLabel62 = new javax.swing.JLabel();
         jLabel63 = new javax.swing.JLabel();
         jLabel64 = new javax.swing.JLabel();
-        jLabel65 = new javax.swing.JLabel();
-        jLabel66 = new javax.swing.JLabel();
-        jLabel67 = new javax.swing.JLabel();
-        jLabel68 = new javax.swing.JLabel();
-        jLabel69 = new javax.swing.JLabel();
+        lblTotalHarga = new javax.swing.JLabel();
+        lblDp = new javax.swing.JLabel();
+        lblSisa = new javax.swing.JLabel();
+        lblTunai = new javax.swing.JLabel();
+        lblKembalian = new javax.swing.JLabel();
         jLabel70 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btnCetak = new javax.swing.JButton();
+        btnBatal = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -408,17 +408,17 @@ public class cetakStruk extends javax.swing.JDialog {
 
         jLabel36.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
-        jLabel37.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
-        jLabel37.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel37.setText("Konveksi Nganjuk");
+        lblNamaAplikasi.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
+        lblNamaAplikasi.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNamaAplikasi.setText("Konveksi Nganjuk");
 
-        jLabel38.setFont(new java.awt.Font("Poppins Light", 0, 12)); // NOI18N
-        jLabel38.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel38.setText("Jl.Letjend Sutoyo No.16, RT.04/RW.02");
+        lblAlamat.setFont(new java.awt.Font("Poppins Light", 0, 12)); // NOI18N
+        lblAlamat.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblAlamat.setText("Jl.Letjend Sutoyo No.16, RT.04/RW.02");
 
-        jLabel39.setFont(new java.awt.Font("Poppins Light", 0, 12)); // NOI18N
-        jLabel39.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel39.setText("0812 3456 7890");
+        lblWa.setFont(new java.awt.Font("Poppins Light", 0, 12)); // NOI18N
+        lblWa.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblWa.setText("0812 3456 7890");
 
         jLabel40.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel40.setText("--------------------------------------------------------------------");
@@ -426,24 +426,24 @@ public class cetakStruk extends javax.swing.JDialog {
         jLabel41.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel41.setText("NO TRX :");
 
-        jLabel42.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
-        jLabel42.setText("TRX 0001");
+        lblTrx.setFont(new java.awt.Font("Poppins SemiBold", 0, 12)); // NOI18N
+        lblTrx.setText("TRX 0001");
 
         jLabel43.setText("Tanggal                    :");
 
-        jLabel44.setText("01/12/2026");
+        lblTanggal.setText("01/12/2026");
 
         jLabel45.setText("Nama Pelanggan    :");
 
-        jLabel46.setText("Nadira Visa Angelina");
+        lblNama.setText("Nadira Visa Angelina");
 
         jLabel47.setText("Item                          :");
 
-        jLabel48.setText("PDH");
+        lblItem.setText("PDH");
 
         jLabel49.setText("Ukuran                     :");
 
-        jLabel50.setText("S 50, L 20, M 30");
+        lblUkuran.setText("S 50, L 20, M 30");
 
         jLabel51.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel51.setText("--------------------------------------------------------------------");
@@ -458,14 +458,14 @@ public class cetakStruk extends javax.swing.JDialog {
 
         jLabel56.setText("Kembalian            ");
 
-        jLabel57.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel57.setText("Status Lunas");
+        lblStatus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblStatus.setText("Status Lunas");
 
         jLabel58.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel58.setText("--------------------------------------------------------------------");
 
-        jLabel59.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel59.setText("Terimakasih atas kunjungan anda");
+        lblFooter.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblFooter.setText("Terimakasih atas kunjungan anda");
 
         jLabel60.setText(":");
 
@@ -477,15 +477,15 @@ public class cetakStruk extends javax.swing.JDialog {
 
         jLabel64.setText(":");
 
-        jLabel65.setText("Rp. 1.600.000");
+        lblTotalHarga.setText("Rp. 1.600.000");
 
-        jLabel66.setText("Rp. 600.000");
+        lblDp.setText("Rp. 600.000");
 
-        jLabel67.setText("RP. 1.000.000");
+        lblSisa.setText("RP. 1.000.000");
 
-        jLabel68.setText("Rp.1.000.000");
+        lblTunai.setText("Rp.1.000.000");
 
-        jLabel69.setText("Rp. 0");
+        lblKembalian.setText("Rp. 0");
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -496,7 +496,7 @@ public class cetakStruk extends javax.swing.JDialog {
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addComponent(jLabel41, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel42, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lblTrx, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel5Layout.createSequentialGroup()
                         .addGap(26, 26, 26)
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -511,15 +511,15 @@ public class cetakStruk extends javax.swing.JDialog {
                                     .addGroup(jPanel5Layout.createSequentialGroup()
                                         .addComponent(jLabel60, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jLabel65, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(lblTotalHarga, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(jPanel5Layout.createSequentialGroup()
                                         .addComponent(jLabel61, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jLabel66, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addComponent(lblDp, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                     .addGroup(jPanel5Layout.createSequentialGroup()
                                         .addComponent(jLabel62, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jLabel67, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                        .addComponent(lblSisa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                             .addGroup(jPanel5Layout.createSequentialGroup()
                                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                     .addComponent(jLabel56, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -529,12 +529,12 @@ public class cetakStruk extends javax.swing.JDialog {
                                     .addGroup(jPanel5Layout.createSequentialGroup()
                                         .addComponent(jLabel64, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jLabel69, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(lblKembalian, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(0, 0, Short.MAX_VALUE))
                                     .addGroup(jPanel5Layout.createSequentialGroup()
                                         .addComponent(jLabel63, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(jLabel68, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                        .addComponent(lblTunai, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                             .addGroup(jPanel5Layout.createSequentialGroup()
                                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                     .addComponent(jLabel49, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -545,23 +545,23 @@ public class cetakStruk extends javax.swing.JDialog {
                                     .addGroup(jPanel5Layout.createSequentialGroup()
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel44, javax.swing.GroupLayout.PREFERRED_SIZE, 191, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel46, javax.swing.GroupLayout.DEFAULT_SIZE, 219, Short.MAX_VALUE)))
+                                            .addComponent(lblNama, javax.swing.GroupLayout.DEFAULT_SIZE, 219, Short.MAX_VALUE)
+                                            .addComponent(lblTanggal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                                     .addGroup(jPanel5Layout.createSequentialGroup()
                                         .addGap(5, 5, 5)
-                                        .addComponent(jLabel48, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addComponent(lblItem, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                     .addGroup(jPanel5Layout.createSequentialGroup()
                                         .addGap(4, 4, 4)
-                                        .addComponent(jLabel50, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))))
+                                        .addComponent(lblUkuran, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))))
                 .addGap(0, 74, Short.MAX_VALUE))
             .addComponent(jLabel51, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jLabel58, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jLabel59, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jLabel57, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(lblFooter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(lblStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jLabel40, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jLabel39, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jLabel38, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jLabel37, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(lblWa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(lblAlamat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(lblNamaAplikasi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(jLabel36, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel5Layout.setVerticalGroup(
@@ -570,66 +570,66 @@ public class cetakStruk extends javax.swing.JDialog {
                 .addContainerGap()
                 .addComponent(jLabel36, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel37)
+                .addComponent(lblNamaAplikasi)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel38)
+                .addComponent(lblAlamat)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel39)
+                .addComponent(lblWa)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel40)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel41)
-                    .addComponent(jLabel42))
+                    .addComponent(lblTrx))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel43)
-                    .addComponent(jLabel44))
+                    .addComponent(lblTanggal))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel45)
-                    .addComponent(jLabel46))
+                    .addComponent(lblNama))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel47)
-                    .addComponent(jLabel48))
+                    .addComponent(lblItem))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel49)
-                    .addComponent(jLabel50))
+                    .addComponent(lblUkuran))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel51)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel52)
                     .addComponent(jLabel60)
-                    .addComponent(jLabel65))
+                    .addComponent(lblTotalHarga))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel53)
                     .addComponent(jLabel61)
-                    .addComponent(jLabel66))
+                    .addComponent(lblDp))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel54)
                     .addComponent(jLabel62)
-                    .addComponent(jLabel67))
+                    .addComponent(lblSisa))
                 .addGap(6, 6, 6)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel55)
                     .addComponent(jLabel63)
-                    .addComponent(jLabel68))
+                    .addComponent(lblTunai))
                 .addGap(6, 6, 6)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel56)
                     .addComponent(jLabel64)
-                    .addComponent(jLabel69))
+                    .addComponent(lblKembalian))
                 .addGap(32, 32, 32)
-                .addComponent(jLabel57)
+                .addComponent(lblStatus)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel58)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel59)
+                .addComponent(lblFooter)
                 .addContainerGap(313, Short.MAX_VALUE))
         );
 
@@ -638,15 +638,15 @@ public class cetakStruk extends javax.swing.JDialog {
         jLabel70.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
         jLabel70.setText("Cetak Struk");
 
-        jButton1.setBackground(new java.awt.Color(223, 82, 127));
-        jButton1.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Cetak");
+        btnCetak.setBackground(new java.awt.Color(223, 82, 127));
+        btnCetak.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
+        btnCetak.setForeground(new java.awt.Color(255, 255, 255));
+        btnCetak.setText("Cetak");
 
-        jButton2.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(223, 82, 127));
-        jButton2.setText("Batal");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        btnBatal.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
+        btnBatal.setForeground(new java.awt.Color(223, 82, 127));
+        btnBatal.setText("Batal");
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -659,9 +659,9 @@ public class cetakStruk extends javax.swing.JDialog {
             .addComponent(jScrollPane1)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnCetak, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(66, 66, 66))
         );
         jPanel1Layout.setVerticalGroup(
@@ -672,8 +672,8 @@ public class cetakStruk extends javax.swing.JDialog {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 607, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnCetak, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
@@ -691,10 +691,10 @@ public class cetakStruk extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
         // TODO add your handling code here:
         dispose();
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_btnBatalActionPerformed
 
     /**
      * @param args the command line arguments
@@ -734,45 +734,45 @@ public class cetakStruk extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton btnBatal;
+    private javax.swing.JButton btnCetak;
     private javax.swing.JLabel jLabel36;
-    private javax.swing.JLabel jLabel37;
-    private javax.swing.JLabel jLabel38;
-    private javax.swing.JLabel jLabel39;
     private javax.swing.JLabel jLabel40;
     private javax.swing.JLabel jLabel41;
-    private javax.swing.JLabel jLabel42;
     private javax.swing.JLabel jLabel43;
-    private javax.swing.JLabel jLabel44;
     private javax.swing.JLabel jLabel45;
-    private javax.swing.JLabel jLabel46;
     private javax.swing.JLabel jLabel47;
-    private javax.swing.JLabel jLabel48;
     private javax.swing.JLabel jLabel49;
-    private javax.swing.JLabel jLabel50;
     private javax.swing.JLabel jLabel51;
     private javax.swing.JLabel jLabel52;
     private javax.swing.JLabel jLabel53;
     private javax.swing.JLabel jLabel54;
     private javax.swing.JLabel jLabel55;
     private javax.swing.JLabel jLabel56;
-    private javax.swing.JLabel jLabel57;
     private javax.swing.JLabel jLabel58;
-    private javax.swing.JLabel jLabel59;
     private javax.swing.JLabel jLabel60;
     private javax.swing.JLabel jLabel61;
     private javax.swing.JLabel jLabel62;
     private javax.swing.JLabel jLabel63;
     private javax.swing.JLabel jLabel64;
-    private javax.swing.JLabel jLabel65;
-    private javax.swing.JLabel jLabel66;
-    private javax.swing.JLabel jLabel67;
-    private javax.swing.JLabel jLabel68;
-    private javax.swing.JLabel jLabel69;
     private javax.swing.JLabel jLabel70;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblAlamat;
+    private javax.swing.JLabel lblDp;
+    private javax.swing.JLabel lblFooter;
+    private javax.swing.JLabel lblItem;
+    private javax.swing.JLabel lblKembalian;
+    private javax.swing.JLabel lblNama;
+    private javax.swing.JLabel lblNamaAplikasi;
+    private javax.swing.JLabel lblSisa;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblTanggal;
+    private javax.swing.JLabel lblTotalHarga;
+    private javax.swing.JLabel lblTrx;
+    private javax.swing.JLabel lblTunai;
+    private javax.swing.JLabel lblUkuran;
+    private javax.swing.JLabel lblWa;
     // End of variables declaration//GEN-END:variables
 }

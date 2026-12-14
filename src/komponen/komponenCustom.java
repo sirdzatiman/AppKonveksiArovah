@@ -216,5 +216,6 @@ public class komponenCustom {
         kolom.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, teks);
         kolom.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, teks);
         
-    }  
+    } 
+    
 }

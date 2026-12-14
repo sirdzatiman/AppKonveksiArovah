@@ -314,36 +314,83 @@ public class modelPesanan {
     //ubah, sisa pembayaran dihitung ulang dari riwayat pembayaran
     public boolean ubah() {
         jumlahPesanan = ukuranS + ukuranM + ukuranL + ukuranXl;
-        String sql = "UPDATE pesanan SET nama_pelanggan = ?, no_whatsapp = ?, item = ?, kain = ?, "
-                + "model = ?, warna = ?, request = ?, ukuran_s = ?, ukuran_m = ?, ukuran_l = ?, "
-                + "ukuran_xl = ?, jumlah_pesanan = ?, total_harga = ?, biaya_tambahan = ?, "
-                + "deadline = ?, status_pesanan = ?, "
-                + "tanggal_selesai = IF(? = 'selesai', IFNULL(tanggal_selesai, CURDATE()), NULL), "
-                + "sisa_pembayaran = GREATEST(IFNULL(total_harga,0) + IFNULL(biaya_tambahan,0) - "
-                + "(SELECT IFNULL(SUM(b.jumlah_bayar),0) FROM pembayaran_pesanan b "
-                + "WHERE b.id_pesanan = pesanan.id_pesanan), 0), "
-                + "status_pembayaran = IF(sisa_pembayaran = 0, 'lunas', 'dp'), "
-                + "tanggal_lunas = IF(sisa_pembayaran = 0, IFNULL(tanggal_lunas, CURDATE()), NULL) "
-                + "WHERE id_pesanan = ?";
-
+        Connection conn = null;
         try {
-            Connection conn = koneksi.getConnection();
+            conn = koneksi.getConnection();
+            conn.setAutoCommit(false);
+
+            PreparedStatement cek = conn.prepareStatement(
+                    "SELECT COUNT(*) FROM pembayaran_pesanan WHERE id_pesanan = ? AND jenis_pembayaran = 'dp'");
+            cek.setString(1, idPesanan);
+            ResultSet rs = cek.executeQuery();
+            rs.next();
+            boolean adaDp = rs.getInt(1) > 0;
+
+            if (dp > 0 && adaDp) {
+                PreparedStatement up = conn.prepareStatement(
+                        "UPDATE pembayaran_pesanan SET jumlah_bayar = ? "
+                        + "WHERE id_pesanan = ? AND jenis_pembayaran = 'dp'");
+                up.setInt(1, dp);
+                up.setString(2, idPesanan);
+                up.executeUpdate();
+            } else if (dp > 0) {
+                PreparedStatement ins = conn.prepareStatement(
+                        "INSERT INTO pembayaran_pesanan VALUES (?, ?, ?, CURDATE(), 'dp', ?)");
+                ins.setString(1, UUID.randomUUID().toString());
+                ins.setString(2, idPesanan);
+                ins.setString(3, session.idPengguna);
+                ins.setInt(4, dp);
+                ins.executeUpdate();
+            } else if (adaDp) {
+                PreparedStatement del = conn.prepareStatement(
+                        "DELETE FROM pembayaran_pesanan WHERE id_pesanan = ? AND jenis_pembayaran = 'dp'");
+                del.setString(1, idPesanan);
+                del.executeUpdate();
+            }
+
+            String sql = "UPDATE pesanan SET nama_pelanggan = ?, no_whatsapp = ?, item = ?, kain = ?, "
+                    + "model = ?, warna = ?, request = ?, ukuran_s = ?, ukuran_m = ?, ukuran_l = ?, "
+                    + "ukuran_xl = ?, jumlah_pesanan = ?, total_harga = ?, biaya_tambahan = ?, dp = ?, "
+                    + "deadline = ?, status_pesanan = ?, "
+                    + "tanggal_selesai = IF(? = 'selesai', IFNULL(tanggal_selesai, CURDATE()), NULL), "
+                    + "sisa_pembayaran = GREATEST(IFNULL(total_harga,0) + IFNULL(biaya_tambahan,0) - "
+                    + "(SELECT IFNULL(SUM(b.jumlah_bayar),0) FROM pembayaran_pesanan b "
+                    + "WHERE b.id_pesanan = pesanan.id_pesanan), 0), "
+                    + "status_pembayaran = IF(sisa_pembayaran = 0, 'lunas', 'dp'), "
+                    + "tanggal_lunas = IF(sisa_pembayaran = 0, IFNULL(tanggal_lunas, CURDATE()), NULL) "
+                    + "WHERE id_pesanan = ?";
             PreparedStatement ps = conn.prepareStatement(sql);
             Object[] data = {namaPelanggan, noWhatsapp, item, kain, model, warna, request,
-                ukuranS, ukuranM, ukuranL, ukuranXl, jumlahPesanan, totalHarga, biayaTambahan,
+                ukuranS, ukuranM, ukuranL, ukuranXl, jumlahPesanan, totalHarga, biayaTambahan, dp,
                 deadline, statusPesanan, statusPesanan, idPesanan};
-
             for (int i = 0; i < data.length; i++) {
                 ps.setObject(i + 1, data[i]);
             }
-            return ps.executeUpdate() > 0;
+            boolean ok = ps.executeUpdate() > 0;
+
+            conn.commit();
+            return ok;
         } catch (SQLException e) {
             System.out.println("Gagal mengubah pesanan: " + e.getMessage());
+            try {
+                if (conn != null) {
+                    conn.rollback();
+                }
+            } catch (SQLException ex) {
+                System.out.println("Gagal rollback: " + ex.getMessage());
+            }
             return false;
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.setAutoCommit(true);
+                }
+            } catch (SQLException ex) {
+                System.out.println("Gagal mengembalikan auto-commit: " + ex.getMessage());
+            }
         }
     }
 
-    //untuk menampilkan, status: "" / "proses" / "selesai"
     public List<modelPesanan> tampilsemua(String status, String keyword) {
         List<Object> data = new ArrayList<>();
         String sql = "SELECT * FROM pesanan WHERE 1=1";
@@ -375,7 +422,6 @@ public class modelPesanan {
         return ambilData(sql + " ORDER BY deadline ASC", data.toArray());
     }
 
-    //untuk edit, bayar, dan lihat detail
     public modelPesanan cariId(String id) {
         List<modelPesanan> daftar = ambilData("SELECT * FROM pesanan WHERE id_pesanan = ?", id);
         return daftar.isEmpty() ? null : daftar.get(0);
@@ -431,5 +477,52 @@ public class modelPesanan {
         }
 
         return daftar;
+    }
+    
+    public boolean bayar(int tunaiDiterima) {
+        Connection conn = null;
+        try {
+            conn = koneksi.getConnection();
+            conn.setAutoCommit(false);
+
+            int sisa = cariId(idPesanan).getSisaPembayaran();
+
+            PreparedStatement ins = conn.prepareStatement(
+                    "INSERT INTO pembayaran_pesanan (id_pembayaran, id_pesanan, jumlah_bayar, tanggal_bayar) "
+                    + "VALUES (?, ?, ?, CURDATE())");
+            ins.setString(1, UUID.randomUUID().toString());
+            ins.setString(2, idPesanan);
+            ins.setInt(3, sisa);
+            ins.executeUpdate();
+
+            PreparedStatement upd = conn.prepareStatement(
+                    "UPDATE pesanan SET sisa_pembayaran = 0, status_pembayaran = 'lunas', "
+                    + "tanggal_lunas = CURDATE(), tunai = ?, kembalian = ? WHERE id_pesanan = ?");
+            upd.setInt(1, tunaiDiterima);
+            upd.setInt(2, Math.max(tunaiDiterima - sisa, 0));
+            upd.setString(3, idPesanan);
+            upd.executeUpdate();
+
+            conn.commit();
+            return true;
+        } catch (SQLException e) {
+            System.out.println("Gagal membayar pesanan: " + e.getMessage());
+            try {
+                if (conn != null) {
+                    conn.rollback();
+                }
+            } catch (SQLException ex) {
+                System.out.println("Gagal rollback: " + ex.getMessage());
+            }
+            return false;
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.setAutoCommit(true);
+                }
+            } catch (SQLException ex) {
+                System.out.println("Gagal mengembalikan auto-commit: " + ex.getMessage());
+            }
+        }
     }
 }

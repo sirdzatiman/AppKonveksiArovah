@@ -3,17 +3,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package view.popup;
-
-import komponen.komponenCustom;
-import java.awt.Frame;
-import java.sql.Date;
-import java.text.NumberFormat;
+import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import java.text.SimpleDateFormat;
 import java.util.Locale;
-import javax.swing.JOptionPane;
 import model.modelPesanan;
 import model.modelTransaksi;
-import model.session;
 
 /**
  *
@@ -21,10 +19,13 @@ import model.session;
  */
 public class cetakPesanan extends javax.swing.JDialog {
 
-    private String idPesanan;
-    private modelPesanan dataPesanan;
-
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(cetakPesanan.class.getName());
+
+    private final SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", new Locale("id", "ID"));
+    private String idPesanan;
+    private modelPesanan pesanan;
+    private JTextField txtTunai;
+    private java.sql.Date tanggalStruk;
 
     /**
      * Creates new form cetakPesanan
@@ -32,306 +33,184 @@ public class cetakPesanan extends javax.swing.JDialog {
     public cetakPesanan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        komponenCustom.panelLengkungGaris(jPanel30);
 
-        jTextArea6.setEditable(false);
-        jTextArea1.setEditable(false);
+        txtTunai = new JTextField();
+        txtTunai.setFont(lblTunai.getFont());
+        txtTunai.setForeground(lblTunai.getForeground());
+        txtTunai.setBorder(lblTunai.getBorder());   // padding kiri sama seperti label
+        txtTunai.setOpaque(false);                  // latar ikut warna panel
+        txtTunai.setBackground(new java.awt.Color(0, 0, 0, 0));
+        txtTunai.putClientProperty(com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
+                "Kosongkan jika belum bayar");
+        ((javax.swing.GroupLayout) jPanel3.getLayout()).replace(lblTunai, txtTunai);
+        jPanel3.revalidate();
+        jPanel3.repaint();
 
-        jTextArea6.setLineWrap(true);
-        jTextArea1.setLineWrap(true);
+        txtTunai.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                hitungKembalian();
+            }
 
-        jTextArea6.setWrapStyleWord(true);
-        jTextArea1.setWrapStyleWord(true);
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                hitungKembalian();
+            }
 
-        jButton3.setVisible(false);
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                hitungKembalian();
+            }
+        });
 
-        jButton2.addActionListener(e -> aksiTombol());
+        bBayar.setText("Cetak Struk");
+        bBayar.addActionListener(e -> cetak());
     }
 
     public void setIdPesanan(String id) {
         this.idPesanan = id;
-        muatDetailPesanan();
-
+        muatData();
     }
 
-    private void muatDetailPesanan() {
-
-        if (idPesanan == null || idPesanan.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "ID pesanan tidak ditemukan.");
-            dispose();
-            return;
-        }
-
-        dataPesanan = new modelPesanan().cariId(idPesanan);
-
-        if (dataPesanan == null) {
-            JOptionPane.showMessageDialog(this,
-                    "Data pesanan tidak ditemukan.");
-            dispose();
-            return;
-        }
-
-        modelPesanan p = dataPesanan;
-
-        // Informasi pesanan
-        jLabel47.setText(teks(p.getNoPesanan()));
-        jLabel50.setText(formatTanggal(p.getTanggalPesan()));
-        jLabel53.setText(formatTanggal(p.getTanggalSelesai()));
-
-        jLabel56.setText(
-                "selesai".equalsIgnoreCase(p.getStatusPesanan())
-                ? "Selesai" : "Proses"
-        );
-
-        // Informasi pelanggan
-        jLabel24.setText(teks(p.getNamaPelanggan()));
-        jLabel27.setText(teks(p.getNoWhatsapp()));
-
-        // Informasi barang
-        jLabel30.setText(teks(p.getItem()));
-        jLabel33.setText(teks(p.getKain()));
-        jLabel36.setText(teks(p.getModel()));
-        jLabel39.setText(teks(p.getWarna()));
-
-        // Ukuran dan request
-        jTextArea6.setText(rincianUkuran(p));
-        jTextArea1.setText(teks(p.getRequest()));
-
-        // Pembayaran
-        jLabel18.setText(
-                "lunas".equalsIgnoreCase(p.getStatusPembayaran())
-                ? "Lunas" : "DP / Belum Lunas"
-        );
-
-        jLabel21.setText(formatTanggal(p.getTanggalLunas()));
-
-        jLabel60.setText(String.valueOf(p.getJumlahPesanan()));
-
-        jLabel6.setText(rupiah(p.getTotalHarga()));
-        jLabel8.setText(rupiah(p.getBiayaTambahan()));
-        jLabel10.setText(rupiah(p.getDp()));
-        jLabel12.setText(rupiah(p.getSisaPembayaran()));
-        jLabel14.setText(rupiah(p.getTunai()));
-        jLabel15.setText(rupiah(p.getKembalian()));
-
-        // Tombol pembayaran
-        boolean belumLunas = p.getSisaPembayaran() > 0;
-
-        jButton2.setEnabled(true);
-        jButton2.setText(belumLunas ? "Bayar" : "Cetak");
+    private String rupiah(int angka) {
+        return "Rp " + String.format("%,d", angka).replace(',', '.');
     }
 
-    private String rincianUkuran(modelPesanan p) {
-
-        StringBuilder sb = new StringBuilder();
-
-        if (p.getUkuranS() > 0) {
-            sb.append("S : ").append(p.getUkuranS()).append(" pcs\n");
-        }
-
-        if (p.getUkuranM() > 0) {
-            sb.append("M : ").append(p.getUkuranM()).append(" pcs\n");
-        }
-
-        if (p.getUkuranL() > 0) {
-            sb.append("L : ").append(p.getUkuranL()).append(" pcs\n");
-        }
-
-        if (p.getUkuranXl() > 0) {
-            sb.append("XL : ").append(p.getUkuranXl()).append(" pcs\n");
-        }
-
-        return sb.length() == 0 ? "-" : sb.toString().trim();
+    private String tanggal(java.util.Date d) {
+        return d == null ? "-" : format.format(d);
     }
 
-    private String teks(String nilai) {
-        return nilai == null || nilai.trim().isEmpty()
-                ? "-" : nilai;
+    // nominal tunai yang diketik, 0 jika kosong
+    private int tunai() {
+        String s = txtTunai.getText().replaceAll("[^0-9]", "");
+        if (s.isEmpty()) {
+            return 0;
+        }
+        return (int) Math.min(Long.parseLong(s.substring(0, Math.min(s.length(), 10))), Integer.MAX_VALUE);
     }
 
-    private String formatTanggal(Date tanggal) {
-
-        if (tanggal == null) {
-            return "-";
+    private void muatData() {
+        pesanan = new modelPesanan().cariId(idPesanan);
+        if (pesanan == null) {
+            JOptionPane.showMessageDialog(this, "Data pesanan tidak ditemukan");
+            return;
         }
 
-        return new SimpleDateFormat(
-                "dd/MM/yyyy",
-                new Locale("id", "ID")
-        ).format(tanggal);
+        lblNoPesanan.setText(pesanan.getNoPesanan());
+        lblTanggalPesanan.setText(tanggal(pesanan.getTanggalPesan()));
+        lblTanggalSelesai.setText(tanggal(pesanan.getTanggalSelesai()));
+        lblStatus.setText("selesai".equals(pesanan.getStatusPesanan()) ? "Selesai" : "Proses");
+        lblPembayaran.setText("lunas".equals(pesanan.getStatusPembayaran()) ? "Lunas" : "DP");
+        lblTanggalLunas.setText(tanggal(pesanan.getTanggalLunas()));
+
+        lblNama.setText(pesanan.getNamaPelanggan());
+        lblWa.setText(pesanan.getNoWhatsapp());
+        lblItem.setText(pesanan.getItem());
+        lblKain.setText(pesanan.getKain());
+        lblModel.setText(pesanan.getModel());
+        lblWarna.setText(pesanan.getWarna());
+
+        StringBuilder size = new StringBuilder();
+        if (pesanan.getUkuranS() > 0) {
+            size.append("S  : ").append(pesanan.getUkuranS()).append("\n");
+        }
+        if (pesanan.getUkuranM() > 0) {
+            size.append("M  : ").append(pesanan.getUkuranM()).append("\n");
+        }
+        if (pesanan.getUkuranL() > 0) {
+            size.append("L  : ").append(pesanan.getUkuranL()).append("\n");
+        }
+        if (pesanan.getUkuranXl() > 0) {
+            size.append("XL : ").append(pesanan.getUkuranXl()).append("\n");
+        }
+        txtUkuran.setText(size.toString());
+        txtUkuran.setEditable(false);
+
+        txtRequest.setText(pesanan.getRequest() == null ? "" : pesanan.getRequest());
+        txtRequest.setEditable(false);
+
+        lblJumlah.setText(String.valueOf(pesanan.getJumlahPesanan()));
+
+        lblTotalPembayaran.setText(rupiah(pesanan.getTotalHarga()));
+        lblBiayaTambahan.setText(rupiah(pesanan.getBiayaTambahan()));
+        lblDp.setText(rupiah(pesanan.getDp()));
+        lblSisa.setText(rupiah(pesanan.getSisaPembayaran()));
+
+        // kolom tunai hanya dipakai kalau masih ada sisa. Tombol cetak SELALU aktif,
+        // jadi struk bisa dicetak walau baru DP, atau dicetak ulang kalau sudah lunas.
+        boolean lunas = pesanan.getSisaPembayaran() <= 0;
+        txtTunai.setText("");
+        txtTunai.setEnabled(!lunas);
+        bBayar.setEnabled(true);
+
+        hitungKembalian();
     }
 
-    private String rupiah(int nilai) {
-
-        return "Rp" + NumberFormat.getNumberInstance(
-                new Locale("id", "ID")
-        ).format(nilai);
+    private void hitungKembalian() {
+        if (pesanan == null) {
+            lblKembalian.setText(rupiah(0));
+            return;
+        }
+        int kembalian = Math.max(tunai() - pesanan.getSisaPembayaran(), 0);
+        lblKembalian.setText(rupiah(kembalian));
     }
 
-    private void prosesBayar() {
-
-        if (dataPesanan == null) {
+    // Tombol Cetak Struk
+    //  - tunai kosong            : tidak ada pembayaran, struk menampilkan kondisi sekarang (DP / lunas)
+    //  - tunai >= sisa pembayaran: dicatat pelunasan, struk berstatus LUNAS
+    //  - tunai <  sisa pembayaran: dicatat cicilan, struk tetap berstatus DP
+    private void cetak() {
+        if (pesanan == null) {
             return;
         }
 
-        int sisaAwal = dataPesanan.getSisaPembayaran();
+        int tunai = tunai();
+        boolean sudahLunas = pesanan.getSisaPembayaran() <= 0;
+        boolean adaPembayaran = !sudahLunas && tunai > 0;
 
-        if (sisaAwal <= 0) {
-            JOptionPane.showMessageDialog(this,
-                    "Pesanan sudah lunas.");
-            return;
-        }
-
-        if (!session.isLogin()) {
-            JOptionPane.showMessageDialog(this,
-                    "Sesi pengguna tidak ditemukan.");
-            return;
-        }
-
-        String input = JOptionPane.showInputDialog(
-                this,
-                "Sisa pembayaran: " + rupiah(sisaAwal)
-                + "\nMasukkan nominal uang tunai:",
-                String.valueOf(sisaAwal)
-        );
-
-        if (input == null) {
-            return;
-        }
-
-        String angka = input.replaceAll("[^0-9]", "");
-
-        if (angka.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "Nominal tunai tidak valid.");
-            return;
-        }
-
-        final int tunai;
-
-        try {
-            long nominal = Long.parseLong(angka);
-
-            if (nominal <= 0 || nominal > Integer.MAX_VALUE) {
-                JOptionPane.showMessageDialog(this,
-                        "Nominal tunai tidak valid.");
-                return;
+        if (adaPembayaran) {
+            if (tunai < pesanan.getSisaPembayaran()) {
+                int jawab = JOptionPane.showConfirmDialog(this,
+                        "Tunai kurang dari sisa pembayaran.\nCatat sebagai cicilan lalu cetak struk?",
+                        "Konfirmasi", JOptionPane.YES_NO_OPTION);
+                if (jawab != JOptionPane.YES_OPTION) {
+                    return;
+                }
             }
 
-            tunai = (int) nominal;
-
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Nominal terlalu besar.");
-            return;
-        }
-
-        // Proses pembayaran
-        modelTransaksi transaksi = new modelTransaksi();
-
-        transaksi.setIdPesanan(idPesanan);
-        transaksi.setIdPengguna(session.idPengguna);
-        transaksi.setTanggal(new Date(System.currentTimeMillis()));
-
-        int kembalian = transaksi.bayar(tunai);
-
-        if (kembalian < 0) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Pembayaran gagal. Periksa Output NetBeans.",
-                    "Gagal Membayar",
-                    JOptionPane.ERROR_MESSAGE
-            );
-            return;
-        }
-
-        // Ambil data terbaru
-        modelPesanan terbaru
-                = new modelPesanan().cariId(idPesanan);
-
-        if (terbaru == null) {
-            JOptionPane.showMessageDialog(this,
-                    "Pembayaran berhasil, tetapi data gagal dimuat ulang.");
-            dispose();
-            return;
-        }
-
-        int jumlahDibayar = tunai - kembalian;
-
-        Date tanggalBayar
-                = new Date(System.currentTimeMillis());
-
-        Frame parent = getOwner() instanceof Frame
-                ? (Frame) getOwner() : null;
-
-        // Buka popup cetakStruk milik kamu
-        cetakStruk popup = new cetakStruk(parent, true);
-
-        popup.setData(
-                terbaru,
-                tunai,
-                jumlahDibayar,
-                kembalian,
-                tanggalBayar
-        );
-
-        dispose();
-
-        popup.setLocationRelativeTo(parent);
-        popup.setVisible(true);
-    }
-    // Mengatur aksi tombol sesuai status pembayaran
-
-    private void aksiTombol() {
-
-        if (dataPesanan == null) {
-            return;
-        }
-
-        if (dataPesanan.getSisaPembayaran() > 0) {
-            prosesBayar();
+            modelTransaksi transaksi = new modelTransaksi();
+            transaksi.setIdPesanan(idPesanan);
+            if (transaksi.bayar(tunai) < 0) { // -1 jika gagal
+                JOptionPane.showMessageDialog(this,
+                        "Pembayaran gagal (pastikan sudah login), cek Output NetBeans");
+                return;
+            }
+            tanggalStruk = new java.sql.Date(System.currentTimeMillis());
         } else {
-            cetakUlangStruk();
+            tanggalStruk = sudahLunas && pesanan.getTanggalLunas() != null
+                    ? pesanan.getTanggalLunas() : pesanan.getTanggalPesan();
         }
+
+        // data terbaru dari database: status pembayaran, sisa, tunai, dan kembalian
+        pesanan = new modelPesanan().cariId(idPesanan);
+
+        bukaStruk();
+        dispose(); // popup ditutup setelah struk ditutup
     }
 
-// Membuka kembali struk pesanan yang sudah lunas
-    private void cetakUlangStruk() {
+    private void bukaStruk() {
+        java.awt.Window pemilik = getOwner();
+        java.awt.Frame frame = pemilik instanceof java.awt.Frame ? (java.awt.Frame) pemilik : null;
 
-        int tunai = dataPesanan.getTunai();
-        int kembalian = dataPesanan.getKembalian();
+        int tunaiStruk = pesanan.getTunai();
+        int kembalianStruk = pesanan.getKembalian();
 
-        int jumlahDibayar = tunai - kembalian;
-
-        if (jumlahDibayar < 0) {
-            jumlahDibayar = 0;
-        }
-
-        Date tanggalBayar = dataPesanan.getTanggalLunas();
-
-        if (tanggalBayar == null) {
-            tanggalBayar = new Date(System.currentTimeMillis());
-        }
-
-        Frame parent = getOwner() instanceof Frame
-                ? (Frame) getOwner() : null;
-
-        cetakStruk popup = new cetakStruk(parent, true);
-
-        popup.setData(
-                dataPesanan,
-                tunai,
-                jumlahDibayar,
-                kembalian,
-                tanggalBayar
-        );
-
-        dispose();
-
-        popup.setLocationRelativeTo(parent);
-        popup.setVisible(true);
+        cetakStruk struk = new cetakStruk(frame, true);
+        struk.setData(pesanan, tunaiStruk, tunaiStruk - kembalianStruk, kembalianStruk, tanggalStruk);
+        struk.setLocationRelativeTo(this);
+        struk.setVisible(true);
     }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -348,24 +227,23 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel3 = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        bBayar = new javax.swing.JButton();
+        bBatal = new javax.swing.JButton();
         jLabel40 = new javax.swing.JLabel();
-        jLabel60 = new javax.swing.JLabel();
+        lblJumlah = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
+        lblTotalPembayaran = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
+        lblBiayaTambahan = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
+        lblDp = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
+        lblSisa = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
-        jLabel15 = new javax.swing.JLabel();
+        lblTunai = new javax.swing.JLabel();
+        lblKembalian = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
@@ -376,28 +254,28 @@ public class cetakPesanan extends javax.swing.JDialog {
         jPanel31 = new javax.swing.JPanel();
         jLabel45 = new javax.swing.JLabel();
         jLabel46 = new javax.swing.JLabel();
-        jLabel47 = new javax.swing.JLabel();
+        lblNoPesanan = new javax.swing.JLabel();
         jPanel32 = new javax.swing.JPanel();
         jLabel48 = new javax.swing.JLabel();
         jLabel49 = new javax.swing.JLabel();
-        jLabel50 = new javax.swing.JLabel();
+        lblTanggalPesanan = new javax.swing.JLabel();
         jPanel12 = new javax.swing.JPanel();
         jLabel51 = new javax.swing.JLabel();
         jLabel52 = new javax.swing.JLabel();
-        jLabel53 = new javax.swing.JLabel();
+        lblTanggalSelesai = new javax.swing.JLabel();
         jPanel16 = new javax.swing.JPanel();
         jLabel54 = new javax.swing.JLabel();
         jLabel55 = new javax.swing.JLabel();
-        jLabel56 = new javax.swing.JLabel();
+        lblStatus = new javax.swing.JLabel();
         jPanel11 = new javax.swing.JPanel();
         jPanel13 = new javax.swing.JPanel();
         jLabel57 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
+        lblPembayaran = new javax.swing.JLabel();
         jPanel14 = new javax.swing.JPanel();
         jLabel19 = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
-        jLabel21 = new javax.swing.JLabel();
+        lblTanggalLunas = new javax.swing.JLabel();
         jPanel17 = new javax.swing.JPanel();
         jPanel21 = new javax.swing.JPanel();
         jPanel35 = new javax.swing.JPanel();
@@ -405,39 +283,39 @@ public class cetakPesanan extends javax.swing.JDialog {
         jPanel23 = new javax.swing.JPanel();
         jLabel22 = new javax.swing.JLabel();
         jLabel23 = new javax.swing.JLabel();
-        jLabel24 = new javax.swing.JLabel();
+        lblNama = new javax.swing.JLabel();
         jPanel24 = new javax.swing.JPanel();
         jLabel25 = new javax.swing.JLabel();
         jLabel26 = new javax.swing.JLabel();
-        jLabel27 = new javax.swing.JLabel();
+        lblWa = new javax.swing.JLabel();
         jPanel25 = new javax.swing.JPanel();
         jLabel28 = new javax.swing.JLabel();
         jLabel29 = new javax.swing.JLabel();
-        jLabel30 = new javax.swing.JLabel();
+        lblItem = new javax.swing.JLabel();
         jPanel36 = new javax.swing.JPanel();
         jLabel31 = new javax.swing.JLabel();
         jLabel32 = new javax.swing.JLabel();
-        jLabel33 = new javax.swing.JLabel();
+        lblKain = new javax.swing.JLabel();
         jPanel37 = new javax.swing.JPanel();
         jPanel28 = new javax.swing.JPanel();
         jLabel34 = new javax.swing.JLabel();
         jLabel35 = new javax.swing.JLabel();
-        jLabel36 = new javax.swing.JLabel();
+        lblModel = new javax.swing.JLabel();
         jPanel38 = new javax.swing.JPanel();
         jLabel37 = new javax.swing.JLabel();
         jLabel38 = new javax.swing.JLabel();
-        jLabel39 = new javax.swing.JLabel();
+        lblWarna = new javax.swing.JLabel();
         jPanel41 = new javax.swing.JPanel();
         jPanel42 = new javax.swing.JPanel();
         jLabel58 = new javax.swing.JLabel();
         jPanel43 = new javax.swing.JPanel();
         jScrollPane6 = new javax.swing.JScrollPane();
-        jTextArea6 = new javax.swing.JTextArea();
+        txtUkuran = new javax.swing.JTextArea();
         jPanel44 = new javax.swing.JPanel();
         jLabel59 = new javax.swing.JLabel();
         jPanel19 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        txtRequest = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(862, 686));
@@ -488,23 +366,21 @@ public class cetakPesanan extends javax.swing.JDialog {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setPreferredSize(new java.awt.Dimension(822, 50));
 
-        jButton2.setBackground(new java.awt.Color(223, 82, 127));
-        jButton2.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("Bayar");
+        bBayar.setBackground(new java.awt.Color(223, 82, 127));
+        bBayar.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
+        bBayar.setForeground(new java.awt.Color(255, 255, 255));
+        bBayar.setText("Bayar");
 
-        jButton3.setText("jButton2");
-
-        jButton4.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
-        jButton4.setText("Batal");
-        jButton4.addActionListener(this::jButton4ActionPerformed);
+        bBatal.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
+        bBatal.setText("Batal");
+        bBatal.addActionListener(this::bBatalActionPerformed);
 
         jLabel40.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
         jLabel40.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Titik.png"))); // NOI18N
         jLabel40.setText("Total pesanan : ");
 
-        jLabel60.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel60.setText("60");
+        lblJumlah.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        lblJumlah.setText("60");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -513,16 +389,11 @@ public class cetakPesanan extends javax.swing.JDialog {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addComponent(jLabel40)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel60, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 512, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(236, 236, 236))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addComponent(bBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(146, 146, 146)
+                .addComponent(bBayar, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -531,12 +402,10 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(jLabel40, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabel60, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lblJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(34, 34, 34)
-                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(bBayar, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(bBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -555,45 +424,45 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel5.setText("Total Pembayaran*");
         jLabel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 1, 1));
 
-        jLabel6.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        jLabel6.setText("Rp.1.500.000");
-        jLabel6.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
+        lblTotalPembayaran.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
+        lblTotalPembayaran.setText("Rp.1.500.000");
+        lblTotalPembayaran.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
 
         jLabel7.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
         jLabel7.setText("Biaya Tambahan ");
         jLabel7.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 1, 1));
 
-        jLabel8.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        jLabel8.setText("Rp.1.500.000");
-        jLabel8.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
+        lblBiayaTambahan.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
+        lblBiayaTambahan.setText("Rp.1.500.000");
+        lblBiayaTambahan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
 
         jLabel9.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
         jLabel9.setText("Dp");
         jLabel9.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 1, 1));
 
-        jLabel10.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        jLabel10.setText("Rp.1.500.000");
-        jLabel10.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
+        lblDp.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
+        lblDp.setText("Rp.1.500.000");
+        lblDp.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
 
         jLabel11.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
         jLabel11.setText("Sisa Pembayaran*");
         jLabel11.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 1, 1));
 
-        jLabel12.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        jLabel12.setText("Rp.1.500.000");
-        jLabel12.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
+        lblSisa.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
+        lblSisa.setText("Rp.1.500.000");
+        lblSisa.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
 
         jLabel13.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
         jLabel13.setText("Tunai");
         jLabel13.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 1, 1));
 
-        jLabel14.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        jLabel14.setText("Rp.1.500.000");
-        jLabel14.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
+        lblTunai.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
+        lblTunai.setText("Rp.1.500.000");
+        lblTunai.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
 
-        jLabel15.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
-        jLabel15.setText("Rp.1.500.000");
-        jLabel15.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
+        lblKembalian.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
+        lblKembalian.setText("Rp.1.500.000");
+        lblKembalian.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 18, 1, 1));
 
         jLabel16.setFont(new java.awt.Font("Poppins SemiBold", 0, 18)); // NOI18N
         jLabel16.setText("Kembalian ");
@@ -608,21 +477,21 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel8, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblBiayaTambahan, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel10, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblDp, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel12, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblSisa, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel14, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel15, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblTunai, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblKembalian, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel16, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(6, 6, 6)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(lblTotalPembayaran, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -631,27 +500,27 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblTotalPembayaran, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblBiayaTambahan, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblDp, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblSisa, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblTunai, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblKembalian, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 185, Short.MAX_VALUE))
         );
 
@@ -700,8 +569,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel46.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel46.setText(":");
 
-        jLabel47.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel47.setText("jLabel12");
+        lblNoPesanan.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblNoPesanan.setText("jLabel12");
 
         javax.swing.GroupLayout jPanel31Layout = new javax.swing.GroupLayout(jPanel31);
         jPanel31.setLayout(jPanel31Layout);
@@ -712,7 +581,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel46)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel47, javax.swing.GroupLayout.DEFAULT_SIZE, 196, Short.MAX_VALUE))
+                .addComponent(lblNoPesanan, javax.swing.GroupLayout.DEFAULT_SIZE, 196, Short.MAX_VALUE))
         );
         jPanel31Layout.setVerticalGroup(
             jPanel31Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -720,7 +589,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel31Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel45, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel46)
-                    .addComponent(jLabel47))
+                    .addComponent(lblNoPesanan))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -736,8 +605,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel49.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel49.setText(":");
 
-        jLabel50.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel50.setText("jLabel13");
+        lblTanggalPesanan.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblTanggalPesanan.setText("jLabel13");
 
         javax.swing.GroupLayout jPanel32Layout = new javax.swing.GroupLayout(jPanel32);
         jPanel32.setLayout(jPanel32Layout);
@@ -748,7 +617,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel49)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel50, javax.swing.GroupLayout.DEFAULT_SIZE, 196, Short.MAX_VALUE))
+                .addComponent(lblTanggalPesanan, javax.swing.GroupLayout.DEFAULT_SIZE, 196, Short.MAX_VALUE))
         );
         jPanel32Layout.setVerticalGroup(
             jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -756,7 +625,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel32Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel48, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel49)
-                    .addComponent(jLabel50))
+                    .addComponent(lblTanggalPesanan))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -772,8 +641,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel52.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel52.setText(":");
 
-        jLabel53.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel53.setText("jLabel14");
+        lblTanggalSelesai.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblTanggalSelesai.setText("jLabel14");
 
         javax.swing.GroupLayout jPanel12Layout = new javax.swing.GroupLayout(jPanel12);
         jPanel12.setLayout(jPanel12Layout);
@@ -784,7 +653,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel52)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel53, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblTanggalSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel12Layout.setVerticalGroup(
@@ -793,7 +662,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel51, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel52)
-                    .addComponent(jLabel53))
+                    .addComponent(lblTanggalSelesai))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -809,8 +678,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel55.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel55.setText(":");
 
-        jLabel56.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel56.setText("jLabel15");
+        lblStatus.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblStatus.setText("jLabel15");
 
         javax.swing.GroupLayout jPanel16Layout = new javax.swing.GroupLayout(jPanel16);
         jPanel16.setLayout(jPanel16Layout);
@@ -821,7 +690,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel55)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel56, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel16Layout.setVerticalGroup(
@@ -830,7 +699,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel54, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel55)
-                    .addComponent(jLabel56))
+                    .addComponent(lblStatus))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -853,8 +722,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel17.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel17.setText(":");
 
-        jLabel18.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel18.setText("jLabel12");
+        lblPembayaran.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblPembayaran.setText("jLabel12");
 
         javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
         jPanel13.setLayout(jPanel13Layout);
@@ -865,7 +734,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel17)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel18, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
+                .addComponent(lblPembayaran, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel13Layout.setVerticalGroup(
@@ -874,7 +743,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel57, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel17)
-                    .addComponent(jLabel18))
+                    .addComponent(lblPembayaran))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -890,8 +759,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel20.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel20.setText(":");
 
-        jLabel21.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel21.setText("jLabel13");
+        lblTanggalLunas.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblTanggalLunas.setText("jLabel13");
 
         javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
         jPanel14.setLayout(jPanel14Layout);
@@ -902,7 +771,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel20)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel21, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
+                .addComponent(lblTanggalLunas, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel14Layout.setVerticalGroup(
@@ -911,7 +780,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel20)
-                    .addComponent(jLabel21))
+                    .addComponent(lblTanggalLunas))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -973,8 +842,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel23.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel23.setText(":");
 
-        jLabel24.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel24.setText("jLabel12");
+        lblNama.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblNama.setText("jLabel12");
 
         javax.swing.GroupLayout jPanel23Layout = new javax.swing.GroupLayout(jPanel23);
         jPanel23.setLayout(jPanel23Layout);
@@ -985,7 +854,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel23)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel24, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
+                .addComponent(lblNama, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel23Layout.setVerticalGroup(
@@ -994,7 +863,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel23Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel23)
-                    .addComponent(jLabel24))
+                    .addComponent(lblNama))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -1010,8 +879,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel26.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel26.setText(":");
 
-        jLabel27.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel27.setText("jLabel13");
+        lblWa.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblWa.setText("jLabel13");
 
         javax.swing.GroupLayout jPanel24Layout = new javax.swing.GroupLayout(jPanel24);
         jPanel24.setLayout(jPanel24Layout);
@@ -1022,7 +891,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel26)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel27, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
+                .addComponent(lblWa, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel24Layout.setVerticalGroup(
@@ -1031,7 +900,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel24Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel26)
-                    .addComponent(jLabel27))
+                    .addComponent(lblWa))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -1047,8 +916,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel29.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel29.setText(":");
 
-        jLabel30.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel30.setText("jLabel14");
+        lblItem.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblItem.setText("jLabel14");
 
         javax.swing.GroupLayout jPanel25Layout = new javax.swing.GroupLayout(jPanel25);
         jPanel25.setLayout(jPanel25Layout);
@@ -1059,7 +928,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel29)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel30, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
+                .addComponent(lblItem, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel25Layout.setVerticalGroup(
@@ -1068,7 +937,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel25Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel28, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel29)
-                    .addComponent(jLabel30))
+                    .addComponent(lblItem))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -1084,8 +953,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel32.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel32.setText(":");
 
-        jLabel33.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel33.setText("jLabel15");
+        lblKain.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblKain.setText("jLabel15");
 
         javax.swing.GroupLayout jPanel36Layout = new javax.swing.GroupLayout(jPanel36);
         jPanel36.setLayout(jPanel36Layout);
@@ -1096,7 +965,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel32)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel33, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
+                .addComponent(lblKain, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel36Layout.setVerticalGroup(
@@ -1105,7 +974,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel36Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel31, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel32)
-                    .addComponent(jLabel33))
+                    .addComponent(lblKain))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -1128,8 +997,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel35.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel35.setText(":");
 
-        jLabel36.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel36.setText("jLabel12");
+        lblModel.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblModel.setText("jLabel12");
 
         javax.swing.GroupLayout jPanel28Layout = new javax.swing.GroupLayout(jPanel28);
         jPanel28.setLayout(jPanel28Layout);
@@ -1140,7 +1009,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel35)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel36, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
+                .addComponent(lblModel, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel28Layout.setVerticalGroup(
@@ -1149,7 +1018,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel34, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel35)
-                    .addComponent(jLabel36))
+                    .addComponent(lblModel))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -1165,8 +1034,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel38.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel38.setText(":");
 
-        jLabel39.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jLabel39.setText("jLabel13");
+        lblWarna.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        lblWarna.setText("jLabel13");
 
         javax.swing.GroupLayout jPanel38Layout = new javax.swing.GroupLayout(jPanel38);
         jPanel38.setLayout(jPanel38Layout);
@@ -1177,7 +1046,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel38)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel39, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
+                .addComponent(lblWarna, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel38Layout.setVerticalGroup(
@@ -1186,7 +1055,7 @@ public class cetakPesanan extends javax.swing.JDialog {
                 .addGroup(jPanel38Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel37, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel38)
-                    .addComponent(jLabel39))
+                    .addComponent(lblWarna))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
@@ -1212,10 +1081,10 @@ public class cetakPesanan extends javax.swing.JDialog {
         jPanel43.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 10, 10));
         jPanel43.setLayout(new java.awt.BorderLayout());
 
-        jTextArea6.setColumns(20);
-        jTextArea6.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jTextArea6.setRows(5);
-        jScrollPane6.setViewportView(jTextArea6);
+        txtUkuran.setColumns(20);
+        txtUkuran.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        txtUkuran.setRows(5);
+        jScrollPane6.setViewportView(txtUkuran);
 
         jPanel43.add(jScrollPane6, java.awt.BorderLayout.CENTER);
 
@@ -1234,10 +1103,10 @@ public class cetakPesanan extends javax.swing.JDialog {
         jPanel19.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 10, 10));
         jPanel19.setLayout(new java.awt.BorderLayout());
 
-        jTextArea1.setColumns(20);
-        jTextArea1.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
-        jTextArea1.setRows(5);
-        jScrollPane1.setViewportView(jTextArea1);
+        txtRequest.setColumns(20);
+        txtRequest.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+        txtRequest.setRows(5);
+        jScrollPane1.setViewportView(txtRequest);
 
         jPanel19.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
@@ -1258,10 +1127,10 @@ public class cetakPesanan extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void bBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bBatalActionPerformed
         // TODO add your handling code here:
         dispose();
-    }//GEN-LAST:event_jButton4ActionPerformed
+    }//GEN-LAST:event_bBatalActionPerformed
 
     /**
      * @param args the command line arguments
@@ -1301,64 +1170,44 @@ public class cetakPesanan extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
+    private javax.swing.JButton bBatal;
+    private javax.swing.JButton bBayar;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel26;
-    private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel28;
     private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
     private javax.swing.JLabel jLabel32;
-    private javax.swing.JLabel jLabel33;
     private javax.swing.JLabel jLabel34;
     private javax.swing.JLabel jLabel35;
-    private javax.swing.JLabel jLabel36;
     private javax.swing.JLabel jLabel37;
     private javax.swing.JLabel jLabel38;
-    private javax.swing.JLabel jLabel39;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel40;
     private javax.swing.JLabel jLabel45;
     private javax.swing.JLabel jLabel46;
-    private javax.swing.JLabel jLabel47;
     private javax.swing.JLabel jLabel48;
     private javax.swing.JLabel jLabel49;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel50;
     private javax.swing.JLabel jLabel51;
     private javax.swing.JLabel jLabel52;
-    private javax.swing.JLabel jLabel53;
     private javax.swing.JLabel jLabel54;
     private javax.swing.JLabel jLabel55;
-    private javax.swing.JLabel jLabel56;
     private javax.swing.JLabel jLabel57;
     private javax.swing.JLabel jLabel58;
     private javax.swing.JLabel jLabel59;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel60;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel11;
@@ -1395,7 +1244,26 @@ public class cetakPesanan extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane6;
-    private javax.swing.JTextArea jTextArea1;
-    private javax.swing.JTextArea jTextArea6;
+    private javax.swing.JLabel lblBiayaTambahan;
+    private javax.swing.JLabel lblDp;
+    private javax.swing.JLabel lblItem;
+    private javax.swing.JLabel lblJumlah;
+    private javax.swing.JLabel lblKain;
+    private javax.swing.JLabel lblKembalian;
+    private javax.swing.JLabel lblModel;
+    private javax.swing.JLabel lblNama;
+    private javax.swing.JLabel lblNoPesanan;
+    private javax.swing.JLabel lblPembayaran;
+    private javax.swing.JLabel lblSisa;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblTanggalLunas;
+    private javax.swing.JLabel lblTanggalPesanan;
+    private javax.swing.JLabel lblTanggalSelesai;
+    private javax.swing.JLabel lblTotalPembayaran;
+    private javax.swing.JLabel lblTunai;
+    private javax.swing.JLabel lblWa;
+    private javax.swing.JLabel lblWarna;
+    private javax.swing.JTextArea txtRequest;
+    private javax.swing.JTextArea txtUkuran;
     // End of variables declaration//GEN-END:variables
 }

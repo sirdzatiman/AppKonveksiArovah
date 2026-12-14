@@ -51,9 +51,9 @@
               <Component id="jScrollPane1" max="32767" attributes="0"/>
               <Group type="102" alignment="1" attributes="0">
                   <EmptySpace max="32767" attributes="0"/>
-                  <Component id="jButton2" min="-2" pref="142" max="-2" attributes="0"/>
+                  <Component id="btnBatal" min="-2" pref="142" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                  <Component id="jButton1" min="-2" pref="142" max="-2" attributes="0"/>
+                  <Component id="btnCetak" min="-2" pref="142" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="66" max="-2" attributes="0"/>
               </Group>
           </Group>
@@ -66,8 +66,8 @@
                   <Component id="jScrollPane1" min="-2" pref="607" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="jButton1" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
-                      <Component id="jButton2" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
+                      <Component id="btnCetak" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
+                      <Component id="btnBatal" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace pref="15" max="32767" attributes="0"/>
               </Group>
@@ -98,7 +98,7 @@
                               <Group type="102" alignment="1" attributes="0">
                                   <Component id="jLabel41" max="32767" attributes="0"/>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="jLabel42" min="-2" pref="152" max="-2" attributes="0"/>
+                                  <Component id="lblTrx" min="-2" pref="152" max="-2" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
@@ -116,17 +116,17 @@
                                               <Group type="102" alignment="0" attributes="0">
                                                   <Component id="jLabel60" min="-2" pref="16" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="jLabel65" min="-2" pref="181" max="-2" attributes="0"/>
+                                                  <Component id="lblTotalHarga" min="-2" pref="181" max="-2" attributes="0"/>
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
                                                   <Component id="jLabel61" min="-2" pref="16" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="jLabel66" max="32767" attributes="0"/>
+                                                  <Component id="lblDp" max="32767" attributes="0"/>
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
                                                   <Component id="jLabel62" min="-2" pref="16" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="jLabel67" max="32767" attributes="0"/>
+                                                  <Component id="lblSisa" max="32767" attributes="0"/>
                                               </Group>
                                           </Group>
                                       </Group>
@@ -140,13 +140,13 @@
                                               <Group type="102" alignment="0" attributes="0">
                                                   <Component id="jLabel64" min="-2" pref="16" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="jLabel69" min="-2" pref="174" max="-2" attributes="0"/>
+                                                  <Component id="lblKembalian" min="-2" pref="174" max="-2" attributes="0"/>
                                                   <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
                                                   <Component id="jLabel63" min="-2" pref="16" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="jLabel68" max="32767" attributes="0"/>
+                                                  <Component id="lblTunai" max="32767" attributes="0"/>
                                               </Group>
                                           </Group>
                                       </Group>
@@ -161,17 +161,17 @@
                                               <Group type="102" alignment="0" attributes="0">
                                                   <EmptySpace max="-2" attributes="0"/>
                                                   <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Component id="jLabel44" alignment="0" min="-2" pref="191" max="-2" attributes="0"/>
-                                                      <Component id="jLabel46" pref="219" max="32767" attributes="0"/>
+                                                      <Component id="lblNama" pref="219" max="32767" attributes="0"/>
+                                                      <Component id="lblTanggal" max="32767" attributes="0"/>
                                                   </Group>
                                               </Group>
                                               <Group type="102" attributes="0">
                                                   <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                                                  <Component id="jLabel48" max="32767" attributes="0"/>
+                                                  <Component id="lblItem" max="32767" attributes="0"/>
                                               </Group>
                                               <Group type="102" attributes="0">
                                                   <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
-                                                  <Component id="jLabel50" max="32767" attributes="0"/>
+                                                  <Component id="lblUkuran" max="32767" attributes="0"/>
                                               </Group>
                                           </Group>
                                       </Group>
@@ -182,12 +182,12 @@
                       </Group>
                       <Component id="jLabel51" alignment="0" max="32767" attributes="0"/>
                       <Component id="jLabel58" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabel59" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabel57" alignment="0" max="32767" attributes="0"/>
+                      <Component id="lblFooter" alignment="0" max="32767" attributes="0"/>
+                      <Component id="lblStatus" alignment="0" max="32767" attributes="0"/>
                       <Component id="jLabel40" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabel39" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabel38" alignment="0" max="32767" attributes="0"/>
-                      <Component id="jLabel37" alignment="0" max="32767" attributes="0"/>
+                      <Component id="lblWa" alignment="0" max="32767" attributes="0"/>
+                      <Component id="lblAlamat" alignment="0" max="32767" attributes="0"/>
+                      <Component id="lblNamaAplikasi" alignment="0" max="32767" attributes="0"/>
                       <Component id="jLabel36" alignment="0" max="32767" attributes="0"/>
                   </Group>
                 </DimensionLayout>
@@ -197,37 +197,37 @@
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="jLabel36" min="-2" pref="61" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="jLabel37" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblNamaAplikasi" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="jLabel38" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblAlamat" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="jLabel39" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblWa" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="jLabel40" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel41" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel42" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblTrx" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel43" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel44" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblTanggal" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel45" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel46" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblNama" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel47" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel48" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblItem" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel49" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel50" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblUkuran" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Component id="jLabel51" min="-2" max="-2" attributes="0"/>
@@ -235,38 +235,38 @@
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel52" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="jLabel60" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel65" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblTotalHarga" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel53" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="jLabel61" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel66" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblDp" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel54" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="jLabel62" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel67" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblSisa" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel55" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="jLabel63" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel68" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblTunai" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel56" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="jLabel64" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jLabel69" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblKembalian" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
-                          <Component id="jLabel57" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="jLabel58" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="jLabel59" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblFooter" min="-2" max="-2" attributes="0"/>
                           <EmptySpace pref="313" max="32767" attributes="0"/>
                       </Group>
                   </Group>
@@ -278,7 +278,7 @@
                     <Property name="horizontalAlignment" type="int" value="0"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel37">
+                <Component class="javax.swing.JLabel" name="lblNamaAplikasi">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Poppins SemiBold" size="14" style="0"/>
@@ -287,7 +287,7 @@
                     <Property name="text" type="java.lang.String" value="Konveksi Nganjuk"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel38">
+                <Component class="javax.swing.JLabel" name="lblAlamat">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Poppins Light" size="12" style="0"/>
@@ -296,7 +296,7 @@
                     <Property name="text" type="java.lang.String" value="Jl.Letjend Sutoyo No.16, RT.04/RW.02"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel39">
+                <Component class="javax.swing.JLabel" name="lblWa">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Poppins Light" size="12" style="0"/>
@@ -317,7 +317,7 @@
                     <Property name="text" type="java.lang.String" value="NO TRX :"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel42">
+                <Component class="javax.swing.JLabel" name="lblTrx">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Poppins SemiBold" size="12" style="0"/>
@@ -330,7 +330,7 @@
                     <Property name="text" type="java.lang.String" value="Tanggal                    :"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel44">
+                <Component class="javax.swing.JLabel" name="lblTanggal">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="01/12/2026"/>
                   </Properties>
@@ -340,7 +340,7 @@
                     <Property name="text" type="java.lang.String" value="Nama Pelanggan    :"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel46">
+                <Component class="javax.swing.JLabel" name="lblNama">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Nadira Visa Angelina"/>
                   </Properties>
@@ -350,7 +350,7 @@
                     <Property name="text" type="java.lang.String" value="Item                          :"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel48">
+                <Component class="javax.swing.JLabel" name="lblItem">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="PDH"/>
                   </Properties>
@@ -360,7 +360,7 @@
                     <Property name="text" type="java.lang.String" value="Ukuran                     :"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel50">
+                <Component class="javax.swing.JLabel" name="lblUkuran">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="S 50, L 20, M 30"/>
                   </Properties>
@@ -396,7 +396,7 @@
                     <Property name="text" type="java.lang.String" value="Kembalian            "/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel57">
+                <Component class="javax.swing.JLabel" name="lblStatus">
                   <Properties>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value="Status Lunas"/>
@@ -408,7 +408,7 @@
                     <Property name="text" type="java.lang.String" value="--------------------------------------------------------------------"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel59">
+                <Component class="javax.swing.JLabel" name="lblFooter">
                   <Properties>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value="Terimakasih atas kunjungan anda"/>
@@ -439,27 +439,27 @@
                     <Property name="text" type="java.lang.String" value=":"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel65">
+                <Component class="javax.swing.JLabel" name="lblTotalHarga">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Rp. 1.600.000"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel66">
+                <Component class="javax.swing.JLabel" name="lblDp">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Rp. 600.000"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel67">
+                <Component class="javax.swing.JLabel" name="lblSisa">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="RP. 1.000.000"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel68">
+                <Component class="javax.swing.JLabel" name="lblTunai">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Rp.1.000.000"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel69">
+                <Component class="javax.swing.JLabel" name="lblKembalian">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Rp. 0"/>
                   </Properties>
@@ -476,7 +476,7 @@
             <Property name="text" type="java.lang.String" value="Cetak Struk"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JButton" name="jButton1">
+        <Component class="javax.swing.JButton" name="btnCetak">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="7f" green="52" red="df" type="rgb"/>
@@ -490,7 +490,7 @@
             <Property name="text" type="java.lang.String" value="Cetak"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JButton" name="jButton2">
+        <Component class="javax.swing.JButton" name="btnBatal">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Poppins SemiBold" size="14" style="0"/>
@@ -501,7 +501,7 @@
             <Property name="text" type="java.lang.String" value="Batal"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton2ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBatalActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>

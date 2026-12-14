@@ -25,7 +25,7 @@ public class editPesanan extends javax.swing.JPanel {
     private modelPesanan pesanan;
     private int sudahDibayar;
 
-    private JTextField txtNama, txtWa, txtItem, txtKain, txtModel, txtWarna, txtTotal, txtBiaya;
+        private JTextField txtNama, txtWa, txtItem, txtKain, txtModel, txtWarna, txtTotal, txtBiaya, txtDp;
     private JSpinner spS, spM, spL, spXl;
 
     /**
@@ -44,6 +44,7 @@ public class editPesanan extends javax.swing.JPanel {
         txtWarna = jadikanIsian(jLabel16, jPanel20);
         txtTotal = jadikanIsian(jLabel23, jPanel25);
         txtBiaya = jadikanIsian(jLabel25, jPanel27);
+        txtDp = jadikanIsian(jLabel27, jPanel29);
 
         jPanel42.setLayout(new javax.swing.BoxLayout(jPanel42, javax.swing.BoxLayout.Y_AXIS));
         jPanel45.setLayout(new javax.swing.BoxLayout(jPanel45, javax.swing.BoxLayout.Y_AXIS));
@@ -76,6 +77,7 @@ public class editPesanan extends javax.swing.JPanel {
         };
         txtTotal.getDocument().addDocumentListener(dl);
         txtBiaya.getDocument().addDocumentListener(dl);
+        txtDp.getDocument().addDocumentListener(dl);
 
         jButton1.addActionListener(e -> tutup());
         jButton2.addActionListener(e -> simpan());
@@ -147,14 +149,15 @@ public class editPesanan extends javax.swing.JPanel {
     }
 
     private void hitungUlang() {
-        if (spXl == null || txtBiaya == null) {
-            return; 
+        if (spXl == null || txtBiaya == null || txtDp == null) {
+            return;
         }
         int jumlah = nilai(spS) + nilai(spM) + nilai(spL) + nilai(spXl);
         jLabel20.setText(String.valueOf(jumlah));
-        int sisa = Math.max(angka(txtTotal) + angka(txtBiaya) - sudahDibayar, 0);
+        int sisa = Math.max(angka(txtTotal) + angka(txtBiaya) - angka(txtDp) - sudahDibayar, 0);
         jLabel29.setText(rupiah(sisa));
     }
+    
 
     public void setIdPesanan(String id) {
         this.idPesanan = id;
@@ -169,9 +172,9 @@ public class editPesanan extends javax.swing.JPanel {
             return;
         }
 
-        sudahDibayar = Math.max(pesanan.getTotalHarga() + pesanan.getBiayaTambahan()
-                - pesanan.getSisaPembayaran(), 0);
+        sudahDibayar = Math.max(pesanan.getTotalHarga() + pesanan.getBiayaTambahan()- pesanan.getDp() - pesanan.getSisaPembayaran(), 0);
 
+        txtDp.setText(String.valueOf(pesanan.getDp()));
         txtNama.setText(pesanan.getNamaPelanggan());
         txtWa.setText(pesanan.getNoWhatsapp());
         txtItem.setText(pesanan.getItem());
@@ -185,8 +188,6 @@ public class editPesanan extends javax.swing.JPanel {
         spM.setValue(pesanan.getUkuranM());
         spL.setValue(pesanan.getUkuranL());
         spXl.setValue(pesanan.getUkuranXl());
-
-        jLabel27.setText(rupiah(pesanan.getDp())); // DP hanya tampil
 
         jDateChooser2.setDate(pesanan.getDeadline());
         jComboBox1.setSelectedItem("selesai".equals(pesanan.getStatusPesanan()) ? "Selesai" : "Proses");
@@ -221,6 +222,10 @@ public class editPesanan extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, "Jumlah ukuran minimal 1");
             return;
         }
+        if (angka(txtDp) > angka(txtTotal) + angka(txtBiaya)) {
+            JOptionPane.showMessageDialog(this, "DP tidak boleh melebihi total pembayaran + biaya tambahan");
+            return;
+        }
 
         pesanan.setNamaPelanggan(txtNama.getText().trim());
         pesanan.setNoWhatsapp(txtWa.getText().trim());
@@ -230,6 +235,7 @@ public class editPesanan extends javax.swing.JPanel {
         pesanan.setWarna(txtWarna.getText().trim());
         pesanan.setTotalHarga(angka(txtTotal));
         pesanan.setBiayaTambahan(angka(txtBiaya));
+        pesanan.setDp(angka(txtDp));
         pesanan.setUkuranS(nilai(spS));
         pesanan.setUkuranM(nilai(spM));
         pesanan.setUkuranL(nilai(spL));
