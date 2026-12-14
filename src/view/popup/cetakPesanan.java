@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package view.popup;
-import javax.swing.BorderFactory;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
@@ -12,6 +11,7 @@ import java.text.SimpleDateFormat;
 import java.util.Locale;
 import model.modelPesanan;
 import model.modelTransaksi;
+import komponen.komponenCustom;
 
 /**
  *
