@@ -11,6 +11,7 @@ import java.text.SimpleDateFormat;
 import java.util.Locale;
 import model.modelPesanan;
 import model.modelTransaksi;
+import komponen.komponenCustom;
 /**
  *
  * @author Sirdzat
@@ -32,15 +33,56 @@ public class cetakPesanan extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
 
+        // ganti label tunai jadi text field
         txtTunai = new JTextField();
         txtTunai.setFont(tTunai.getFont());
-        txtTunai.setForeground(tTunai.getForeground());
-        txtTunai.setBorder(tTunai.getBorder());   // padding kiri sama seperti label
-        txtTunai.setOpaque(false);                  // latar ikut warna panel
-        txtTunai.setBackground(new java.awt.Color(0, 0, 0, 0));
         txtTunai.putClientProperty(com.formdev.flatlaf.FlatClientProperties.PLACEHOLDER_TEXT,
                 "Kosongkan jika belum bayar");
         ((javax.swing.GroupLayout) jPanel3.getLayout()).replace(tTunai, txtTunai);
+
+        // background panel dipakai panelPinggirPink untuk mengisi bentuk
+        p1.setBackground(java.awt.Color.WHITE);
+        p2.setBackground(java.awt.Color.WHITE);
+        p3.setBackground(java.awt.Color.WHITE);
+        p4.setBackground(java.awt.Color.WHITE);
+
+        // panel pinggir pink
+        komponenCustom.panelPinggirPink(p1);
+        komponenCustom.panelPinggirPink(p2);
+        komponenCustom.panelPinggirPink(p3);
+        komponenCustom.panelPinggirPink(p4);
+        komponenCustom.panelPinggirPink(jPanel3);
+
+        // panel anak dibuat transparan supaya lengkung dan garis pink tidak tertutup
+        for (javax.swing.JPanel p : new javax.swing.JPanel[]{
+            jPanel6, jPanel11, jPanel22, jPanel37, jPanel43, jPanel19}) {
+            p.setOpaque(false);
+        }
+
+        // kotak Size dan Request: hilangkan border ganda dan background scroll pane
+        jScrollPane6.setBorder(null);
+        jScrollPane1.setBorder(null);
+        jScrollPane6.setOpaque(false);
+        jScrollPane1.setOpaque(false);
+        jScrollPane6.getViewport().setOpaque(false);
+        jScrollPane1.getViewport().setOpaque(false);
+        txtUkuran.setOpaque(false);
+        txtRequest.setOpaque(false);
+
+        // text field pinggir pink
+        komponenCustom.textFieldPinggirPink(ttotal, tbiaya, tDp, tSisa, txtTunai);
+
+        // field informasi tidak bisa diedit
+        ttotal.setEditable(false);
+        tbiaya.setEditable(false);
+        tDp.setEditable(false);
+        tSisa.setEditable(false);
+
+        // kembalian tampil sebagai teks biasa seperti di Figma
+        tKembalian.setEditable(false);
+        tKembalian.setBackground(new java.awt.Color(252, 244, 246));
+        tKembalian.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 0));
+
         jPanel3.revalidate();
         jPanel3.repaint();
 
@@ -239,7 +281,7 @@ public class cetakPesanan extends javax.swing.JDialog {
         jPanel8 = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
         jPanel29 = new javax.swing.JPanel();
-        jPanel30 = new javax.swing.JPanel();
+        p1 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         jPanel31 = new javax.swing.JPanel();
         jLabel45 = new javax.swing.JLabel();
@@ -268,7 +310,7 @@ public class cetakPesanan extends javax.swing.JDialog {
         lblTanggalLunas = new javax.swing.JLabel();
         jPanel17 = new javax.swing.JPanel();
         jPanel21 = new javax.swing.JPanel();
-        jPanel35 = new javax.swing.JPanel();
+        p2 = new javax.swing.JPanel();
         jPanel22 = new javax.swing.JPanel();
         jPanel23 = new javax.swing.JPanel();
         jLabel22 = new javax.swing.JLabel();
@@ -296,12 +338,12 @@ public class cetakPesanan extends javax.swing.JDialog {
         jLabel38 = new javax.swing.JLabel();
         lblWarna = new javax.swing.JLabel();
         jPanel41 = new javax.swing.JPanel();
-        jPanel42 = new javax.swing.JPanel();
+        p3 = new javax.swing.JPanel();
         jLabel58 = new javax.swing.JLabel();
         jPanel43 = new javax.swing.JPanel();
         jScrollPane6 = new javax.swing.JScrollPane();
         txtUkuran = new javax.swing.JTextArea();
-        jPanel44 = new javax.swing.JPanel();
+        p4 = new javax.swing.JPanel();
         jLabel59 = new javax.swing.JLabel();
         jPanel19 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -554,8 +596,8 @@ public class cetakPesanan extends javax.swing.JDialog {
         jPanel29.setMinimumSize(new java.awt.Dimension(862, 575));
         jPanel29.setLayout(new java.awt.GridLayout(3, 1, 0, 20));
 
-        jPanel30.setPreferredSize(new java.awt.Dimension(774, 163));
-        jPanel30.setLayout(new java.awt.GridLayout(1, 2));
+        p1.setPreferredSize(new java.awt.Dimension(774, 163));
+        p1.setLayout(new java.awt.GridLayout(1, 2));
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
         jPanel6.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -708,7 +750,7 @@ public class cetakPesanan extends javax.swing.JDialog {
 
         jPanel6.add(jPanel16);
 
-        jPanel30.add(jPanel6);
+        p1.add(jPanel6);
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -823,12 +865,12 @@ public class cetakPesanan extends javax.swing.JDialog {
 
         jPanel11.add(jPanel21);
 
-        jPanel30.add(jPanel11);
+        p1.add(jPanel11);
 
-        jPanel29.add(jPanel30);
+        jPanel29.add(p1);
 
-        jPanel35.setPreferredSize(new java.awt.Dimension(774, 163));
-        jPanel35.setLayout(new java.awt.GridLayout(1, 2));
+        p2.setPreferredSize(new java.awt.Dimension(774, 163));
+        p2.setLayout(new java.awt.GridLayout(1, 2));
 
         jPanel22.setBackground(new java.awt.Color(255, 255, 255));
         jPanel22.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -983,7 +1025,7 @@ public class cetakPesanan extends javax.swing.JDialog {
 
         jPanel22.add(jPanel36);
 
-        jPanel35.add(jPanel22);
+        p2.add(jPanel22);
 
         jPanel37.setBackground(new java.awt.Color(255, 255, 255));
         jPanel37.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -1064,23 +1106,25 @@ public class cetakPesanan extends javax.swing.JDialog {
 
         jPanel37.add(jPanel38);
 
-        jPanel35.add(jPanel37);
+        p2.add(jPanel37);
 
-        jPanel29.add(jPanel35);
+        jPanel29.add(p2);
 
         jPanel41.setBackground(new java.awt.Color(255, 255, 255));
         jPanel41.setPreferredSize(new java.awt.Dimension(774, 163));
         jPanel41.setLayout(new java.awt.GridLayout(1, 2, 10, 0));
 
-        jPanel42.setPreferredSize(new java.awt.Dimension(774, 163));
-        jPanel42.setLayout(new java.awt.BorderLayout());
+        p3.setBackground(new java.awt.Color(255, 255, 255));
+        p3.setPreferredSize(new java.awt.Dimension(774, 163));
+        p3.setLayout(new java.awt.BorderLayout());
 
         jLabel58.setBackground(new java.awt.Color(255, 255, 255));
         jLabel58.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel58.setText("Size ");
         jLabel58.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 1, 1));
-        jPanel42.add(jLabel58, java.awt.BorderLayout.PAGE_START);
+        p3.add(jLabel58, java.awt.BorderLayout.PAGE_START);
 
+        jPanel43.setBackground(new java.awt.Color(255, 255, 255));
         jPanel43.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 10, 10));
         jPanel43.setLayout(new java.awt.BorderLayout());
 
@@ -1091,18 +1135,20 @@ public class cetakPesanan extends javax.swing.JDialog {
 
         jPanel43.add(jScrollPane6, java.awt.BorderLayout.CENTER);
 
-        jPanel42.add(jPanel43, java.awt.BorderLayout.CENTER);
+        p3.add(jPanel43, java.awt.BorderLayout.CENTER);
 
-        jPanel41.add(jPanel42);
+        jPanel41.add(p3);
 
-        jPanel44.setLayout(new java.awt.BorderLayout());
+        p4.setBackground(new java.awt.Color(255, 255, 255));
+        p4.setLayout(new java.awt.BorderLayout());
 
         jLabel59.setBackground(new java.awt.Color(255, 255, 255));
         jLabel59.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
         jLabel59.setText("Request :");
         jLabel59.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 1, 1));
-        jPanel44.add(jLabel59, java.awt.BorderLayout.PAGE_START);
+        p4.add(jLabel59, java.awt.BorderLayout.PAGE_START);
 
+        jPanel19.setBackground(new java.awt.Color(255, 255, 255));
         jPanel19.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 10, 10));
         jPanel19.setLayout(new java.awt.BorderLayout());
 
@@ -1113,9 +1159,9 @@ public class cetakPesanan extends javax.swing.JDialog {
 
         jPanel19.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
-        jPanel44.add(jPanel19, java.awt.BorderLayout.CENTER);
+        p4.add(jPanel19, java.awt.BorderLayout.CENTER);
 
-        jPanel41.add(jPanel44);
+        jPanel41.add(p4);
 
         jPanel29.add(jPanel41);
 
@@ -1238,18 +1284,14 @@ public class cetakPesanan extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel28;
     private javax.swing.JPanel jPanel29;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel30;
     private javax.swing.JPanel jPanel31;
     private javax.swing.JPanel jPanel32;
-    private javax.swing.JPanel jPanel35;
     private javax.swing.JPanel jPanel36;
     private javax.swing.JPanel jPanel37;
     private javax.swing.JPanel jPanel38;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel41;
-    private javax.swing.JPanel jPanel42;
     private javax.swing.JPanel jPanel43;
-    private javax.swing.JPanel jPanel44;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel8;
@@ -1269,6 +1311,10 @@ public class cetakPesanan extends javax.swing.JDialog {
     private javax.swing.JLabel lblTanggalSelesai;
     private javax.swing.JLabel lblWa;
     private javax.swing.JLabel lblWarna;
+    private javax.swing.JPanel p1;
+    private javax.swing.JPanel p2;
+    private javax.swing.JPanel p3;
+    private javax.swing.JPanel p4;
     private javax.swing.JTextField tDp;
     private javax.swing.JTextField tKembalian;
     private javax.swing.JTextField tSisa;

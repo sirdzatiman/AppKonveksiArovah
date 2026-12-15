@@ -14,6 +14,7 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import model.modelPesanan;
+import komponen.komponenCustom;
 
 /**
  *
@@ -25,7 +26,7 @@ public class editPesanan extends javax.swing.JPanel {
     private modelPesanan pesanan;
     private int sudahDibayar;
 
-        private JTextField txtNama, txtWa, txtItem, txtKain, txtModel, txtWarna, txtTotal, txtBiaya, txtDp;
+    private JTextField txtNama, txtWa, txtItem, txtKain, txtModel, txtWarna, txtTotal, txtBiaya, txtDp;
     private JSpinner spS, spM, spL, spXl;
 
     /**
@@ -34,17 +35,17 @@ public class editPesanan extends javax.swing.JPanel {
     public editPesanan() {
         initComponents();
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Proses", "Selesai"}));
+        cStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Proses", "Selesai"}));
 
-        txtNama = jadikanIsian(jLabel5, jPanel7);
-        txtWa = jadikanIsian(jLabel8, jPanel11);
-        txtItem = jadikanIsian(jLabel10, jPanel13);
-        txtKain = jadikanIsian(jLabel12, jPanel16);
-        txtModel = jadikanIsian(jLabel14, jPanel18);
-        txtWarna = jadikanIsian(jLabel16, jPanel20);
-        txtTotal = jadikanIsian(jLabel23, jPanel25);
-        txtBiaya = jadikanIsian(jLabel25, jPanel27);
-        txtDp = jadikanIsian(jLabel27, jPanel29);
+        txtNama = jadikanIsian(lblNamaPelanggan, jPanel7);
+        txtWa = jadikanIsian(lblWa, jPanel11);
+        txtItem = jadikanIsian(lblItem, jPanel13);
+        txtKain = jadikanIsian(lblKain, jPanel16);
+        txtModel = jadikanIsian(lblModel, jPanel18);
+        txtWarna = jadikanIsian(lblWarna, jPanel20);
+        txtTotal = jadikanIsian(tTotal, jPanel25);
+        txtBiaya = jadikanIsian(tBiayaTambahan, jPanel27);
+        txtDp = jadikanIsian(tDp, jPanel29);
 
         jPanel42.setLayout(new javax.swing.BoxLayout(jPanel42, javax.swing.BoxLayout.Y_AXIS));
         jPanel45.setLayout(new javax.swing.BoxLayout(jPanel45, javax.swing.BoxLayout.Y_AXIS));
@@ -79,23 +80,56 @@ public class editPesanan extends javax.swing.JPanel {
         txtBiaya.getDocument().addDocumentListener(dl);
         txtDp.getDocument().addDocumentListener(dl);
 
-        jButton1.addActionListener(e -> tutup());
-        jButton2.addActionListener(e -> simpan());
-        jLabel7.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jLabel7.addMouseListener(new java.awt.event.MouseAdapter() {
+        bBatal.addActionListener(e -> tutup());
+        bSimpan.addActionListener(e -> simpan());
+        lblHubungiPelanggan.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblHubungiPelanggan.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent e) {
                 hubungiPelanggan();
             }
         });
+
+        jPanel23.setBackground(komponenCustom.PINK_MUDA);
+        komponenCustom.panelPinggirPink(jPanel23);
+        jPanel23.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        // panel pembungkus dibuat transparan agar tidak menutupi pink muda dan lengkungan
+        for (JPanel p : new JPanel[]{
+            jPanel24, jPanel26, jPanel28, jPanel30, jPanel32, jPanel34,
+            jPanel25, jPanel27, jPanel29, jPanel33, jPanel35}) {
+            p.setOpaque(false);
+        }
+
+        // Sisa pembayaran dibuat tetap JLabel, kotaknya pakai panel pinggir pink
+        jPanel31.setBackground(java.awt.Color.WHITE);
+        komponenCustom.panelPinggirPink(jPanel31);
+
+        jPanel36.setBackground(java.awt.Color.WHITE);
+        komponenCustom.panelPinggirPink(jPanel36);
+        jPanel36.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        for (JPanel p : new JPanel[]{pDaftarPesanan, jPanel40, jPanel42, jPanel43, jPanel45}) {
+            p.setOpaque(false);
+        }
+
+        //Text field pinggir pink
+        komponenCustom.textFieldPinggirPink(
+                txtNama, txtWa, txtItem, txtKain, txtModel, txtWarna,
+                txtTotal, txtBiaya, txtDp);
+
+        //pinner, combo, date chooser
+        komponenCustom.spinnerPinggirPink(spS, spM, spL, spXl);
+        komponenCustom.comboBoxPinggirPink(cStatus);
+        komponenCustom.dateChooserPinggirPink(jdDeadline);
+
+        //Request (text area)
+        komponenCustom.textAreaPinggirPink(jScrollPane1, txtRequest);
+        txtRequest.setBorder(BorderFactory.createEmptyBorder(1, 5, 1, 1));
     }
 
     private JTextField jadikanIsian(JLabel label, JPanel induk) {
         JTextField t = new JTextField();
         t.setFont(label.getFont());
-        t.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)),
-                label.getBorder()));
         induk.remove(label);
         induk.add(t, BorderLayout.CENTER);
         induk.revalidate();
@@ -155,9 +189,8 @@ public class editPesanan extends javax.swing.JPanel {
         int jumlah = nilai(spS) + nilai(spM) + nilai(spL) + nilai(spXl);
         jLabel20.setText(String.valueOf(jumlah));
         int sisa = Math.max(angka(txtTotal) + angka(txtBiaya) - angka(txtDp) - sudahDibayar, 0);
-        jLabel29.setText(rupiah(sisa));
+        tSisaPembayaran.setText(rupiah(sisa));
     }
-    
 
     public void setIdPesanan(String id) {
         this.idPesanan = id;
@@ -172,7 +205,7 @@ public class editPesanan extends javax.swing.JPanel {
             return;
         }
 
-        sudahDibayar = Math.max(pesanan.getTotalHarga() + pesanan.getBiayaTambahan()- pesanan.getDp() - pesanan.getSisaPembayaran(), 0);
+        sudahDibayar = Math.max(pesanan.getTotalHarga() + pesanan.getBiayaTambahan() - pesanan.getDp() - pesanan.getSisaPembayaran(), 0);
 
         txtDp.setText(String.valueOf(pesanan.getDp()));
         txtNama.setText(pesanan.getNamaPelanggan());
@@ -189,9 +222,9 @@ public class editPesanan extends javax.swing.JPanel {
         spL.setValue(pesanan.getUkuranL());
         spXl.setValue(pesanan.getUkuranXl());
 
-        jDateChooser2.setDate(pesanan.getDeadline());
-        jComboBox1.setSelectedItem("selesai".equals(pesanan.getStatusPesanan()) ? "Selesai" : "Proses");
-        jTextArea1.setText(pesanan.getRequest() == null ? "" : pesanan.getRequest());
+        jdDeadline.setDate(pesanan.getDeadline());
+        cStatus.setSelectedItem("selesai".equals(pesanan.getStatusPesanan()) ? "Selesai" : "Proses");
+        txtRequest.setText(pesanan.getRequest() == null ? "" : pesanan.getRequest());
 
         hitungUlang();
     }
@@ -213,7 +246,7 @@ public class editPesanan extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, "No. WhatsApp harus 8-15 digit angka");
             return;
         }
-        if (jDateChooser2.getDate() == null) {
+        if (jdDeadline.getDate() == null) {
             JOptionPane.showMessageDialog(this, "Deadline harus diisi");
             return;
         }
@@ -240,9 +273,9 @@ public class editPesanan extends javax.swing.JPanel {
         pesanan.setUkuranM(nilai(spM));
         pesanan.setUkuranL(nilai(spL));
         pesanan.setUkuranXl(nilai(spXl));
-        pesanan.setDeadline(new java.sql.Date(jDateChooser2.getDate().getTime()));
-        pesanan.setStatusPesanan("Selesai".equals(jComboBox1.getSelectedItem()) ? "selesai" : "proses");
-        pesanan.setRequest(jTextArea1.getText());
+        pesanan.setDeadline(new java.sql.Date(jdDeadline.getDate().getTime()));
+        pesanan.setStatusPesanan("Selesai".equals(cStatus.getSelectedItem()) ? "selesai" : "proses");
+        pesanan.setRequest(txtRequest.getText());
 
         if (pesanan.ubah()) {
             JOptionPane.showMessageDialog(this, "Perubahan berhasil disimpan");
@@ -251,7 +284,7 @@ public class editPesanan extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, "Gagal menyimpan, cek pesan di Output NetBeans");
         }
     }
-    
+
     private void hubungiPelanggan() {
         String wa = txtWa.getText().trim();
         if (wa.isEmpty()) {
@@ -273,7 +306,6 @@ public class editPesanan extends javax.swing.JPanel {
         }
     }
 
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -290,68 +322,68 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel38 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        bBatal = new javax.swing.JButton();
+        bSimpan = new javax.swing.JButton();
         jPanel37 = new javax.swing.JPanel();
         jLabel32 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        txtRequest = new javax.swing.JTextArea();
         jPanel4 = new javax.swing.JPanel();
         jLabel21 = new javax.swing.JLabel();
         jPanel23 = new javax.swing.JPanel();
         jPanel24 = new javax.swing.JPanel();
         jLabel22 = new javax.swing.JLabel();
         jPanel25 = new javax.swing.JPanel();
-        jLabel23 = new javax.swing.JLabel();
+        tTotal = new javax.swing.JLabel();
         jPanel26 = new javax.swing.JPanel();
         jLabel24 = new javax.swing.JLabel();
         jPanel27 = new javax.swing.JPanel();
-        jLabel25 = new javax.swing.JLabel();
+        tBiayaTambahan = new javax.swing.JLabel();
         jPanel28 = new javax.swing.JPanel();
         jLabel26 = new javax.swing.JLabel();
         jPanel29 = new javax.swing.JPanel();
-        jLabel27 = new javax.swing.JLabel();
+        tDp = new javax.swing.JLabel();
         jPanel30 = new javax.swing.JPanel();
         jLabel28 = new javax.swing.JLabel();
         jPanel31 = new javax.swing.JPanel();
-        jLabel29 = new javax.swing.JLabel();
+        tSisaPembayaran = new javax.swing.JLabel();
         jPanel32 = new javax.swing.JPanel();
         jLabel30 = new javax.swing.JLabel();
         jPanel33 = new javax.swing.JPanel();
-        jDateChooser2 = new com.toedter.calendar.JDateChooser();
+        jdDeadline = new com.toedter.calendar.JDateChooser();
         jPanel34 = new javax.swing.JPanel();
         jLabel31 = new javax.swing.JLabel();
         jPanel35 = new javax.swing.JPanel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        cStatus = new javax.swing.JComboBox<>();
         jPanel5 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
+        lblNamaPelanggan = new javax.swing.JLabel();
         jPanel9 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
-        jLabel7 = new javax.swing.JLabel();
+        lblHubungiPelanggan = new javax.swing.JLabel();
         jPanel11 = new javax.swing.JPanel();
-        jLabel8 = new javax.swing.JLabel();
+        lblWa = new javax.swing.JLabel();
         jPanel12 = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
         jPanel13 = new javax.swing.JPanel();
-        jLabel10 = new javax.swing.JLabel();
+        lblItem = new javax.swing.JLabel();
         jPanel14 = new javax.swing.JPanel();
         jPanel15 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
         jPanel16 = new javax.swing.JPanel();
-        jLabel12 = new javax.swing.JLabel();
+        lblKain = new javax.swing.JLabel();
         jPanel17 = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
         jPanel18 = new javax.swing.JPanel();
-        jLabel14 = new javax.swing.JLabel();
+        lblModel = new javax.swing.JLabel();
         jPanel19 = new javax.swing.JPanel();
         jLabel15 = new javax.swing.JLabel();
         jPanel20 = new javax.swing.JPanel();
-        jLabel16 = new javax.swing.JLabel();
+        lblWarna = new javax.swing.JLabel();
         jPanel21 = new javax.swing.JPanel();
         jLabel17 = new javax.swing.JLabel();
         jPanel22 = new javax.swing.JPanel();
@@ -359,7 +391,7 @@ public class editPesanan extends javax.swing.JPanel {
         jLabel19 = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
         jPanel36 = new javax.swing.JPanel();
-        jPanel39 = new javax.swing.JPanel();
+        pDaftarPesanan = new javax.swing.JPanel();
         jPanel40 = new javax.swing.JPanel();
         jPanel42 = new javax.swing.JPanel();
         jPanel43 = new javax.swing.JPanel();
@@ -413,13 +445,13 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel38.setBackground(new java.awt.Color(255, 255, 255));
         jPanel38.setPreferredSize(new java.awt.Dimension(290, 100));
 
-        jButton1.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
-        jButton1.setText("Batal");
-        jButton1.setPreferredSize(new java.awt.Dimension(75, 35));
+        bBatal.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
+        bBatal.setText("Batal");
+        bBatal.setPreferredSize(new java.awt.Dimension(75, 35));
 
-        jButton2.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
-        jButton2.setText("Simpan Perubahan");
-        jButton2.setPreferredSize(new java.awt.Dimension(75, 35));
+        bSimpan.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
+        bSimpan.setText("Simpan Perubahan");
+        bSimpan.setPreferredSize(new java.awt.Dimension(75, 35));
 
         javax.swing.GroupLayout jPanel38Layout = new javax.swing.GroupLayout(jPanel38);
         jPanel38.setLayout(jPanel38Layout);
@@ -427,9 +459,9 @@ public class editPesanan extends javax.swing.JPanel {
             jPanel38Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel38Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(bBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, 167, Short.MAX_VALUE)
+                .addComponent(bSimpan, javax.swing.GroupLayout.DEFAULT_SIZE, 167, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel38Layout.setVerticalGroup(
@@ -437,8 +469,8 @@ public class editPesanan extends javax.swing.JPanel {
             .addGroup(jPanel38Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel38Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(bBatal, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bSimpan, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(60, Short.MAX_VALUE))
         );
 
@@ -455,10 +487,10 @@ public class editPesanan extends javax.swing.JPanel {
         jLabel32.setPreferredSize(new java.awt.Dimension(43, 25));
         jPanel37.add(jLabel32, java.awt.BorderLayout.PAGE_START);
 
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jTextArea1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jScrollPane1.setViewportView(jTextArea1);
+        txtRequest.setColumns(20);
+        txtRequest.setRows(5);
+        txtRequest.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        jScrollPane1.setViewportView(txtRequest);
 
         jPanel37.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
@@ -488,10 +520,10 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel25.setBackground(new java.awt.Color(255, 255, 255));
         jPanel25.setLayout(new java.awt.BorderLayout());
 
-        jLabel23.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel23.setText("Sirdzat Iman");
-        jLabel23.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jPanel25.add(jLabel23, java.awt.BorderLayout.CENTER);
+        tTotal.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        tTotal.setText("Sirdzat Iman");
+        tTotal.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        jPanel25.add(tTotal, java.awt.BorderLayout.CENTER);
 
         jPanel24.add(jPanel25, java.awt.BorderLayout.CENTER);
 
@@ -507,10 +539,10 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel27.setBackground(new java.awt.Color(255, 255, 255));
         jPanel27.setLayout(new java.awt.BorderLayout());
 
-        jLabel25.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel25.setText("Sirdzat Iman");
-        jLabel25.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jPanel27.add(jLabel25, java.awt.BorderLayout.CENTER);
+        tBiayaTambahan.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        tBiayaTambahan.setText("Sirdzat Iman");
+        tBiayaTambahan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        jPanel27.add(tBiayaTambahan, java.awt.BorderLayout.CENTER);
 
         jPanel26.add(jPanel27, java.awt.BorderLayout.CENTER);
 
@@ -526,10 +558,10 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel29.setBackground(new java.awt.Color(255, 255, 255));
         jPanel29.setLayout(new java.awt.BorderLayout());
 
-        jLabel27.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel27.setText("Sirdzat Iman");
-        jLabel27.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jPanel29.add(jLabel27, java.awt.BorderLayout.CENTER);
+        tDp.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        tDp.setText("Sirdzat Iman");
+        tDp.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        jPanel29.add(tDp, java.awt.BorderLayout.CENTER);
 
         jPanel28.add(jPanel29, java.awt.BorderLayout.CENTER);
 
@@ -545,11 +577,11 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel31.setBackground(new java.awt.Color(255, 255, 255));
         jPanel31.setLayout(new java.awt.BorderLayout());
 
-        jLabel29.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel29.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel29.setText("Sirdzat Iman");
-        jLabel29.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jPanel31.add(jLabel29, java.awt.BorderLayout.CENTER);
+        tSisaPembayaran.setBackground(new java.awt.Color(255, 255, 255));
+        tSisaPembayaran.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        tSisaPembayaran.setText("Sirdzat Iman");
+        tSisaPembayaran.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        jPanel31.add(tSisaPembayaran, java.awt.BorderLayout.CENTER);
 
         jPanel30.add(jPanel31, java.awt.BorderLayout.CENTER);
 
@@ -563,7 +595,7 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel32.add(jLabel30, java.awt.BorderLayout.PAGE_START);
 
         jPanel33.setLayout(new java.awt.BorderLayout());
-        jPanel33.add(jDateChooser2, java.awt.BorderLayout.CENTER);
+        jPanel33.add(jdDeadline, java.awt.BorderLayout.CENTER);
 
         jPanel32.add(jPanel33, java.awt.BorderLayout.CENTER);
 
@@ -578,8 +610,8 @@ public class editPesanan extends javax.swing.JPanel {
 
         jPanel35.setLayout(new java.awt.BorderLayout());
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel35.add(jComboBox1, java.awt.BorderLayout.CENTER);
+        cStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jPanel35.add(cStatus, java.awt.BorderLayout.CENTER);
 
         jPanel34.add(jPanel35, java.awt.BorderLayout.CENTER);
 
@@ -608,10 +640,10 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel7.setBackground(new java.awt.Color(255, 255, 255));
         jPanel7.setLayout(new java.awt.BorderLayout());
 
-        jLabel5.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel5.setText("Sirdzat Iman");
-        jLabel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jPanel7.add(jLabel5, java.awt.BorderLayout.CENTER);
+        lblNamaPelanggan.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        lblNamaPelanggan.setText("Sirdzat Iman");
+        lblNamaPelanggan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        jPanel7.add(lblNamaPelanggan, java.awt.BorderLayout.CENTER);
 
         jPanel6.add(jPanel7, java.awt.BorderLayout.CENTER);
 
@@ -629,11 +661,11 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel10.setPreferredSize(new java.awt.Dimension(50, 39));
         jPanel10.setLayout(new java.awt.BorderLayout());
 
-        jLabel7.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
-        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Wa.png"))); // NOI18N
-        jLabel7.setPreferredSize(new java.awt.Dimension(37, 25));
-        jPanel10.add(jLabel7, java.awt.BorderLayout.CENTER);
+        lblHubungiPelanggan.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
+        lblHubungiPelanggan.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblHubungiPelanggan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Wa.png"))); // NOI18N
+        lblHubungiPelanggan.setPreferredSize(new java.awt.Dimension(37, 25));
+        jPanel10.add(lblHubungiPelanggan, java.awt.BorderLayout.CENTER);
 
         jPanel9.add(jPanel10, java.awt.BorderLayout.EAST);
 
@@ -641,11 +673,11 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel11.setPreferredSize(new java.awt.Dimension(50, 39));
         jPanel11.setLayout(new java.awt.BorderLayout());
 
-        jLabel8.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel8.setText("081234879100");
-        jLabel8.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jLabel8.setPreferredSize(new java.awt.Dimension(37, 25));
-        jPanel11.add(jLabel8, java.awt.BorderLayout.CENTER);
+        lblWa.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        lblWa.setText("081234879100");
+        lblWa.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        lblWa.setPreferredSize(new java.awt.Dimension(37, 25));
+        jPanel11.add(lblWa, java.awt.BorderLayout.CENTER);
 
         jPanel9.add(jPanel11, java.awt.BorderLayout.CENTER);
 
@@ -663,10 +695,10 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel13.setBackground(new java.awt.Color(255, 255, 255));
         jPanel13.setLayout(new java.awt.BorderLayout());
 
-        jLabel10.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel10.setText("PDH");
-        jLabel10.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jPanel13.add(jLabel10, java.awt.BorderLayout.CENTER);
+        lblItem.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        lblItem.setText("PDH");
+        lblItem.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        jPanel13.add(lblItem, java.awt.BorderLayout.CENTER);
 
         jPanel12.add(jPanel13, java.awt.BorderLayout.CENTER);
 
@@ -689,10 +721,10 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel16.setBackground(new java.awt.Color(255, 255, 255));
         jPanel16.setLayout(new java.awt.BorderLayout());
 
-        jLabel12.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel12.setText("Katun");
-        jLabel12.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jPanel16.add(jLabel12, java.awt.BorderLayout.CENTER);
+        lblKain.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        lblKain.setText("Katun");
+        lblKain.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        jPanel16.add(lblKain, java.awt.BorderLayout.CENTER);
 
         jPanel15.add(jPanel16, java.awt.BorderLayout.CENTER);
 
@@ -709,10 +741,10 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel18.setBackground(new java.awt.Color(255, 255, 255));
         jPanel18.setLayout(new java.awt.BorderLayout());
 
-        jLabel14.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel14.setText("pdh  SMKN 1");
-        jLabel14.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jPanel18.add(jLabel14, java.awt.BorderLayout.CENTER);
+        lblModel.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        lblModel.setText("pdh  SMKN 1");
+        lblModel.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        jPanel18.add(lblModel, java.awt.BorderLayout.CENTER);
 
         jPanel17.add(jPanel18, java.awt.BorderLayout.CENTER);
 
@@ -729,11 +761,11 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel20.setBackground(new java.awt.Color(255, 255, 255));
         jPanel20.setLayout(new java.awt.BorderLayout());
 
-        jLabel16.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel16.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
-        jLabel16.setText("Navy");
-        jLabel16.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
-        jPanel20.add(jLabel16, java.awt.BorderLayout.CENTER);
+        lblWarna.setBackground(new java.awt.Color(255, 255, 255));
+        lblWarna.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        lblWarna.setText("Navy");
+        lblWarna.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        jPanel20.add(lblWarna, java.awt.BorderLayout.CENTER);
 
         jPanel19.add(jPanel20, java.awt.BorderLayout.CENTER);
 
@@ -792,7 +824,7 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel36.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         jPanel36.setLayout(new java.awt.BorderLayout());
 
-        jPanel39.setLayout(new java.awt.GridLayout(1, 1));
+        pDaftarPesanan.setLayout(new java.awt.GridLayout(1, 1));
 
         jPanel40.setLayout(new java.awt.BorderLayout());
 
@@ -801,7 +833,7 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel42.setLayout(new java.awt.GridLayout(1, 0));
         jPanel40.add(jPanel42, java.awt.BorderLayout.CENTER);
 
-        jPanel39.add(jPanel40);
+        pDaftarPesanan.add(jPanel40);
 
         jPanel43.setLayout(new java.awt.BorderLayout());
 
@@ -810,9 +842,9 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel45.setLayout(new java.awt.GridLayout(1, 0));
         jPanel43.add(jPanel45, java.awt.BorderLayout.CENTER);
 
-        jPanel39.add(jPanel43);
+        pDaftarPesanan.add(jPanel43);
 
-        jPanel36.add(jPanel39, java.awt.BorderLayout.CENTER);
+        jPanel36.add(pDaftarPesanan, java.awt.BorderLayout.CENTER);
 
         jPanel21.add(jPanel36, java.awt.BorderLayout.CENTER);
 
@@ -825,18 +857,13 @@ public class editPesanan extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private com.toedter.calendar.JDateChooser jDateChooser2;
+    private javax.swing.JButton bBatal;
+    private javax.swing.JButton bSimpan;
+    private javax.swing.JComboBox<String> cStatus;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
@@ -844,22 +871,15 @@ public class editPesanan extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
-    private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel26;
-    private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel28;
-    private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
     private javax.swing.JLabel jLabel32;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
@@ -893,7 +913,6 @@ public class editPesanan extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel36;
     private javax.swing.JPanel jPanel37;
     private javax.swing.JPanel jPanel38;
-    private javax.swing.JPanel jPanel39;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel40;
     private javax.swing.JPanel jPanel42;
@@ -905,6 +924,19 @@ public class editPesanan extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
+    private com.toedter.calendar.JDateChooser jdDeadline;
+    private javax.swing.JLabel lblHubungiPelanggan;
+    private javax.swing.JLabel lblItem;
+    private javax.swing.JLabel lblKain;
+    private javax.swing.JLabel lblModel;
+    private javax.swing.JLabel lblNamaPelanggan;
+    private javax.swing.JLabel lblWa;
+    private javax.swing.JLabel lblWarna;
+    private javax.swing.JPanel pDaftarPesanan;
+    private javax.swing.JLabel tBiayaTambahan;
+    private javax.swing.JLabel tDp;
+    private javax.swing.JLabel tSisaPembayaran;
+    private javax.swing.JLabel tTotal;
+    private javax.swing.JTextArea txtRequest;
     // End of variables declaration//GEN-END:variables
 }

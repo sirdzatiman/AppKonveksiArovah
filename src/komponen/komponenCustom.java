@@ -128,6 +128,47 @@ public class komponenCustom {
         p.repaint();
     }
 
+    public static void panelPinggirPink(JPanel p) {
+        panelPinggirPink(p, PINK, 1.5f);
+    }
+
+    public static void panelPinggirPink(JPanel p, Color warnaGaris, float tebal) {
+
+        p.setOpaque(false);
+        p.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
+
+        p.setUI(new PanelUI() {
+            @Override
+            public void paint(Graphics g, JComponent c) {
+
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(
+                        RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON
+                );
+
+                double sisi = tebal / 2.0;
+                java.awt.geom.RoundRectangle2D.Double bentuk
+                        = new java.awt.geom.RoundRectangle2D.Double(
+                                sisi, sisi,
+                                c.getWidth() - tebal,
+                                c.getHeight() - tebal,
+                                20, 20);
+
+                g2.setColor(c.getBackground());
+                g2.fill(bentuk);
+
+                g2.setColor(warnaGaris);
+                g2.setStroke(new BasicStroke(tebal));
+                g2.draw(bentuk);
+
+                g2.dispose();
+            }
+        });
+
+        p.repaint();
+    }
+
     public static void lengkungKomponen(
             JTextField... fields
     ) {
@@ -136,6 +177,14 @@ public class komponenCustom {
                     FlatClientProperties.STYLE,
                     "arc: 20"
             );
+        }
+    }
+
+    public static void textFieldPinggirPink(JTextField... fields) {
+        for (JTextField f : fields) {
+            f.putClientProperty(FlatClientProperties.STYLE,
+                    "arc: 20; background: #FFFFFF; "
+                    + "borderColor: #DF527F; focusedBorderColor: #DF527F; focusWidth: 0");
         }
     }
 
@@ -171,12 +220,12 @@ public class komponenCustom {
             );
         }
     }
-    
+
     public static final Color PINK = new Color(223, 82, 127);
     public static final Color PINK_MUDA = new Color(252, 244, 246);
     public static final Color PINK_HEADER = new Color(252, 228, 236);
     public static final Color GARIS = new Color(210, 185, 195);
-    
+
     public static void lengkung(JComponent... komponen) {
         for (JComponent c : komponen) {
             c.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
@@ -192,7 +241,7 @@ public class komponenCustom {
             lengkung(b);
         }
     }
-    
+
     public static void tombolOutline(JButton... tombol) {
         for (JButton b : tombol) {
             b.setForeground(PINK);
@@ -201,7 +250,7 @@ public class komponenCustom {
             lengkung(b);
         }
     }
-    
+
     public static void pilihan(JToggleButton... tombol) {
         for (JToggleButton b : tombol) {
             b.setBackground(PINK_MUDA);
@@ -210,14 +259,14 @@ public class komponenCustom {
                     "arc: 20; selectedBackground: #DF527F; selectedForeground: #FFFFFF");
         }
     }
-    
+
     public static void placeholder(JTextField kolom, String teks) {
         kolom.setText("");
         kolom.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, teks);
         kolom.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, teks);
-        
-    } 
-    
+
+    }
+
     public static JTextField label(JLabel label, String petunjuk) {
         JTextField kolom = new JTextField();
         kolom.setFont(label.getFont());
@@ -239,7 +288,6 @@ public class komponenCustom {
         if (induk.getLayout() instanceof GroupLayout) {
             ((GroupLayout) induk.getLayout()).replace(label, kolom);
         } else {
-            // layout lain (Flow, Grid, dan sejenisnya) akan diganti pada urutan yang sama
             int urutan = induk.getComponentZOrder(label);
             induk.remove(label);
             induk.add(kolom, urutan);
@@ -249,5 +297,90 @@ public class komponenCustom {
         induk.repaint();
         return kolom;
     }
-     
+
+    public static class BorderPinggirPink extends javax.swing.border.AbstractBorder {
+
+        private final Color warnaGaris;
+        private final float tebal;
+        private final int arc;
+        private final Color isi;
+        private final Insets padding;
+
+        public BorderPinggirPink(Color warnaGaris, float tebal, int arc, Color isi, Insets padding) {
+            this.warnaGaris = warnaGaris;
+            this.tebal = tebal;
+            this.arc = arc;
+            this.isi = isi;
+            this.padding = padding;
+        }
+
+        @Override
+        public void paintBorder(Component c, Graphics g, int x, int y, int w, int h) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+            double sisi = tebal / 2.0;
+            java.awt.geom.RoundRectangle2D.Double bentuk
+                    = new java.awt.geom.RoundRectangle2D.Double(
+                            x + sisi, y + sisi, w - tebal, h - tebal, arc, arc);
+
+            g2.setColor(isi);
+            g2.fill(bentuk);
+            g2.setColor(warnaGaris);
+            g2.setStroke(new BasicStroke(tebal));
+            g2.draw(bentuk);
+            g2.dispose();
+        }
+
+        @Override
+        public Insets getBorderInsets(Component c) {
+            return new Insets(padding.top, padding.left, padding.bottom, padding.right);
+        }
+
+        @Override
+        public Insets getBorderInsets(Component c, Insets insets) {
+            insets.set(padding.top, padding.left, padding.bottom, padding.right);
+            return insets;
+        }
+    }
+
+    public static void textAreaPinggirPink(JScrollPane pane, JTextArea area) {
+        pane.setBorder(new BorderPinggirPink(PINK, 1.5f, 20, Color.WHITE, new Insets(6, 6, 6, 6)));
+        pane.setOpaque(false);
+        pane.getViewport().setOpaque(false);
+        area.setOpaque(false);
+    }
+
+    public static void dateChooserPinggirPink(com.toedter.calendar.JDateChooser... tanggal) {
+        for (com.toedter.calendar.JDateChooser d : tanggal) {
+            d.setOpaque(false);
+            d.setBorder(new BorderPinggirPink(PINK, 1.5f, 20, Color.WHITE, new Insets(2, 8, 2, 6)));
+
+            JComponent editor = (JComponent) d.getDateEditor();
+            editor.setBorder(BorderFactory.createEmptyBorder());
+            editor.setOpaque(false);
+
+            JButton tombol = d.getCalendarButton();
+            tombol.setBorder(BorderFactory.createEmptyBorder());
+            tombol.setContentAreaFilled(false);
+            tombol.setFocusPainted(false);
+        }
+    }
+
+    public static void comboBoxPinggirPink(JComboBox<?>... combos) {
+        for (JComboBox<?> c : combos) {
+            c.putClientProperty(FlatClientProperties.STYLE,
+                    "arc: 20; background: #FFFFFF; "
+                    + "borderColor: #DF527F; focusedBorderColor: #DF527F; focusWidth: 0");
+        }
+    }
+
+    public static void spinnerPinggirPink(JSpinner... spinners) {
+        for (JSpinner s : spinners) {
+            s.putClientProperty(FlatClientProperties.STYLE,
+                    "arc: 20; background: #FFFFFF; "
+                    + "borderColor: #DF527F; focusedBorderColor: #DF527F; focusWidth: 0");
+        }
+    }
+
 }
