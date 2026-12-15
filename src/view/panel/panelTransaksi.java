@@ -4,12 +4,6 @@
  */
 package view.panel;
 
-import com.formdev.flatlaf.FlatClientProperties;
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.time.LocalDate;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -22,28 +16,24 @@ import java.util.ArrayList;
 import java.util.List;
 import komponen.komponenCustom;
 
-
 /**
  *
  * @author Sirdzat
  */
 public class panelTransaksi extends javax.swing.JPanel {
-    private final String[] daftarUkuran = {"S", "M", "L", "XL"};
-    
 
+    private final String[] daftarUkuran = {"S", "M", "L", "XL"};
 
     /**
      * Creates new form panelTransaksi
      */
     public panelTransaksi() {
         initComponents();
-
-        komponenCustom.lengkung(btnBatal, bSampah, bTambahUkuran, btnSimpan, pnlRincian, tBiaya, tDp,
-                tItem, tKain, tModel, tNama, tSisa, tTotal, tWa, tWarna, jDedline, jRequest,
-                jPanel31, jPanel5);
+        komponenCustom.lengkung(btnBatal, bSampah, bTambahUkuran, tBiaya, tDp, tItem, tKain, tModel, tNama, tSisa, tTotal, tWa, tWarna, jDedline, jRequest);
+        komponenCustom.tombolPink(btnSimpan);
         komponenCustom.panelLengkungGaris(pnlTotal);
         komponenCustom.panelLengkungGaris(jPanel5);
-        
+
         siapkanForm();
     }
 
@@ -86,6 +76,8 @@ public class panelTransaksi extends javax.swing.JPanel {
         JTextField t = new JTextField();
         c.setFont(new java.awt.Font("Poppins", 0, 14));
         t.setFont(new java.awt.Font("Poppins", 0, 14));
+        t.setFont(new java.awt.Font("Poppins", 0, 14));
+        komponenCustom.lengkung(c, t);
         c.setSelectedIndex(Math.min(combo.size(), 3));
         c.addActionListener(e -> hitung());
         t.getDocument().addDocumentListener(ketik);
@@ -120,24 +112,23 @@ public class panelTransaksi extends javax.swing.JPanel {
             return;
         }
         tambahBaris();
-        // gulir ke baris yang baru
+
         SwingUtilities.invokeLater(() -> jScrollPane2.getVerticalScrollBar()
                 .setValue(jScrollPane2.getVerticalScrollBar().getMaximum()));
         hitung();
     }
-    
 
     private void hapusUkuran() {
         int akhir = combo.size() - 1;
         if (akhir < 1) {
-            return; // minimal satu baris
+            return;
         }
         jPanel21.remove(combo.remove(akhir).getParent());
         jPanel22.remove(jumlah.remove(akhir).getParent());
         segarkan();
         hitung();
     }
-    
+
     private int angka(String isi) {
         String s = isi.replaceAll("[^0-9]", "");
         if (s.isEmpty()) {
@@ -146,15 +137,14 @@ public class panelTransaksi extends javax.swing.JPanel {
         return (int) Math.min(Long.parseLong(s.substring(0, Math.min(s.length(), 10))), Integer.MAX_VALUE);
     }
 
-    // menghitung jumlah pesanan dan sisa pembayaran
     private void hitung() {
         modelPesanan p = isiAngka();
         jLabel7.setText(String.valueOf(p.getJumlahPesanan()));
         tSisa.setText(String.valueOf(p.getSisaPembayaran()));
     }
-    
+
     private modelPesanan isiAngka() {
-        int[] total = new int[4]; // S, M, L, XL
+        int[] total = new int[4];
         for (int i = 0; i < combo.size(); i++) {
             total[combo.get(i).getSelectedIndex()] += angka(jumlah.get(i).getText());
         }
@@ -190,13 +180,27 @@ public class panelTransaksi extends javax.swing.JPanel {
         }
 
         String kosong = "";
-        if (nama.isEmpty()) kosong += "\n- Nama Pelanggan";
-        if (whatsapp.isEmpty()) kosong += "\n- No. WhatsApp";
-        if (item.isEmpty()) kosong += "\n- Item";
-        if (kain.isEmpty()) kosong += "\n- Kain";
-        if (warna.isEmpty()) kosong += "\n- Warna";
-        if (!ukuranLengkap) kosong += "\n- Rincian Ukuran & Jumlah";
-        if (jDedline.getDate() == null) kosong += "\n- Deadline";
+        if (nama.isEmpty()) {
+            kosong += "\n- Nama Pelanggan";
+        }
+        if (whatsapp.isEmpty()) {
+            kosong += "\n- No. WhatsApp";
+        }
+        if (item.isEmpty()) {
+            kosong += "\n- Item";
+        }
+        if (kain.isEmpty()) {
+            kosong += "\n- Kain";
+        }
+        if (warna.isEmpty()) {
+            kosong += "\n- Warna";
+        }
+        if (!ukuranLengkap) {
+            kosong += "\n- Rincian Ukuran & Jumlah";
+        }
+        if (jDedline.getDate() == null) {
+            kosong += "\n- Deadline";
+        }
 
         if (!kosong.isEmpty()) {
             pesan("Wajib diisi:" + kosong);
@@ -256,7 +260,7 @@ public class panelTransaksi extends javax.swing.JPanel {
     private void pesan(String isi) {
         JOptionPane.showMessageDialog(this, isi);
     }
-    
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

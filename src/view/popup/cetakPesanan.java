@@ -11,8 +11,6 @@ import java.text.SimpleDateFormat;
 import java.util.Locale;
 import model.modelPesanan;
 import model.modelTransaksi;
-import komponen.komponenCustom;
-
 /**
  *
  * @author Sirdzat
@@ -62,9 +60,6 @@ public class cetakPesanan extends javax.swing.JDialog {
                 hitungKembalian();
             }
         });
-
-        bBayar.setText("Cetak Struk");
-        bBayar.addActionListener(e -> cetak());
     }
 
     public void setIdPesanan(String id) {
@@ -155,10 +150,6 @@ public class cetakPesanan extends javax.swing.JDialog {
         tKembalian.setText(rupiah(kembalian));
     }
 
-    // Tombol Cetak Struk
-    //  - tunai kosong            : tidak ada pembayaran, struk menampilkan kondisi sekarang (DP / lunas)
-    //  - tunai >= sisa pembayaran: dicatat pelunasan, struk berstatus LUNAS
-    //  - tunai <  sisa pembayaran: dicatat cicilan, struk tetap berstatus DP
     private void cetak() {
         if (pesanan == null) {
             return;
@@ -180,7 +171,7 @@ public class cetakPesanan extends javax.swing.JDialog {
 
             modelTransaksi transaksi = new modelTransaksi();
             transaksi.setIdPesanan(idPesanan);
-            if (transaksi.bayar(tunai) < 0) { // -1 jika gagal
+            if (transaksi.bayar(tunai) < 0) {
                 JOptionPane.showMessageDialog(this,
                         "Pembayaran gagal (pastikan sudah login), cek Output NetBeans");
                 return;
@@ -190,12 +181,11 @@ public class cetakPesanan extends javax.swing.JDialog {
             tanggalStruk = sudahLunas && pesanan.getTanggalLunas() != null
                     ? pesanan.getTanggalLunas() : pesanan.getTanggalPesan();
         }
-
-        // data terbaru dari database: status pembayaran, sisa, tunai, dan kembalian
+        
         pesanan = new modelPesanan().cariId(idPesanan);
 
         bukaStruk();
-        dispose(); // popup ditutup setelah struk ditutup
+        dispose(); 
     }
 
     private void bukaStruk() {
@@ -370,6 +360,7 @@ public class cetakPesanan extends javax.swing.JDialog {
         bBayar.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         bBayar.setForeground(new java.awt.Color(255, 255, 255));
         bBayar.setText("Bayar");
+        bBayar.addActionListener(this::bBayarActionPerformed);
 
         bBatal.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         bBatal.setText("Batal");
@@ -1147,6 +1138,11 @@ public class cetakPesanan extends javax.swing.JDialog {
     private void tKembalianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tKembalianActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_tKembalianActionPerformed
+
+    private void bBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bBayarActionPerformed
+        // TODO add your handling code here:
+        cetak();
+    }//GEN-LAST:event_bBayarActionPerformed
 
     /**
      * @param args the command line arguments

@@ -27,11 +27,15 @@ public class panelPengguna extends javax.swing.JPanel {
         cRole.addItem("owner");
         cRole.addItem("kasir");
 
+        tPassword.setBorder(tNama.getBorder());
+        komponenCustom.lengkung(tNama, tUser, cRole, tPassword, jPengguna);
+        komponenCustom.tombolPink(bSimpan);
+        komponenCustom.tombolOutline(bHapus, bBatal);
         komponenCustom.panelLengkungGaris(pnlJenis);
-        komponenCustom.lengkung(bBatal, bHapus, bSimpan);
-        komponenTabel.gaya(tPengguna, jScrollPane2);
+        komponenTabel.gaya(tPengguna, jPengguna);
+
         loadTable();
-        bersihkan(); 
+        bersihkan();
         
     }
 
@@ -83,7 +87,7 @@ public class panelPengguna extends javax.swing.JPanel {
         bBatal = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        jPengguna = new javax.swing.JScrollPane();
         tPengguna = new javax.swing.JTable();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -260,9 +264,9 @@ public class panelPengguna extends javax.swing.JPanel {
                 tPenggunaMouseClicked(evt);
             }
         });
-        jScrollPane2.setViewportView(tPengguna);
+        jPengguna.setViewportView(tPengguna);
 
-        jPanel2.add(jScrollPane2, java.awt.BorderLayout.CENTER);
+        jPanel2.add(jPengguna, java.awt.BorderLayout.CENTER);
 
         jPanel6.add(jPanel2, java.awt.BorderLayout.CENTER);
 
@@ -326,7 +330,7 @@ public class panelPengguna extends javax.swing.JPanel {
             pengguna.setRole(cRole.getSelectedItem().toString());
             simpan = pengguna.tambah();
         } else {
-            // ubah pengguna yang dipilih, password kosong = password lama tidak diganti
+            // ubah pengguna yang dipilih, password kosong artinya password lama tidak diganti
             modelPengguna pengguna = new modelPengguna(
                     idTerpilih,
                     tNama.getText().trim(),
@@ -423,7 +427,7 @@ public class panelPengguna extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel6;
-    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jPengguna;
     private javax.swing.JPanel pnlJenis;
     private javax.swing.JTextField tNama;
     private javax.swing.JPasswordField tPassword;

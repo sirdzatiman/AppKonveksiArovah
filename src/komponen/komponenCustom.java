@@ -239,7 +239,7 @@ public class komponenCustom {
         if (induk.getLayout() instanceof GroupLayout) {
             ((GroupLayout) induk.getLayout()).replace(label, kolom);
         } else {
-            // layout lain (Flow, Grid, dan sejenisnya): ganti pada urutan yang sama
+            // layout lain (Flow, Grid, dan sejenisnya) akan diganti pada urutan yang sama
             int urutan = induk.getComponentZOrder(label);
             induk.remove(label);
             induk.add(kolom, urutan);

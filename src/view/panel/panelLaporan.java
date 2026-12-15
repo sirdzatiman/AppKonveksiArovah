@@ -13,7 +13,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import model.modelLaporan;
 import komponen.komponenCustom;
-
+import view.popup.detailPemasukan;
 /**
  *
  * @author Sirdzat
@@ -22,35 +22,33 @@ import komponen.komponenCustom;
 
     public class panelLaporan extends javax.swing.JPanel {
         private final modelLaporan model = new modelLaporan();
-
-        // panel tabel buatanmu
+        
         private final tabelPemasukan viewPemasukan = new tabelPemasukan();
         private final tabelPengeluaran viewPengeluaran = new tabelPengeluaran();
 
         private static final String KARTU_PEMASUKAN = "pemasukan";
         private static final String KARTU_PENGELUARAN = "pengeluaran";
-
-    
+        
         /**
          * Creates new form panelLaporan
          */
       
     public panelLaporan() {
         initComponents();
-
-        komponenCustom.lengkung(cBulan, cJenis, tTahun, jButton1, jButton2);
+    
+        komponenCustom.lengkung(cBulan, cJenis, tTahun, btnMata);
+        komponenCustom.tombolPink(btnCetakLaporan);
         komponenCustom.panelLengkungGaris(pnlPemasukan);
         komponenCustom.panelLengkungGaris(pnlPengeluaran);
         komponenCustom.panelLengkungGaris(pnlLabaBersih);
-        komponenCustom.panelLengkungGaris(jPanel12);
-        
+        komponenCustom.panelLengkungGaris(pnlLaporan);
+
         siapkanPanelTabel();
         siapkanFilter();
         tampilLaporan();
     }
 
     private void siapkanPanelTabel() {
-        // jPanel8 sudah ber-CardLayout dari Design, jadi cukup tambahkan
         jPanel8.add(viewPemasukan, KARTU_PEMASUKAN);
         jPanel8.add(viewPengeluaran, KARTU_PENGELUARAN);
     }
@@ -71,7 +69,7 @@ import komponen.komponenCustom;
         cBulan.addActionListener(e -> tampilLaporan());
         cJenis.addActionListener(e -> tampilLaporan());
 
-        // tahun: hanya angka, maksimal 4 digit
+        // tahun angka,maksimal 4 digit
         tTahun.addKeyListener(new java.awt.event.KeyAdapter() {
             @Override
             public void keyTyped(java.awt.event.KeyEvent e) {
@@ -81,7 +79,7 @@ import komponen.komponenCustom;
             }
         });
 
-        // tahun: refresh otomatis saat sudah 4 digit
+        // tahun refresh otomatis saat sudah 4 digit
         tTahun.getDocument().addDocumentListener(new DocumentListener() {
             @Override public void insertUpdate(DocumentEvent e) { cekTahun(); }
             @Override public void removeUpdate(DocumentEvent e) { cekTahun(); }
@@ -104,7 +102,6 @@ import komponen.komponenCustom;
         int bulan = cBulan.getSelectedIndex() + 1;
         int tahun = Integer.parseInt(teksTahun);
 
-        // kartu ringkasan
         if (!model.tampilRingkasan(bulan, tahun)) {
             JOptionPane.showMessageDialog(this, "Gagal mengambil ringkasan laporan");
             return;
@@ -113,7 +110,6 @@ import komponen.komponenCustom;
         lblTotalPengeluaran.setText(rupiah(model.getTotalPengeluaran()));
         lblLabaBersih.setText(rupiah(model.getLaba()));
 
-        // pilih panel tabel sesuai jenis, lalu isi datanya
         CardLayout cl = (CardLayout) jPanel8.getLayout();
         if (cJenis.getSelectedItem().toString().equals("Pemasukan")) {
             jLabel1.setText("Pemasukan");
@@ -130,6 +126,27 @@ import komponen.komponenCustom;
         NumberFormat nf = NumberFormat.getInstance(new Locale("id", "ID"));
         return "Rp " + nf.format(nominal);
     }
+    
+    private void bukaDetailPemasukan() {
+    if (!cJenis.getSelectedItem().toString().equals("Pemasukan")) {
+        JOptionPane.showMessageDialog(this,
+                "Pengeluaran tidak memiliki detail");
+        return;
+    }
+
+    String idPesanan = viewPemasukan.getIdTerpilih();
+    if (idPesanan == null) {
+        JOptionPane.showMessageDialog(this, "Pilih data pemasukan terlebih dahulu");
+        return;
+    }
+
+    java.awt.Window pemilik = SwingUtilities.getWindowAncestor(this);
+    java.awt.Frame frame = pemilik instanceof java.awt.Frame ? (java.awt.Frame) pemilik : null;
+
+    detailPemasukan detail = new detailPemasukan(frame, true);
+    detail.setIdPesanan(idPesanan);
+    detail.setVisible(true);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -163,10 +180,10 @@ import komponen.komponenCustom;
         lblLabaBersih = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
-        jPanel12 = new javax.swing.JPanel();
+        pnlLaporan = new javax.swing.JPanel();
         jPanel13 = new javax.swing.JPanel();
-        jButton2 = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
+        btnMata = new javax.swing.JButton();
+        btnCetakLaporan = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jPanel14 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
@@ -363,20 +380,21 @@ import komponen.komponenCustom;
 
         jPanel3.add(jPanel9, java.awt.BorderLayout.PAGE_START);
 
-        jPanel12.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel12.setLayout(new java.awt.BorderLayout());
+        pnlLaporan.setBackground(new java.awt.Color(255, 255, 255));
+        pnlLaporan.setLayout(new java.awt.BorderLayout());
 
         jPanel13.setBackground(new java.awt.Color(255, 255, 255));
         jPanel13.setOpaque(false);
 
-        jButton2.setBackground(new java.awt.Color(223, 82, 127));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/iconMata.png"))); // NOI18N
+        btnMata.setBackground(new java.awt.Color(223, 82, 127));
+        btnMata.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/iconMata.png"))); // NOI18N
+        btnMata.addActionListener(this::btnMataActionPerformed);
 
-        jButton1.setBackground(new java.awt.Color(223, 82, 127));
-        jButton1.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Cetak Laporan");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnCetakLaporan.setBackground(new java.awt.Color(223, 82, 127));
+        btnCetakLaporan.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
+        btnCetakLaporan.setForeground(new java.awt.Color(255, 255, 255));
+        btnCetakLaporan.setText("Cetak Laporan");
+        btnCetakLaporan.addActionListener(this::btnCetakLaporanActionPerformed);
 
         jLabel1.setFont(new java.awt.Font("Poppins", 1, 20)); // NOI18N
         jLabel1.setText("Pemasukan");
@@ -389,9 +407,9 @@ import komponen.komponenCustom;
                 .addGap(17, 17, 17)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 539, Short.MAX_VALUE)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnMata, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jButton1)
+                .addComponent(btnCetakLaporan)
                 .addGap(17, 17, 17))
         );
         jPanel13Layout.setVerticalGroup(
@@ -400,11 +418,11 @@ import komponen.komponenCustom;
             .addGroup(jPanel13Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 41, Short.MAX_VALUE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(btnCetakLaporan, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 41, Short.MAX_VALUE)
+                    .addComponent(btnMata, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
-        jPanel12.add(jPanel13, java.awt.BorderLayout.PAGE_START);
+        pnlLaporan.add(jPanel13, java.awt.BorderLayout.PAGE_START);
 
         jPanel14.setBackground(new java.awt.Color(255, 255, 255));
         jPanel14.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 15, 15, 15));
@@ -414,9 +432,9 @@ import komponen.komponenCustom;
         jPanel8.setLayout(new java.awt.CardLayout());
         jPanel14.add(jPanel8, java.awt.BorderLayout.CENTER);
 
-        jPanel12.add(jPanel14, java.awt.BorderLayout.CENTER);
+        pnlLaporan.add(jPanel14, java.awt.BorderLayout.CENTER);
 
-        jPanel3.add(jPanel12, java.awt.BorderLayout.CENTER);
+        jPanel3.add(pnlLaporan, java.awt.BorderLayout.CENTER);
 
         jPanel4.add(jPanel3, java.awt.BorderLayout.CENTER);
 
@@ -429,22 +447,26 @@ import komponen.komponenCustom;
         // TODO add your handling code here:
     }//GEN-LAST:event_tTahunActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnCetakLaporanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakLaporanActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnCetakLaporanActionPerformed
+
+    private void btnMataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMataActionPerformed
+        // TODO add your handling code here:
+        bukaDetailPemasukan();
+    }//GEN-LAST:event_btnMataActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCetakLaporan;
+    private javax.swing.JButton btnMata;
     private javax.swing.JComboBox<String> cBulan;
     private javax.swing.JComboBox<String> cJenis;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel13;
     private javax.swing.JPanel jPanel14;
     private javax.swing.JPanel jPanel2;
@@ -462,6 +484,7 @@ import komponen.komponenCustom;
     private javax.swing.JPanel panelHeader;
     private javax.swing.JPanel panelKonten;
     private javax.swing.JPanel pnlLabaBersih;
+    private javax.swing.JPanel pnlLaporan;
     private javax.swing.JPanel pnlPemasukan;
     private javax.swing.JPanel pnlPengeluaran;
     private javax.swing.JTextField tTahun;

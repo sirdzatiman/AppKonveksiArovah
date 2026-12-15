@@ -7,7 +7,6 @@ import komponen.komponenCustom;
 import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Locale;
-import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import model.modelDasboard;
 import model.session;
@@ -23,13 +22,11 @@ public class panelDasboard extends javax.swing.JPanel {
      */
     public panelDasboard() {
         initComponents();
-        komponenCustom.panelLengkungGaris(jPanel4);
-        komponenCustom.panelLengkungGaris(jPanel7);
-        komponenCustom.panelLengkungGaris(jPanel8);
-        komponenCustom.panelLengkungGaris(jPanel6); 
-        
-        komponenCustom.panelLengkungGaris(jPanel6);
-        siapkanTabel();   // <- tambah
+        komponenCustom.panelLengkungGaris(pnlTotalPesanan);
+        komponenCustom.panelLengkungGaris(pnlPesananSelesai);
+        komponenCustom.panelLengkungGaris(pnlDeadlineTerdekat);
+        komponenCustom.panelLengkungGaris(pnlDaftarPesanan);
+        siapkanTabel(); 
     }
     private static final String[] KOLOM = {"No", "No. Pesanan", "Nama Pelanggan", "Tanggal",
         "Deadline", "Status", "Pembayaran"};
@@ -37,24 +34,17 @@ public class panelDasboard extends javax.swing.JPanel {
     private final SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", new Locale("id", "ID"));
 
     private void siapkanTabel() {
-        modelTabel = new DefaultTableModel(KOLOM, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-        tblPesananTerbaru.setModel(modelTabel);
-        komponenTabel.gaya(tblPesananTerbaru, jScrollPane1, 1, 2);   // No. Pesanan dan Nama rata kiri
-        komponenTabel.lebar(tblPesananTerbaru, 0, 50);               // kolom No sempit
+      tblPesananTerbaru.setModel(modelTabel);
+    komponenTabel.gaya(tblPesananTerbaru, jScrollPane1, 1, 2);
+    komponenTabel.lebar(tblPesananTerbaru, 0, 50);
 
-        // data dimuat ulang setiap panel tampil (mis. setelah ada transaksi baru)
-        addHierarchyListener(e -> {
-            if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
-                muat();
-            }
-        });
-    }
-
+    addHierarchyListener(e -> {
+        if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+            muat();
+        }
+    });
+}
+       
     public void muat() {
         String role = session.role;
         if (role == null || role.isEmpty()){
@@ -110,21 +100,21 @@ public class panelDasboard extends javax.swing.JPanel {
         lblSelamatDatang = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
+        pnlTotalPesanan = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         lblTotalPesanan = new javax.swing.JLabel();
-        jPanel7 = new javax.swing.JPanel();
+        pnlPesananSelesai = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         lblPesananSelesai = new javax.swing.JLabel();
-        jPanel8 = new javax.swing.JPanel();
+        pnlDeadlineTerdekat = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         lblDeadlineTerdekat = new javax.swing.JLabel();
         lblSisaHari = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
-        jPanel6 = new javax.swing.JPanel();
+        pnlDaftarPesanan = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
         jLabel12 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
@@ -172,7 +162,7 @@ public class panelDasboard extends javax.swing.JPanel {
         jPanel3.setPreferredSize(new java.awt.Dimension(966, 130));
         jPanel3.setLayout(new java.awt.GridLayout(1, 1, 20, 20));
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        pnlTotalPesanan.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/total pesanan.png"))); // NOI18N
@@ -183,24 +173,24 @@ public class panelDasboard extends javax.swing.JPanel {
         lblTotalPesanan.setFont(new java.awt.Font("Poppins SemiBold", 0, 32)); // NOI18N
         lblTotalPesanan.setText("0");
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlTotalPesananLayout = new javax.swing.GroupLayout(pnlTotalPesanan);
+        pnlTotalPesanan.setLayout(pnlTotalPesananLayout);
+        pnlTotalPesananLayout.setHorizontalGroup(
+            pnlTotalPesananLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTotalPesananLayout.createSequentialGroup()
                 .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(pnlTotalPesananLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lblTotalPesanan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE))
                 .addContainerGap(7, Short.MAX_VALUE))
         );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
+        pnlTotalPesananLayout.setVerticalGroup(
+            pnlTotalPesananLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTotalPesananLayout.createSequentialGroup()
                 .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
-            .addGroup(jPanel4Layout.createSequentialGroup()
+            .addGroup(pnlTotalPesananLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -208,9 +198,9 @@ public class panelDasboard extends javax.swing.JPanel {
                 .addContainerGap(28, Short.MAX_VALUE))
         );
 
-        jPanel3.add(jPanel4);
+        jPanel3.add(pnlTotalPesanan);
 
-        jPanel7.setBackground(new java.awt.Color(255, 255, 255));
+        pnlPesananSelesai.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/pesanan selesai.png"))); // NOI18N
@@ -221,24 +211,24 @@ public class panelDasboard extends javax.swing.JPanel {
         lblPesananSelesai.setFont(new java.awt.Font("Poppins SemiBold", 0, 32)); // NOI18N
         lblPesananSelesai.setText("0");
 
-        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlPesananSelesaiLayout = new javax.swing.GroupLayout(pnlPesananSelesai);
+        pnlPesananSelesai.setLayout(pnlPesananSelesaiLayout);
+        pnlPesananSelesaiLayout.setHorizontalGroup(
+            pnlPesananSelesaiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlPesananSelesaiLayout.createSequentialGroup()
                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlPesananSelesaiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblPesananSelesai, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, 171, Short.MAX_VALUE))
                 .addContainerGap())
         );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
+        pnlPesananSelesaiLayout.setVerticalGroup(
+            pnlPesananSelesaiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlPesananSelesaiLayout.createSequentialGroup()
                 .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, 124, Short.MAX_VALUE)
                 .addContainerGap())
-            .addGroup(jPanel7Layout.createSequentialGroup()
+            .addGroup(pnlPesananSelesaiLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(jLabel7)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -246,9 +236,9 @@ public class panelDasboard extends javax.swing.JPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel3.add(jPanel7);
+        jPanel3.add(pnlPesananSelesai);
 
-        jPanel8.setBackground(new java.awt.Color(255, 255, 255));
+        pnlDeadlineTerdekat.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/total pesanan.png"))); // NOI18N
@@ -262,26 +252,26 @@ public class panelDasboard extends javax.swing.JPanel {
         lblSisaHari.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
         lblSisaHari.setText("Tersisa 2 hari");
 
-        javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
-        jPanel8.setLayout(jPanel8Layout);
-        jPanel8Layout.setHorizontalGroup(
-            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel8Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlDeadlineTerdekatLayout = new javax.swing.GroupLayout(pnlDeadlineTerdekat);
+        pnlDeadlineTerdekat.setLayout(pnlDeadlineTerdekatLayout);
+        pnlDeadlineTerdekatLayout.setHorizontalGroup(
+            pnlDeadlineTerdekatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDeadlineTerdekatLayout.createSequentialGroup()
                 .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(pnlDeadlineTerdekatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlDeadlineTerdekatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addComponent(lblDeadlineTerdekat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addComponent(lblSisaHari))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
-        jPanel8Layout.setVerticalGroup(
-            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel8Layout.createSequentialGroup()
+        pnlDeadlineTerdekatLayout.setVerticalGroup(
+            pnlDeadlineTerdekatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDeadlineTerdekatLayout.createSequentialGroup()
                 .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
-            .addGroup(jPanel8Layout.createSequentialGroup()
+            .addGroup(pnlDeadlineTerdekatLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(jLabel10)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -291,15 +281,15 @@ public class panelDasboard extends javax.swing.JPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel3.add(jPanel8);
+        jPanel3.add(pnlDeadlineTerdekat);
 
         jPanel2.add(jPanel3, java.awt.BorderLayout.PAGE_START);
 
         jPanel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 0, 0, 0));
         jPanel5.setLayout(new java.awt.BorderLayout());
 
-        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setLayout(new java.awt.BorderLayout());
+        pnlDaftarPesanan.setBackground(new java.awt.Color(255, 255, 255));
+        pnlDaftarPesanan.setLayout(new java.awt.BorderLayout());
 
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
         jPanel9.setOpaque(false);
@@ -332,7 +322,7 @@ public class panelDasboard extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
-        jPanel6.add(jPanel9, java.awt.BorderLayout.PAGE_START);
+        pnlDaftarPesanan.add(jPanel9, java.awt.BorderLayout.PAGE_START);
 
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
         jPanel10.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 12, 20, 12));
@@ -353,9 +343,9 @@ public class panelDasboard extends javax.swing.JPanel {
 
         jPanel10.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
-        jPanel6.add(jPanel10, java.awt.BorderLayout.CENTER);
+        pnlDaftarPesanan.add(jPanel10, java.awt.BorderLayout.CENTER);
 
-        jPanel5.add(jPanel6, java.awt.BorderLayout.CENTER);
+        jPanel5.add(pnlDaftarPesanan, java.awt.BorderLayout.CENTER);
 
         jPanel2.add(jPanel5, java.awt.BorderLayout.CENTER);
 
@@ -377,11 +367,7 @@ public class panelDasboard extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDeadlineTerdekat;
@@ -389,6 +375,10 @@ public class panelDasboard extends javax.swing.JPanel {
     private javax.swing.JLabel lblSelamatDatang;
     private javax.swing.JLabel lblSisaHari;
     private javax.swing.JLabel lblTotalPesanan;
+    private javax.swing.JPanel pnlDaftarPesanan;
+    private javax.swing.JPanel pnlDeadlineTerdekat;
+    private javax.swing.JPanel pnlPesananSelesai;
+    private javax.swing.JPanel pnlTotalPesanan;
     private javax.swing.JTable tblPesananTerbaru;
     // End of variables declaration//GEN-END:variables
 }

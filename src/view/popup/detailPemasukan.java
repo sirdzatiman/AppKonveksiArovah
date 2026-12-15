@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package view.popup;
-
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -65,7 +64,7 @@ public class detailPemasukan extends javax.swing.JDialog {
 
         lblNamaPelanggan.setText(nilai(pesanan.getNamaPelanggan()));
         lblWa.setText(nilai(pesanan.getNoWhatsapp()));
-        lblItem.setText(nilai(pesanan.getItem()));   // sesuaikan nama getter di modelPesanan
+        lblItem.setText(nilai(pesanan.getItem())); 
         lblKain.setText(nilai(pesanan.getKain()));
         lblModel.setText(nilai(pesanan.getModel()));
         lblWarna.setText(nilai(pesanan.getWarna()));
@@ -74,7 +73,7 @@ public class detailPemasukan extends javax.swing.JDialog {
         tambahUkuran(size, "S", pesanan.getUkuranS());
         tambahUkuran(size, "M", pesanan.getUkuranM());
         tambahUkuran(size, "L", pesanan.getUkuranL());
-        tambahUkuran(size, "XL", pesanan.getUkuranXl()); // sesuaikan nama getter
+        tambahUkuran(size, "XL", pesanan.getUkuranXl());
         txtSize.setText(size.toString());
 
         txtRequest.setText(pesanan.getRequest() == null ? "" : pesanan.getRequest());

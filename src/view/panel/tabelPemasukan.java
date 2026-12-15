@@ -29,6 +29,16 @@ public class tabelPemasukan extends javax.swing.JPanel {
         // kolom 0 (ID) disembunyikan, datanya tetap ada di model
         komponenTabel.isi(tblPemasukan, KOLOM, data, 0);
     }
+    
+    public String getIdTerpilih() {
+    int baris = tblPemasukan.getSelectedRow();
+    if (baris < 0) {
+        return null;
+    }
+    int barisModel = tblPemasukan.convertRowIndexToModel(baris);
+    Object id = tblPemasukan.getModel().getValueAt(barisModel, 0);
+    return id == null ? null : id.toString();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.

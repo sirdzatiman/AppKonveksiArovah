@@ -33,11 +33,9 @@ public class frameLogin extends javax.swing.JFrame {
         tUsername.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Username");
         tPassword.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Password");
 
-        // JTextField username
         tUsername.setOpaque(false);
         tUsername.setBorder(BorderFactory.createEmptyBorder());
 
-        // JPasswordField password
         tPassword.setOpaque(false);
         tPassword.setBorder(BorderFactory.createEmptyBorder());
         
@@ -49,7 +47,7 @@ public class frameLogin extends javax.swing.JFrame {
         komponenCustom.panelLengkung(jPanel19);
         komponenCustom.panelLengkung(jPanel18);
         komponenCustom.panelLengkungGaris(panelKanan);
-        // Panel username dan password
+
         komponenCustom.panelLengkungGaris(panelUsername);
         komponenCustom.panelLengkungGaris(panelPassword);
     }

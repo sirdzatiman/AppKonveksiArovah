@@ -3,12 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
-import com.formdev.flatlaf.FlatClientProperties;
-import java.awt.CardLayout;
 import java.awt.Color;
 import javax.swing.ButtonGroup;
 import javax.swing.JToggleButton;
-
+import komponen.komponenCustom;
 /**
  *
  * @author Sirdzat
@@ -21,7 +19,6 @@ public class panelPesanan extends javax.swing.JPanel {
     private final Color warnaAktif = new Color(223, 82, 127);
     private final Color warnaTidakAktif = new Color(252, 244, 246);
 
-    // style tombol: sudut membulat + warna saat terpilih (FlatLaf punya warna terpilih sendiri)
     private static final String STYLE_TOMBOL
             = "arc: 20; selectedBackground: #DF527F; selectedForeground: #FFFFFF";
 
@@ -31,20 +28,15 @@ public class panelPesanan extends javax.swing.JPanel {
     public panelPesanan() {
         initComponents();
         
-        grupTombol.add(bSemua); // Semua
-        grupTombol.add(bProses); // Proses
-        grupTombol.add(bSelesai); // Selesai
+        grupTombol.add(bSemua);
+        grupTombol.add(bProses);
+        grupTombol.add(bSelesai);
 
-        // panel isi diisi satu tabel
         pnlIsi.setLayout(new java.awt.BorderLayout());
         pnlIsi.add(tabel, java.awt.BorderLayout.CENTER);
 
-        // Style sudut tombol
-        bSemua.putClientProperty(FlatClientProperties.STYLE, STYLE_TOMBOL);
-        bProses.putClientProperty(FlatClientProperties.STYLE, STYLE_TOMBOL);
-        bSelesai.putClientProperty(FlatClientProperties.STYLE, STYLE_TOMBOL);
+        komponenCustom.pilihan(bSemua, bProses, bSelesai);
 
-        // Tombol default: Semua
         bSemua.setSelected(true);
         aturWarnaTombol();
         tabel.setStatus("");
@@ -53,9 +45,9 @@ public class panelPesanan extends javax.swing.JPanel {
     // Mengatur warna tombol berdasarkan status aktif
     private void aturWarnaTombol() {
 
-        aturWarna(bSemua); // Semua
-        aturWarna(bProses); // Proses
-        aturWarna(bSelesai); // Selesai
+        aturWarna(bSemua); 
+        aturWarna(bProses); 
+        aturWarna(bSelesai); 
 
     }
 

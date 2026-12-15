@@ -52,54 +52,48 @@ public class tabelSemua extends javax.swing.JPanel {
     }
     
     private void siapkanTabel() {
-        modelTabel = new DefaultTableModel(KOLOM, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
         jTable1.setModel(modelTabel);
-        komponenTabel.gaya(jTable1, jScrollPane1);
+    komponenTabel.gaya(jTable1, jScrollPane1);
 
-        // teks awal "Cari nama/no.pesanan" dijadikan placeholder agar tidak ikut dicari
-        String awal = jTextField8.getText();
-        if (!awal.isEmpty()) {
-            jTextField8.setText("");
-            jTextField8.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, awal);
-        }
-
-        // cari otomatis 300 ms setelah selesai mengetik
-        tunda = new Timer(300, e -> muat());
-        tunda.setRepeats(false);
-        jTextField8.getDocument().addDocumentListener(new DocumentListener() {
-            @Override
-            public void insertUpdate(DocumentEvent e) {
-                tunda.restart();
-            }
-
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                tunda.restart();
-            }
-
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-                tunda.restart();
-            }
-        });
-
-        // muat ulang setiap panel ini tampil (mis. setelah transaksi baru disimpan)
-        jTable1.addHierarchyListener(e -> {
-            if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0
-                    && jTable1.isShowing()) {
-                muat();
-            }
-        });
-
-        aturTombolEdit();
+    // teks awal "Cari nama/no.pesanan" dijadikan placeholder agar tidak ikut dicari
+    String awal = jTextField8.getText();
+    if (!awal.isEmpty()) {
+        jTextField8.setText("");
+        jTextField8.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, awal);
     }
 
-    // dipanggil panelPesanan saat tombol filter diklik: "", "proses", atau "selesai"
+    // cari otomatis 300 ms setelah selesai mengetik
+    tunda = new Timer(300, e -> muat());
+    tunda.setRepeats(false);
+    jTextField8.getDocument().addDocumentListener(new DocumentListener() {
+        @Override
+        public void insertUpdate(DocumentEvent e) {
+            tunda.restart();
+        }
+
+        @Override
+        public void removeUpdate(DocumentEvent e) {
+            tunda.restart();
+        }
+
+        @Override
+        public void changedUpdate(DocumentEvent e) {
+            tunda.restart();
+        }
+    });
+
+    // muat ulang setiap panel ini tampil (mis. setelah transaksi baru disimpan)
+    jTable1.addHierarchyListener(e -> {
+        if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0
+                && jTable1.isShowing()) {
+            muat();
+        }
+    });
+
+    aturTombolEdit();
+}
+
+    // dipanggil panelPesanan saat tombol filter diklik "", "proses", atau "selesai"
     public void setStatus(String statusBaru) {
         status = statusBaru;
         aturTombolEdit();

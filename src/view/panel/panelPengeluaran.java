@@ -14,20 +14,23 @@ import komponen.komponenTabel;
  *
  * @author Sirdzat
  */
-public class panelPengeluaran1 extends javax.swing.JPanel {
+public class panelPengeluaran extends javax.swing.JPanel {
 
     /**
      * Creates new form panelPengeluaran
      */
-    public panelPengeluaran1() {
+    public panelPengeluaran() {
         initComponents();
-        komponenCustom.lengkung(tJumlah, tJenis, tTotal, jJumlah, cSatuan, btnHapus, btnSimpan, btnBatal1);
-        komponenCustom.panelLengkungGaris(pnlJenis); 
-        komponenTabel.gaya(tPengeluaran, jScrollPane2);
+        komponenCustom.lengkung(tJumlah, tJenis, tTotal, jKebutuhanLain, cSatuan, jPengeluaran);
+        komponenCustom.tombolPink(btnSimpan);
+        komponenCustom.tombolOutline(btnHapus, btnBatal1);
+        komponenCustom.panelLengkungGaris(pnlJenis);
+        komponenTabel.gaya(tPengeluaran, jPengeluaran, 1, 4);
+
         loadTable();
-        bersihkan();
-        
+        bersihkan();   
     }
+    
     String idTerpilih = null;
     String penggunaTerpilih = null;
     java.sql.Date tanggalTerpilih = null;    
@@ -95,7 +98,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
         tTotal = new javax.swing.JTextField();
-        jJumlah = new javax.swing.JScrollPane();
+        jKebutuhanLain = new javax.swing.JScrollPane();
         tKebutuhan = new javax.swing.JTextArea();
         jPanel10 = new javax.swing.JPanel();
         btnHapus = new javax.swing.JButton();
@@ -103,7 +106,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         btnBatal1 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        jPengeluaran = new javax.swing.JScrollPane();
         tPengeluaran = new javax.swing.JTable();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -147,13 +150,13 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
         tTotal.setText("RP.560.000");
         tTotal.addActionListener(this::tTotalActionPerformed);
 
-        jJumlah.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jKebutuhanLain.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
         tKebutuhan.setColumns(20);
         tKebutuhan.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
         tKebutuhan.setRows(5);
         tKebutuhan.setText("Contoh Manik-manik");
-        jJumlah.setViewportView(tKebutuhan);
+        jKebutuhanLain.setViewportView(tKebutuhan);
 
         javax.swing.GroupLayout pnlJenisLayout = new javax.swing.GroupLayout(pnlJenis);
         pnlJenis.setLayout(pnlJenisLayout);
@@ -177,7 +180,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
                             .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                 .addComponent(jLabel22, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(tTotal, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jJumlah, javax.swing.GroupLayout.Alignment.LEADING))
+                                .addComponent(jKebutuhanLain, javax.swing.GroupLayout.Alignment.LEADING))
                             .addGroup(pnlJenisLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                 .addComponent(jLabel19, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(tJenis, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 298, Short.MAX_VALUE)))
@@ -199,7 +202,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jKebutuhanLain, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -299,9 +302,9 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
                 tPengeluaranMouseClicked(evt);
             }
         });
-        jScrollPane2.setViewportView(tPengeluaran);
+        jPengeluaran.setViewportView(tPengeluaran);
 
-        jPanel2.add(jScrollPane2, java.awt.BorderLayout.CENTER);
+        jPanel2.add(jPengeluaran, java.awt.BorderLayout.CENTER);
 
         jPanel6.add(jPanel2, java.awt.BorderLayout.CENTER);
 
@@ -503,7 +506,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
     private javax.swing.JButton btnHapus;
     private javax.swing.JButton btnSimpan;
     private javax.swing.JComboBox<String> cSatuan;
-    private javax.swing.JScrollPane jJumlah;
+    private javax.swing.JScrollPane jKebutuhanLain;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
@@ -515,7 +518,7 @@ public class panelPengeluaran1 extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel6;
-    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jPengeluaran;
     private javax.swing.JPanel pnlJenis;
     private javax.swing.JTextField tJenis;
     private javax.swing.JTextField tJumlah;
