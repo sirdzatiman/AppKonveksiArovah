@@ -37,7 +37,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
     void loadTable() {
         List<Object[]> data = new ArrayList<>();
         for (modelPengeluaran p : new modelPengeluaran().tampilSemua()) {
-            // jumlah 0 berarti tidak diisi, 20.00 -> 20
+
             String jumlah = "";
             String satuan = "";
             if (p.getJumlah() > 0) {

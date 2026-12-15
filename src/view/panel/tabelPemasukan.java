@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
+import java.text.SimpleDateFormat;
 import java.util.List;
+import java.util.Locale;
 import model.modelLaporan;
 import komponen.komponenTabel;
 /**
@@ -11,7 +13,9 @@ import komponen.komponenTabel;
  * @author Sirdzat
  */
 public class tabelPemasukan extends javax.swing.JPanel {
+
     private final modelLaporan model = new modelLaporan();
+    private final SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", new Locale("id", "ID"));
     /**
      * Creates new form tabelPemasukan
      */
@@ -19,26 +23,35 @@ public class tabelPemasukan extends javax.swing.JPanel {
         "ID", "No Pesanan", "Nama Pelanggan", "Tanggal Pesan",
         "Deadline", "Status Pesanan", "Status Pembayaran"
     };
+
     public tabelPemasukan() {
         initComponents();
-        komponenTabel.gaya(tblPemasukan, jScrollPane1, 1);
+        komponenTabel.gaya(tblPemasukan, jPemasukan, 0, 1);
     }
+
     public void tampilData(int bulan, int tahun) {
         List<Object[]> data = model.tabelPemasukan(bulan, tahun);
 
-        // kolom 0 (ID) disembunyikan, datanya tetap ada di model
+        for (Object[] r : data) {
+            r[3] = r[3] == null ? "-" : format.format((java.util.Date) r[3]);
+            r[4] = r[4] == null ? "-" : format.format((java.util.Date) r[4]);
+            r[5] = "selesai".equals(r[5]) ? "Selesai" : "Proses";
+            r[6] = "lunas".equals(r[6]) ? "Lunas" : "DP";
+        }
+
+        // kolom 0 (ID) disembunyikan tetapi datanya tetap ada di model
         komponenTabel.isi(tblPemasukan, KOLOM, data, 0);
     }
-    
+
     public String getIdTerpilih() {
-    int baris = tblPemasukan.getSelectedRow();
-    if (baris < 0) {
-        return null;
+        int baris = tblPemasukan.getSelectedRow();
+        if (baris < 0) {
+            return null;
+        }
+        int barisModel = tblPemasukan.convertRowIndexToModel(baris);
+        Object id = tblPemasukan.getModel().getValueAt(barisModel, 0);
+        return id == null ? null : id.toString();
     }
-    int barisModel = tblPemasukan.convertRowIndexToModel(baris);
-    Object id = tblPemasukan.getModel().getValueAt(barisModel, 0);
-    return id == null ? null : id.toString();
-}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -49,7 +62,7 @@ public class tabelPemasukan extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
+        jPemasukan = new javax.swing.JScrollPane();
         tblPemasukan = new javax.swing.JTable();
 
         setLayout(new java.awt.BorderLayout());
@@ -65,14 +78,14 @@ public class tabelPemasukan extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(tblPemasukan);
+        jPemasukan.setViewportView(tblPemasukan);
 
-        add(jScrollPane1, java.awt.BorderLayout.CENTER);
+        add(jPemasukan, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jPemasukan;
     private javax.swing.JTable tblPemasukan;
     // End of variables declaration//GEN-END:variables
 }

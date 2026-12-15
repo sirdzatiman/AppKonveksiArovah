@@ -63,9 +63,6 @@ public class panelTransaksi extends javax.swing.JPanel {
         jPanel22.setLayout(new BoxLayout(jPanel22, BoxLayout.Y_AXIS));
         jScrollPane1.getVerticalScrollBar().setModel(jScrollPane2.getVerticalScrollBar().getModel());
 
-        tTotal.getDocument().addDocumentListener(ketik);
-        tDp.getDocument().addDocumentListener(ketik);
-        tBiaya.getDocument().addDocumentListener(ketik);
         tSisa.setEditable(false);
 
         kosongkan();
@@ -162,7 +159,25 @@ public class panelTransaksi extends javax.swing.JPanel {
     }
 
     private void kosongkan() {
+        jPanel21.removeAll();
+        jPanel22.removeAll();
+        combo.clear();
+        jumlah.clear();
+
+        tNama.setText("");
+        tWa.setText("");
+        tItem.setText("");
+        tKain.setText("");
+        tModel.setText("");
+        tWarna.setText("");
+        tTotal.setText("");
+        tDp.setText("");
+        tBiaya.setText("");
+        jTextArea2.setText("");
+        jDedline.setDate(null);
+
         tambahBaris();
+        hitung();
     }
 
     private void simpan() {
@@ -434,6 +449,11 @@ public class panelTransaksi extends javax.swing.JPanel {
         tTotal.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
         tTotal.setText("Rp.0");
         tTotal.setPreferredSize(new java.awt.Dimension(64, 35));
+        tTotal.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tTotalKeyReleased(evt);
+            }
+        });
 
         jLabel10.setFont(new java.awt.Font("Poppins SemiBold", 0, 18)); // NOI18N
         jLabel10.setText("DP");
@@ -441,6 +461,11 @@ public class panelTransaksi extends javax.swing.JPanel {
         tDp.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
         tDp.setText("RP.0");
         tDp.setPreferredSize(new java.awt.Dimension(64, 35));
+        tDp.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tDpKeyReleased(evt);
+            }
+        });
 
         jLabel11.setFont(new java.awt.Font("Poppins SemiBold", 0, 18)); // NOI18N
         jLabel11.setText("Biaya Tambahan ");
@@ -448,6 +473,11 @@ public class panelTransaksi extends javax.swing.JPanel {
         tBiaya.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
         tBiaya.setText("RP.0");
         tBiaya.setPreferredSize(new java.awt.Dimension(64, 35));
+        tBiaya.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tBiayaKeyReleased(evt);
+            }
+        });
 
         jLabel12.setFont(new java.awt.Font("Poppins SemiBold", 0, 18)); // NOI18N
         jLabel12.setText("Sisa Pembayaran ");
@@ -890,6 +920,21 @@ public class panelTransaksi extends javax.swing.JPanel {
     private void tKainActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tKainActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_tKainActionPerformed
+
+    private void tTotalKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tTotalKeyReleased
+        // TODO add your handling code here:
+        hitung();
+    }//GEN-LAST:event_tTotalKeyReleased
+
+    private void tDpKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tDpKeyReleased
+        // TODO add your handling code here:
+        hitung();
+    }//GEN-LAST:event_tDpKeyReleased
+
+    private void tBiayaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tBiayaKeyReleased
+        // TODO add your handling code here:
+        hitung();
+    }//GEN-LAST:event_tBiayaKeyReleased
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

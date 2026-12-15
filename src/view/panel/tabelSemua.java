@@ -15,8 +15,6 @@ import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import model.modelPesanan;
 import model.modelTransaksi;
@@ -31,11 +29,12 @@ import komponen.komponenCustom;
  * @author Sirdzat
  */
 public class tabelSemua extends javax.swing.JPanel {
-    private static final String[] KOLOM = {"No. Pesanan", "Nama Pelanggan", "Tanggal","Deadline", "Status", "Pembayaran"};
+
+    private static final String[] KOLOM = {"No. Pesanan", "Nama Pelanggan", "Tanggal", "Deadline", "Status", "Pembayaran"};
     private DefaultTableModel modelTabel;
-    private final List<String> daftarId = new ArrayList<>(); 
+    private final List<String> daftarId = new ArrayList<>();
     private final SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", new Locale("id", "ID"));
-    private String status = ""; 
+    private String status = "";
     private Timer tunda;
 
     /**
@@ -50,48 +49,25 @@ public class tabelSemua extends javax.swing.JPanel {
 
         siapkanTabel();
     }
-    
+
     private void siapkanTabel() {
-        jTable1.setModel(modelTabel);
-    komponenTabel.gaya(jTable1, jScrollPane1);
+        modelTabel = komponenTabel.modelBaru(KOLOM);
+        tblSemua.setModel(modelTabel);
+        komponenTabel.gaya(tblSemua, jScrollPane1);
 
-    // teks awal "Cari nama/no.pesanan" dijadikan placeholder agar tidak ikut dicari
-    String awal = jTextField8.getText();
-    if (!awal.isEmpty()) {
-        jTextField8.setText("");
-        jTextField8.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, awal);
+        // teks awal "Cari nama/no.pesanan" dijadikan placeholder agar tidak ikut dicari
+        String awal = tcari.getText();
+        if (!awal.isEmpty()) {
+            tcari.setText("");
+            tcari.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, awal);
+        }
+
+        // cari otomatis 300 ms setelah selesai mengetik
+        tunda = new Timer(300, e -> muat());
+        tunda.setRepeats(false);
+
+        aturTombolEdit();
     }
-
-    // cari otomatis 300 ms setelah selesai mengetik
-    tunda = new Timer(300, e -> muat());
-    tunda.setRepeats(false);
-    jTextField8.getDocument().addDocumentListener(new DocumentListener() {
-        @Override
-        public void insertUpdate(DocumentEvent e) {
-            tunda.restart();
-        }
-
-        @Override
-        public void removeUpdate(DocumentEvent e) {
-            tunda.restart();
-        }
-
-        @Override
-        public void changedUpdate(DocumentEvent e) {
-            tunda.restart();
-        }
-    });
-
-    // muat ulang setiap panel ini tampil (mis. setelah transaksi baru disimpan)
-    jTable1.addHierarchyListener(e -> {
-        if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0
-                && jTable1.isShowing()) {
-            muat();
-        }
-    });
-
-    aturTombolEdit();
-}
 
     // dipanggil panelPesanan saat tombol filter diklik "", "proses", atau "selesai"
     public void setStatus(String statusBaru) {
@@ -106,7 +82,7 @@ public class tabelSemua extends javax.swing.JPanel {
     }
 
     public void muat() {
-        List<modelPesanan> daftar = new modelPesanan().tampilsemua(status, jTextField8.getText());
+        List<modelPesanan> daftar = new modelPesanan().tampilsemua(status, tcari.getText());
         modelTabel.setRowCount(0);
         daftarId.clear();
 
@@ -125,12 +101,12 @@ public class tabelSemua extends javax.swing.JPanel {
 
     // indeks model baris terpilih, -1 jika belum ada yang dipilih
     private int barisTerpilih() {
-        int baris = jTable1.getSelectedRow();
+        int baris = tblSemua.getSelectedRow();
         if (baris < 0) {
             JOptionPane.showMessageDialog(this, "Pilih pesanan pada tabel terlebih dahulu");
             return -1;
         }
-        return jTable1.convertRowIndexToModel(baris);
+        return tblSemua.convertRowIndexToModel(baris);
     }
 
     private Frame frame() {
@@ -193,8 +169,6 @@ public class tabelSemua extends javax.swing.JPanel {
         muat();
     }
 
-     
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -207,13 +181,13 @@ public class tabelSemua extends javax.swing.JPanel {
         jPanel8 = new javax.swing.JPanel();
         pnlCari = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
-        jTextField8 = new javax.swing.JTextField();
+        tcari = new javax.swing.JTextField();
         btnEdit = new javax.swing.JButton();
         btnHapus = new javax.swing.JButton();
         btnCetak = new javax.swing.JButton();
         pnlUtama = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblSemua = new javax.swing.JTable();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -227,11 +201,16 @@ public class tabelSemua extends javax.swing.JPanel {
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/icn cari.png"))); // NOI18N
 
-        jTextField8.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
-        jTextField8.setText("Cari nama/no.pesanan");
-        jTextField8.setBorder(null);
-        jTextField8.setPreferredSize(new java.awt.Dimension(212, 27));
-        jTextField8.addActionListener(this::jTextField8jTextField1ActionPerformed);
+        tcari.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
+        tcari.setText("Cari nama/no.pesanan");
+        tcari.setBorder(null);
+        tcari.setPreferredSize(new java.awt.Dimension(212, 27));
+        tcari.addActionListener(this::tcarijTextField1ActionPerformed);
+        tcari.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tcariKeyReleased(evt);
+            }
+        });
 
         javax.swing.GroupLayout pnlCariLayout = new javax.swing.GroupLayout(pnlCari);
         pnlCari.setLayout(pnlCariLayout);
@@ -240,13 +219,13 @@ public class tabelSemua extends javax.swing.JPanel {
             .addGroup(pnlCariLayout.createSequentialGroup()
                 .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField8, javax.swing.GroupLayout.DEFAULT_SIZE, 325, Short.MAX_VALUE)
+                .addComponent(tcari, javax.swing.GroupLayout.DEFAULT_SIZE, 325, Short.MAX_VALUE)
                 .addContainerGap())
         );
         pnlCariLayout.setVerticalGroup(
             pnlCariLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jLabel10, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jTextField8, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(tcari, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         btnEdit.setBackground(new java.awt.Color(223, 82, 127));
@@ -302,7 +281,7 @@ public class tabelSemua extends javax.swing.JPanel {
         pnlUtama.setOpaque(false);
         pnlUtama.setLayout(new java.awt.BorderLayout());
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblSemua.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -313,16 +292,18 @@ public class tabelSemua extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        tblSemua.addHierarchyListener(this::tblSemuaHierarchyChanged);
+        jScrollPane1.setViewportView(tblSemua);
 
         pnlUtama.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         add(pnlUtama, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField8jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField8jTextField1ActionPerformed
+    private void tcarijTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tcarijTextField1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField8jTextField1ActionPerformed
+        muat();
+    }//GEN-LAST:event_tcarijTextField1ActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
         // TODO add your handling code here:
@@ -339,6 +320,19 @@ public class tabelSemua extends javax.swing.JPanel {
         hapus();
     }//GEN-LAST:event_btnHapusActionPerformed
 
+    private void tcariKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tcariKeyReleased
+        // TODO add your handling code here:
+        tunda.restart();
+    }//GEN-LAST:event_tcariKeyReleased
+
+    private void tblSemuaHierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_tblSemuaHierarchyChanged
+        // TODO add your handling code here:
+        if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0
+                && tblSemua.isShowing()) {
+            muat();
+        }
+    }//GEN-LAST:event_tblSemuaHierarchyChanged
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCetak;
@@ -347,9 +341,9 @@ public class tabelSemua extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField8;
     private javax.swing.JPanel pnlCari;
     private javax.swing.JPanel pnlUtama;
+    private javax.swing.JTable tblSemua;
+    private javax.swing.JTextField tcari;
     // End of variables declaration//GEN-END:variables
 }

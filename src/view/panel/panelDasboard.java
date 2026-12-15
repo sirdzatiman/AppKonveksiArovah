@@ -34,15 +34,10 @@ public class panelDasboard extends javax.swing.JPanel {
     private final SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", new Locale("id", "ID"));
 
     private void siapkanTabel() {
-      tblPesananTerbaru.setModel(modelTabel);
+    modelTabel = komponenTabel.modelBaru(KOLOM);
+    tblPesananTerbaru.setModel(modelTabel);
     komponenTabel.gaya(tblPesananTerbaru, jScrollPane1, 1, 2);
     komponenTabel.lebar(tblPesananTerbaru, 0, 50);
-
-    addHierarchyListener(e -> {
-        if ((e.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
-            muat();
-        }
-    });
 }
        
     public void muat() {
@@ -126,6 +121,7 @@ public class panelDasboard extends javax.swing.JPanel {
         setLayout(new java.awt.BorderLayout());
 
         jPanel1.setPreferredSize(new java.awt.Dimension(966, 91));
+        jPanel1.addHierarchyListener(this::jPanel1HierarchyChanged);
 
         jLabel1.setFont(new java.awt.Font("Poppins SemiBold", 0, 24)); // NOI18N
         jLabel1.setText("Dashboard");
@@ -351,6 +347,13 @@ public class panelDasboard extends javax.swing.JPanel {
 
         add(jPanel2, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jPanel1HierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_jPanel1HierarchyChanged
+        // TODO add your handling code here:
+        if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+        muat();
+    }
+    }//GEN-LAST:event_jPanel1HierarchyChanged
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

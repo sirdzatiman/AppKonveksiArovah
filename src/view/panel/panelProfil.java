@@ -27,11 +27,11 @@ public class panelProfil extends javax.swing.JPanel {
      * Creates new form panelProfil
      */
     public panelProfil() {
-        
-        jAlamat.setBorder(tcatat.getBorder());
+        initComponents();
+        jAlamat.setBorder(tcatatan.getBorder());
         komponenCustom.panelLengkungGaris(pnlLogo);
         komponenCustom.panelLengkungGaris(pnlNama);
-        komponenCustom.lengkung(tnama, tcatat, ttelpon, btnlogo, jAlamat);
+        komponenCustom.lengkung(tnama, tcatatan, ttelpon, btnlogo, jAlamat);
         komponenCustom.tombolPink(btnsimpan);
         btnsimpan.setText("Simpan Perubahan");
 

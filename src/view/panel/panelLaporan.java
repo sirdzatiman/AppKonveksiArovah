@@ -9,11 +9,13 @@ import java.time.LocalDate;
 import java.util.Locale;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import model.modelLaporan;
 import komponen.komponenCustom;
 import view.popup.detailPemasukan;
+import java.io.File;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import komponen.cetakLaporan;
 /**
  *
  * @author Sirdzat
@@ -21,26 +23,26 @@ import view.popup.detailPemasukan;
   
 
     public class panelLaporan extends javax.swing.JPanel {
-        private final modelLaporan model = new modelLaporan();
-        
-        private final tabelPemasukan viewPemasukan = new tabelPemasukan();
-        private final tabelPengeluaran viewPengeluaran = new tabelPengeluaran();
 
-        private static final String KARTU_PEMASUKAN = "pemasukan";
-        private static final String KARTU_PENGELUARAN = "pengeluaran";
-        
-        /**
-         * Creates new form panelLaporan
-         */
-      
+    private final modelLaporan model = new modelLaporan();
+
+    private final tabelPemasukan viewPemasukan = new tabelPemasukan();
+    private final tabelPengeluaran viewPengeluaran = new tabelPengeluaran();
+
+    private static final String KARTU_PEMASUKAN = "pemasukan";
+    private static final String KARTU_PENGELUARAN = "pengeluaran";
+
+    /**
+     * Creates new form panelLaporan
+     */
     public panelLaporan() {
         initComponents();
-    
+
         komponenCustom.lengkung(cBulan, cJenis, tTahun, btnMata);
         komponenCustom.tombolPink(btnCetakLaporan);
         komponenCustom.panelLengkungGaris(pnlPemasukan);
         komponenCustom.panelLengkungGaris(pnlPengeluaran);
-        komponenCustom.panelLengkungGaris(pnlLabaBersih);
+        komponenCustom.panelLengkungGaris(pnlKeuntungan);
         komponenCustom.panelLengkungGaris(pnlLaporan);
 
         siapkanPanelTabel();
@@ -65,32 +67,6 @@ import view.popup.detailPemasukan;
         LocalDate sekarang = LocalDate.now();
         cBulan.setSelectedIndex(sekarang.getMonthValue() - 1);
         tTahun.setText(String.valueOf(sekarang.getYear()));
-
-        cBulan.addActionListener(e -> tampilLaporan());
-        cJenis.addActionListener(e -> tampilLaporan());
-
-        // tahun angka,maksimal 4 digit
-        tTahun.addKeyListener(new java.awt.event.KeyAdapter() {
-            @Override
-            public void keyTyped(java.awt.event.KeyEvent e) {
-                if (!Character.isDigit(e.getKeyChar()) || tTahun.getText().length() >= 4) {
-                    e.consume();
-                }
-            }
-        });
-
-        // tahun refresh otomatis saat sudah 4 digit
-        tTahun.getDocument().addDocumentListener(new DocumentListener() {
-            @Override public void insertUpdate(DocumentEvent e) { cekTahun(); }
-            @Override public void removeUpdate(DocumentEvent e) { cekTahun(); }
-            @Override public void changedUpdate(DocumentEvent e) { cekTahun(); }
-
-            private void cekTahun() {
-                if (tTahun.getText().length() == 4) {
-                    SwingUtilities.invokeLater(() -> tampilLaporan());
-                }
-            }
-        });
     }
 
     private void tampilLaporan() {
@@ -126,26 +102,77 @@ import view.popup.detailPemasukan;
         NumberFormat nf = NumberFormat.getInstance(new Locale("id", "ID"));
         return "Rp " + nf.format(nominal);
     }
-    
+
     private void bukaDetailPemasukan() {
-    if (!cJenis.getSelectedItem().toString().equals("Pemasukan")) {
-        JOptionPane.showMessageDialog(this,
-                "Pengeluaran tidak memiliki detail");
+        if (!cJenis.getSelectedItem().toString().equals("Pemasukan")) {
+            JOptionPane.showMessageDialog(this,
+                    "Pengeluaran tidak memiliki detail");
+            return;
+        }
+
+        String idPesanan = viewPemasukan.getIdTerpilih();
+        if (idPesanan == null) {
+            JOptionPane.showMessageDialog(this, "Pilih data pemasukan terlebih dahulu");
+            return;
+        }
+
+        java.awt.Window pemilik = SwingUtilities.getWindowAncestor(this);
+        java.awt.Frame frame = pemilik instanceof java.awt.Frame ? (java.awt.Frame) pemilik : null;
+
+        detailPemasukan detail = new detailPemasukan(frame, true);
+        detail.setIdPesanan(idPesanan);
+        detail.setVisible(true);
+    }
+    
+    private void cetakLaporan() {
+    String teksTahun = tTahun.getText().trim();
+    if (teksTahun.length() != 4) {
+        JOptionPane.showMessageDialog(this, "Isi tahun 4 digit terlebih dahulu");
         return;
     }
 
-    String idPesanan = viewPemasukan.getIdTerpilih();
-    if (idPesanan == null) {
-        JOptionPane.showMessageDialog(this, "Pilih data pemasukan terlebih dahulu");
+    int bulan = cBulan.getSelectedIndex() + 1;
+    int tahun = Integer.parseInt(teksTahun);
+    String namaBulan = cBulan.getSelectedItem().toString();
+
+    if (!model.tampilRingkasan(bulan, tahun)) {
+        JOptionPane.showMessageDialog(this, "Gagal mengambil ringkasan laporan");
         return;
     }
 
-    java.awt.Window pemilik = SwingUtilities.getWindowAncestor(this);
-    java.awt.Frame frame = pemilik instanceof java.awt.Frame ? (java.awt.Frame) pemilik : null;
+    JFileChooser fc = new JFileChooser();
+    fc.setDialogTitle("Simpan Laporan PDF");
+    fc.setFileFilter(new FileNameExtensionFilter("Dokumen PDF (*.pdf)", "pdf"));
+    fc.setSelectedFile(new File("Laporan_" + namaBulan + "_" + tahun + ".pdf"));
+    if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+        return;
+    }
 
-    detailPemasukan detail = new detailPemasukan(frame, true);
-    detail.setIdPesanan(idPesanan);
-    detail.setVisible(true);
+    File file = fc.getSelectedFile();
+    if (!file.getName().toLowerCase().endsWith(".pdf")) {
+        file = new File(file.getParentFile(), file.getName() + ".pdf");
+    }
+    if (file.exists() && JOptionPane.showConfirmDialog(this,
+            "File sudah ada. Timpa?", "Konfirmasi",
+            JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
+        return;
+    }
+
+    try {
+        cetakLaporan.buat(file, namaBulan, tahun,
+                model.getTotalPemasukan(), model.getTotalPengeluaran(), model.getLaba(),
+                model.tabelPemasukan(bulan, tahun),
+                model.tabelPengeluaran(bulan, tahun));
+
+        int buka = JOptionPane.showConfirmDialog(this,
+                "Laporan tersimpan di:\n" + file.getAbsolutePath() + "\n\nBuka file sekarang?",
+                "Berhasil", JOptionPane.YES_NO_OPTION);
+        if (buka == JOptionPane.YES_OPTION && java.awt.Desktop.isDesktopSupported()) {
+            java.awt.Desktop.getDesktop().open(file);
+        }
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Gagal membuat PDF: " + e.getMessage());
+    }
 }
 
     /**
@@ -175,7 +202,7 @@ import view.popup.detailPemasukan;
         pnlPengeluaran = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         lblTotalPengeluaran = new javax.swing.JLabel();
-        pnlLabaBersih = new javax.swing.JPanel();
+        pnlKeuntungan = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         lblLabaBersih = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
@@ -234,15 +261,25 @@ import view.popup.detailPemasukan;
 
         cBulan.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
         cBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cBulan.addActionListener(this::cBulanActionPerformed);
         jPanel2.add(cBulan);
 
         tTahun.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
         tTahun.setText("jTextField2");
         tTahun.addActionListener(this::tTahunActionPerformed);
+        tTahun.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tTahunKeyReleased(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                tTahunKeyTyped(evt);
+            }
+        });
         jPanel2.add(tTahun);
 
         cJenis.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
         cJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cJenis.addActionListener(this::cJenisActionPerformed);
         jPanel2.add(cJenis);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
@@ -325,30 +362,30 @@ import view.popup.detailPemasukan;
 
         jPanel6.add(pnlPengeluaran);
 
-        pnlLabaBersih.setBackground(new java.awt.Color(244, 237, 254));
+        pnlKeuntungan.setBackground(new java.awt.Color(244, 237, 254));
 
         jLabel4.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(58, 21, 252));
-        jLabel4.setText("Laba Bersih");
+        jLabel4.setText("Keuntungan");
 
         lblLabaBersih.setFont(new java.awt.Font("Poppins", 1, 32)); // NOI18N
         lblLabaBersih.setForeground(new java.awt.Color(58, 21, 252));
         lblLabaBersih.setText("Rp 0");
 
-        javax.swing.GroupLayout pnlLabaBersihLayout = new javax.swing.GroupLayout(pnlLabaBersih);
-        pnlLabaBersih.setLayout(pnlLabaBersihLayout);
-        pnlLabaBersihLayout.setHorizontalGroup(
-            pnlLabaBersihLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlLabaBersihLayout.createSequentialGroup()
+        javax.swing.GroupLayout pnlKeuntunganLayout = new javax.swing.GroupLayout(pnlKeuntungan);
+        pnlKeuntungan.setLayout(pnlKeuntunganLayout);
+        pnlKeuntunganLayout.setHorizontalGroup(
+            pnlKeuntunganLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlKeuntunganLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
-                .addGroup(pnlLabaBersihLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlKeuntunganLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblLabaBersih)
                     .addComponent(jLabel4))
-                .addContainerGap(191, Short.MAX_VALUE))
+                .addContainerGap(185, Short.MAX_VALUE))
         );
-        pnlLabaBersihLayout.setVerticalGroup(
-            pnlLabaBersihLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlLabaBersihLayout.createSequentialGroup()
+        pnlKeuntunganLayout.setVerticalGroup(
+            pnlKeuntunganLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlKeuntunganLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(jLabel4)
                 .addGap(42, 42, 42)
@@ -356,7 +393,7 @@ import view.popup.detailPemasukan;
                 .addContainerGap(77, Short.MAX_VALUE))
         );
 
-        jPanel6.add(pnlLabaBersih);
+        jPanel6.add(pnlKeuntungan);
 
         jPanel5.add(jPanel6, java.awt.BorderLayout.CENTER);
 
@@ -449,12 +486,37 @@ import view.popup.detailPemasukan;
 
     private void btnCetakLaporanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakLaporanActionPerformed
         // TODO add your handling code here:
+        cetakLaporan();
     }//GEN-LAST:event_btnCetakLaporanActionPerformed
 
     private void btnMataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMataActionPerformed
         // TODO add your handling code here:
         bukaDetailPemasukan();
     }//GEN-LAST:event_btnMataActionPerformed
+
+    private void cBulanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cBulanActionPerformed
+        // TODO add your handling code here:
+        tampilLaporan();
+    }//GEN-LAST:event_cBulanActionPerformed
+
+    private void cJenisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cJenisActionPerformed
+        // TODO add your handling code here:
+        tampilLaporan();
+    }//GEN-LAST:event_cJenisActionPerformed
+
+    private void tTahunKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tTahunKeyTyped
+        // TODO add your handling code here:
+        if (!Character.isDigit(evt.getKeyChar()) || tTahun.getText().length() >= 4) {
+            evt.consume();
+        }
+    }//GEN-LAST:event_tTahunKeyTyped
+
+    private void tTahunKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tTahunKeyReleased
+        // TODO add your handling code here:
+        if (tTahun.getText().length() == 4) {
+            tampilLaporan();
+        }
+    }//GEN-LAST:event_tTahunKeyReleased
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -483,7 +545,7 @@ import view.popup.detailPemasukan;
     private javax.swing.JLabel lblTotalPengeluaran;
     private javax.swing.JPanel panelHeader;
     private javax.swing.JPanel panelKonten;
-    private javax.swing.JPanel pnlLabaBersih;
+    private javax.swing.JPanel pnlKeuntungan;
     private javax.swing.JPanel pnlLaporan;
     private javax.swing.JPanel pnlPemasukan;
     private javax.swing.JPanel pnlPengeluaran;
