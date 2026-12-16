@@ -27,8 +27,7 @@ public class popupKonfirmasiHapus extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         komponenCustom.panelLengkungGaris(jPanel1);
-        aktifkanOverlay();
-        btnLogout.addActionListener(e -> { ya = true; dispose(); });  
+        aktifkanOverlay(); 
     }
     
     private boolean ya = false;
@@ -126,6 +125,7 @@ public class popupKonfirmasiHapus extends javax.swing.JDialog {
         btnLogout.setForeground(new java.awt.Color(255, 255, 255));
         btnLogout.setText("Hapus");
         btnLogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -185,6 +185,12 @@ public class popupKonfirmasiHapus extends javax.swing.JDialog {
         // TODO add your handling code here:
         dispose();
     }//GEN-LAST:event_btnBatalActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        // TODO add your handling code here:
+        ya = true;
+        dispose();
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
     /**
      * @param args the command line arguments

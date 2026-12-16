@@ -94,6 +94,13 @@ public class modelPengguna {
 
     //ubah, password kosong berarti tidak diganti
     public boolean ubah() {
+        if ("kasir".equals(role) && jumlahPengguna("owner") <= 1) {
+            for (modelPengguna p : tampilSemua()) {
+                if (p.getIdPengguna().equals(idPengguna) && "owner".equals(p.getRole())) {
+                    return false;
+                }
+            }
+        }
         boolean gantiPassword = password != null && !password.isEmpty();
         String sql = "UPDATE pengguna SET nama_pengguna = ?, username = ?, role = ?"
                 + (gantiPassword ? ", password = md5(?)" : "")

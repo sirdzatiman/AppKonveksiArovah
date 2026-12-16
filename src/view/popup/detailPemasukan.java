@@ -57,7 +57,6 @@ public class detailPemasukan extends javax.swing.JDialog {
 
         txtSize.setEditable(false);
         txtRequest.setEditable(false);
-        btnTutup.addActionListener(e -> dispose());
         setLocationRelativeTo(parent);
     }
 
@@ -251,6 +250,7 @@ public class detailPemasukan extends javax.swing.JDialog {
 
         btnTutup.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         btnTutup.setText("Tutup");
+        btnTutup.addActionListener(this::btnTutupActionPerformed);
 
         jLabel40.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
         jLabel40.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Titik.png"))); // NOI18N
@@ -898,6 +898,11 @@ public class detailPemasukan extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnTutupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTutupActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_btnTutupActionPerformed
 
     /**
      * @param args the command line arguments

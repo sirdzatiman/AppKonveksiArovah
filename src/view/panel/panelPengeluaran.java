@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
+
 import java.util.List;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
@@ -10,6 +11,7 @@ import model.modelPengeluaran;
 import model.session;
 import komponen.komponenCustom;
 import komponen.komponenTabel;
+
 /**
  *
  * @author Sirdzat
@@ -21,19 +23,30 @@ public class panelPengeluaran extends javax.swing.JPanel {
      */
     public panelPengeluaran() {
         initComponents();
-        komponenCustom.lengkung(tJumlah, tJenis, tTotal, jKebutuhanLain, cSatuan, jPengeluaran);
         komponenCustom.tombolPink(btnSimpan);
         komponenCustom.tombolOutline(btnHapus, btnBatal1);
+        komponenCustom.lengkung(btnSimpan, btnHapus, btnBatal1);
         komponenCustom.panelLengkungGaris(pnlJenis);
+        komponenCustom.lengkungKomponen(tJenis, tJumlah, tTotal);
+        komponenCustom.lengkungComboBox(cSatuan);
+        komponenCustom.lengkungTextArea(tKebutuhan);
         komponenTabel.gaya(tPengeluaran, jPengeluaran, 1, 4);
 
+        tTotal.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyReleased(java.awt.event.KeyEvent e) {
+                formatRupiah(tTotal);
+            }
+        });
+
         loadTable();
-        bersihkan();   
+        bersihkan();
     }
-    
+
     String idTerpilih = null;
     String penggunaTerpilih = null;
-    java.sql.Date tanggalTerpilih = null;    
+    java.sql.Date tanggalTerpilih = null;
+
     void loadTable() {
         List<Object[]> data = new ArrayList<>();
         for (modelPengeluaran p : new modelPengeluaran().tampilSemua()) {
@@ -45,13 +58,14 @@ public class panelPengeluaran extends javax.swing.JPanel {
                 satuan = p.getSatuan() == null ? "" : p.getSatuan();
             }
             data.add(new Object[]{p.getIdPengeluaran(), p.getIdPengguna(), p.getTanggal(),
-                p.getJenisKain(), jumlah, satuan, p.getKebutuhanLain(), p.getTotalHarga()});
+                p.getJenisKain(), jumlah, satuan, p.getKebutuhanLain(), rupiah(p.getTotalHarga())});
+
         }
         komponenTabel.isi(tPengeluaran, new String[]{"ID Pengeluaran", "ID Pengguna", "Tanggal",
             "Jenis Kain", "Jumlah", "Satuan", "Kebutuhan Lain", "Total Harga"}, data, 0, 1);
     }
-   
-   void bersihkan() {
+
+    void bersihkan() {
         idTerpilih = null;
         penggunaTerpilih = null;
         tanggalTerpilih = null;
@@ -64,7 +78,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
         btnSimpan.setText("Simpan Pengeluaran");
     }
 
-    // teks kosong -> null, supaya tersimpan NULL di database
+    // teks kosong, supaya tersimpan NULL di database
     String kosongJadiNull(String teks) {
         if (teks == null || teks.trim().isEmpty()) {
             return null;
@@ -73,11 +87,33 @@ public class panelPengeluaran extends javax.swing.JPanel {
     }
 
     // ambil isi sel tabel (indeks kolom model), kalau null jadi teks kosong
-     String ambil(int baris, int kolom) {
+    String ambil(int baris, int kolom
+    ) {
         Object nilai = tPengeluaran.getModel().getValueAt(baris, kolom);
         return nilai == null ? "" : nilai.toString();
     }
 
+    private int angka(String isi) {
+        String s = isi.replaceAll("[^0-9]", "");
+        if (s.isEmpty()) {
+            return 0;
+        }
+        return (int) Math.min(Long.parseLong(s.substring(0, Math.min(s.length(), 10))), Integer.MAX_VALUE);
+    }
+
+    private String rupiah(long nilai) {
+        java.text.DecimalFormatSymbols sim = new java.text.DecimalFormatSymbols(new java.util.Locale("id", "ID"));
+        return "Rp " + new java.text.DecimalFormat("#,##0", sim).format(nilai);
+    }
+
+    private void formatRupiah(javax.swing.JTextField f) {
+        String digit = f.getText().replaceAll("[^0-9]", "");
+        String baru = digit.isEmpty() ? "" : rupiah(angka(digit));
+        if (!baru.equals(f.getText())) {
+            f.setText(baru);
+            f.setCaretPosition(baru.length());
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -346,7 +382,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
 
     private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
         // TODO add your handling code here:
-      if (session.idPengguna == null) {
+        if (session.idPengguna == null) {
             JOptionPane.showMessageDialog(null, "Sesi login tidak ditemukan, silakan login terlebih dahulu!");
             return;
         }
@@ -426,7 +462,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
         } else {
             JOptionPane.showMessageDialog(null, "Data Gagal Disimpan");
         }
-        loadTable();        
+        loadTable();
     }//GEN-LAST:event_btnSimpanActionPerformed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
@@ -440,7 +476,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
     private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHapusActionPerformed
         // TODO add your handling code here:
 //        hapus();
-    if (idTerpilih == null) {
+        if (idTerpilih == null) {
             JOptionPane.showMessageDialog(null, "Pilih data yang ingin dihapus!");
             return;
         }
@@ -461,12 +497,12 @@ public class panelPengeluaran extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(null, "Data Gagal Dihapus");
         }
         loadTable();
-                   
+
     }//GEN-LAST:event_btnHapusActionPerformed
 
     private void btnBatal1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatal1ActionPerformed
         // TODO add your handling code here:
-           bersihkan();          
+        bersihkan();
     }//GEN-LAST:event_btnBatal1ActionPerformed
 
     private void tTotalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tTotalActionPerformed
@@ -475,7 +511,7 @@ public class panelPengeluaran extends javax.swing.JPanel {
 
     private void tPengeluaranMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tPengeluaranMouseClicked
         // TODO add your handling code here:
-           int baris = tPengeluaran.getSelectedRow();
+        int baris = tPengeluaran.getSelectedRow();
         if (baris == -1) {
             return;
         }

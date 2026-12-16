@@ -117,9 +117,11 @@ public class panelDasboard extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblPesananTerbaru = new javax.swing.JTable();
 
+        setBackground(new java.awt.Color(252, 244, 246));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 18, 18, 20));
         setLayout(new java.awt.BorderLayout());
 
+        jPanel1.setBackground(new java.awt.Color(252, 244, 246));
         jPanel1.setPreferredSize(new java.awt.Dimension(966, 91));
         jPanel1.addHierarchyListener(this::jPanel1HierarchyChanged);
 
@@ -152,6 +154,7 @@ public class panelDasboard extends javax.swing.JPanel {
 
         add(jPanel1, java.awt.BorderLayout.PAGE_START);
 
+        jPanel2.setBackground(new java.awt.Color(252, 244, 246));
         jPanel2.setLayout(new java.awt.BorderLayout());
 
         jPanel3.setMinimumSize(new java.awt.Dimension(100, 130));

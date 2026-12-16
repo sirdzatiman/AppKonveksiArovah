@@ -29,12 +29,14 @@ public class panelProfil extends javax.swing.JPanel {
     public panelProfil() {
         initComponents();
         jAlamat.setBorder(tcatatan.getBorder());
+        talamat.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        tcatatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+
         komponenCustom.panelLengkungGaris(pnlLogo);
         komponenCustom.panelLengkungGaris(pnlNama);
         komponenCustom.lengkung(tnama, tcatatan, ttelpon, btnlogo, jAlamat);
         komponenCustom.tombolPink(btnsimpan);
-        btnsimpan.setText("Simpan Perubahan");
-
+        komponenCustom.panelLengkungGaris(palamat);
         muatProfil();
     }
 
@@ -264,9 +266,11 @@ public class panelProfil extends javax.swing.JPanel {
         jAlamat = new javax.swing.JScrollPane();
         talamat = new javax.swing.JTextArea();
 
+        setBackground(new java.awt.Color(252, 244, 246));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 18, 18, 20));
         setLayout(new java.awt.BorderLayout());
 
+        jPanel1.setBackground(new java.awt.Color(252, 244, 246));
         jPanel1.setPreferredSize(new java.awt.Dimension(966, 91));
 
         jLabel1.setFont(new java.awt.Font("Poppins SemiBold", 0, 24)); // NOI18N
@@ -298,12 +302,15 @@ public class panelProfil extends javax.swing.JPanel {
 
         add(jPanel1, java.awt.BorderLayout.PAGE_START);
 
+        jPanel7.setBackground(new java.awt.Color(252, 244, 246));
         jPanel7.setLayout(new java.awt.BorderLayout());
+
+        jPanel8.setBackground(new java.awt.Color(252, 244, 246));
 
         btnsimpan.setBackground(new java.awt.Color(255, 82, 125));
         btnsimpan.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnsimpan.setForeground(new java.awt.Color(255, 255, 255));
-        btnsimpan.setText("Simpan Perunahan");
+        btnsimpan.setText("Simpan Perubahan");
         btnsimpan.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnsimpan.setPreferredSize(new java.awt.Dimension(188, 50));
         btnsimpan.addActionListener(this::btnsimpanActionPerformed);
@@ -367,17 +374,11 @@ public class panelProfil extends javax.swing.JPanel {
         jPanel12.setLayout(jPanel12Layout);
         jPanel12Layout.setHorizontalGroup(
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel12Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel5)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, 153, Short.MAX_VALUE)
         );
         jPanel12Layout.setVerticalGroup(
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel12Layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(jLabel5)
-                .addContainerGap(31, Short.MAX_VALUE))
+            .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, 152, Short.MAX_VALUE)
         );
 
         btnlogo.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N

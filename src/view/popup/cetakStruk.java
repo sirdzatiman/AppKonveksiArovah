@@ -52,8 +52,6 @@ public class cetakStruk extends javax.swing.JDialog {
         jLabel36.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel36.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
 
-        btnCetak.addActionListener(e -> cetakKePrinter());
-
         setLocationRelativeTo(parent);
     }
 
@@ -263,6 +261,11 @@ public class cetakStruk extends javax.swing.JDialog {
     }
 
     private void cetakKePrinter() {
+        
+        if (pesanan == null) {
+                JOptionPane.showMessageDialog(this, "Data pesanan tidak ditemukan.");
+                return;
+            }
 
         try {
 
@@ -642,6 +645,7 @@ public class cetakStruk extends javax.swing.JDialog {
         btnCetak.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
         btnCetak.setForeground(new java.awt.Color(255, 255, 255));
         btnCetak.setText("Cetak");
+        btnCetak.addActionListener(this::btnCetakActionPerformed);
 
         btnBatal.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
         btnBatal.setForeground(new java.awt.Color(223, 82, 127));
@@ -695,6 +699,11 @@ public class cetakStruk extends javax.swing.JDialog {
         // TODO add your handling code here:
         dispose();
     }//GEN-LAST:event_btnBatalActionPerformed
+
+    private void btnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakActionPerformed
+        // TODO add your handling code here:
+        cetakKePrinter();
+    }//GEN-LAST:event_btnCetakActionPerformed
 
     /**
      * @param args the command line arguments

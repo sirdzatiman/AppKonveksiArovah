@@ -96,7 +96,7 @@ public class modelTransaksi {
 
         idPesanan = pesanan.getIdPesanan();
         jumlahBayar = pesanan.getDp();
-        jenisPembayaran = "lunas".equals(pesanan.getStatusPembayaran()) ? "pelunasan" : "dp";
+        jenisPembayaran = "dp";
 
         try {
             Connection conn = koneksi.getConnection();

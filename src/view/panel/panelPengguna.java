@@ -28,15 +28,18 @@ public class panelPengguna extends javax.swing.JPanel {
         cRole.addItem("kasir");
 
         tPassword.setBorder(tNama.getBorder());
-        komponenCustom.lengkung(tNama, tUser, cRole, tPassword, jPengguna);
         komponenCustom.tombolPink(bSimpan);
+        komponenCustom.tombolOutline(bHapus, bBatal);
+        komponenCustom.lengkung(bSimpan, bHapus, bBatal);
         komponenCustom.tombolOutline(bHapus, bBatal);
         komponenCustom.panelLengkungGaris(pnlJenis);
         komponenTabel.gaya(tPengguna, jPengguna);
+        komponenCustom.lengkungKomponen(tNama,tUser,tPassword);
+        komponenCustom.lengkungComboBox(cRole);
 
         loadTable();
         bersihkan();
-        
+
     }
 
     String idTerpilih = null;
@@ -345,7 +348,7 @@ public class panelPengguna extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(null, "Data Berhasil Disimpan");
             bersihkan();
         } else {
-            JOptionPane.showMessageDialog(null, "Data Gagal Disimpan, username mungkin sudah dipakai");
+            JOptionPane.showMessageDialog(null, "Data Gagal Disimpan, username mungkin sudah dipakai, atau owner terakhir tidak bisa diubah menjadi kasir");
         }
         loadTable();
     }//GEN-LAST:event_bSimpanActionPerformed

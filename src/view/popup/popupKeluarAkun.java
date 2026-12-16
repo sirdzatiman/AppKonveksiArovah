@@ -27,32 +27,8 @@ public class popupKeluarAkun extends javax.swing.JDialog {
     public popupKeluarAkun(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        setLocationRelativeTo(parent);
         aktifkanOverlay();
 
-        // Tombol Batal
-        btnBatal.addActionListener(e -> {
-            dispose();
-        });
-
-        // Tombol Logout
-        btnLogout.addActionListener(e -> {
-            // Mengakhiri sesi pengguna
-            session.logout();
-
-            // Menutup popup
-            dispose();
-
-            // Menutup dashboard
-            if (parent != null) {
-                parent.dispose();
-            }
-
-            // Membuka halaman login
-            frameLogin login = new frameLogin();
-            login.setLocationRelativeTo(null);
-            login.setVisible(true);
-        });
     }
 
     private void aktifkanOverlay() {
@@ -138,12 +114,14 @@ public class popupKeluarAkun extends javax.swing.JDialog {
         btnBatal.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         btnBatal.setText("Batal");
         btnBatal.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
 
         btnLogout.setBackground(new java.awt.Color(223, 82, 127));
         btnLogout.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(255, 255, 255));
         btnLogout.setText("Logout");
         btnLogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -198,6 +176,28 @@ public class popupKeluarAkun extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_btnBatalActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        // TODO add your handling code here:
+        session.logout();
+        Window dashboard = getOwner();
+
+        dispose();
+
+        if (dashboard != null) {
+            dashboard.dispose();
+        }
+
+        frameLogin login = new frameLogin();
+        login.setLocationRelativeTo(null);
+        login.setVisible(true);
+
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
     /**
      * @param args the command line arguments

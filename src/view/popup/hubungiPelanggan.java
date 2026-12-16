@@ -23,15 +23,15 @@ public class hubungiPelanggan extends javax.swing.JDialog {
     public hubungiPelanggan(Window parent, boolean modal) {
         super(parent, modal ? ModalityType.APPLICATION_MODAL : ModalityType.MODELESS);
         initComponents();
-
-        btnBatal.addActionListener(e -> dispose());
-        btnHubungi.addActionListener(e -> hubungi());
+        setLocationRelativeTo(parent);
     }
 
     public void setData(String nama, String nomor) {
         noWa = nomor;
         jLabel3.setText("Nama Pelanggan : " + nama);
         jLabel4.setText("No Whatsapp : " + nomor);
+        pack();
+        setLocationRelativeTo(getOwner());
     }
 
     private String formatNomor(String nomor) {
@@ -100,12 +100,14 @@ public class hubungiPelanggan extends javax.swing.JDialog {
         btnBatal.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         btnBatal.setText("Batal");
         btnBatal.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnBatal.addActionListener(this::btnBatalActionPerformed);
 
         btnHubungi.setBackground(new java.awt.Color(223, 82, 127));
         btnHubungi.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         btnHubungi.setForeground(new java.awt.Color(255, 255, 255));
         btnHubungi.setText("Hubungi");
         btnHubungi.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnHubungi.addActionListener(this::btnHubungiActionPerformed);
 
         jLabel4.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -167,6 +169,16 @@ public class hubungiPelanggan extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatalActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_btnBatalActionPerformed
+
+    private void btnHubungiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHubungiActionPerformed
+        // TODO add your handling code here:
+        hubungi();
+    }//GEN-LAST:event_btnHubungiActionPerformed
 
     /**
      * @param args the command line arguments

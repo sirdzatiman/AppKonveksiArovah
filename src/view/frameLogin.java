@@ -242,6 +242,7 @@ public class frameLogin extends javax.swing.JFrame {
 
         panelUtama.add(Plogo);
 
+        jPanel17.setBackground(new java.awt.Color(252, 244, 246));
         jPanel17.setLayout(new java.awt.BorderLayout());
 
         jPanel18.setBackground(new java.awt.Color(252, 244, 246));
@@ -559,6 +560,7 @@ public class frameLogin extends javax.swing.JFrame {
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMasukActionPerformed

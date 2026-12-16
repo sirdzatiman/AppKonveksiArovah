@@ -217,6 +217,7 @@ import komponen.cetakLaporan;
 
         setBackground(new java.awt.Color(252, 244, 246));
         setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 18, 18, 20));
+        addHierarchyListener(this::formHierarchyChanged);
         setLayout(new java.awt.BorderLayout());
 
         panelHeader.setBackground(new java.awt.Color(252, 244, 246));
@@ -517,6 +518,14 @@ import komponen.cetakLaporan;
             tampilLaporan();
         }
     }//GEN-LAST:event_tTahunKeyReleased
+
+    private void formHierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_formHierarchyChanged
+        // TODO add your handling code here:
+        if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0
+            && isShowing()) {
+        tampilLaporan();
+    }
+    }//GEN-LAST:event_formHierarchyChanged
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

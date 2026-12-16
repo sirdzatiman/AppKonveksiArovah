@@ -3,12 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package komponen;
-
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.plaf.PanelUI;
 import com.formdev.flatlaf.FlatClientProperties;
-
 /**
  *
  * @author Sirdzat
@@ -184,6 +182,7 @@ public class komponenCustom {
         for (JTextField f : fields) {
             f.putClientProperty(FlatClientProperties.STYLE,
                     "arc: 20; background: #FFFFFF; "
+                    + "inactiveBackground: #FFFFFF; disabledBackground: #FFFFFF; "
                     + "borderColor: #DF527F; focusedBorderColor: #DF527F; focusWidth: 0");
         }
     }
@@ -229,6 +228,35 @@ public class komponenCustom {
     public static void lengkung(JComponent... komponen) {
         for (JComponent c : komponen) {
             c.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
+        }
+    }
+
+    public static void lengkungTextArea(JTextArea... areas) {
+        for (JTextArea area : areas) {
+            JScrollPane pane = (JScrollPane) SwingUtilities.getAncestorOfClass(JScrollPane.class, area);
+            if (pane == null) {
+                continue;
+            }
+            pane.setBorder(new BorderPinggirPink(GARIS, 1.2f, 20, area.getBackground(), new Insets(6, 6, 6, 6)));
+            pane.setOpaque(false);
+            pane.getViewport().setOpaque(false);
+            area.setOpaque(false);
+        }
+    }
+
+    public static void lengkungDateChooser(com.toedter.calendar.JDateChooser... tanggal) {
+        for (com.toedter.calendar.JDateChooser d : tanggal) {
+            d.setOpaque(false);
+            d.setBorder(new BorderPinggirPink(GARIS, 1.2f, 20, Color.WHITE, new Insets(2, 8, 2, 6)));
+
+            JComponent editor = (JComponent) d.getDateEditor();
+            editor.setBorder(BorderFactory.createEmptyBorder());
+            editor.setOpaque(false);
+
+            JButton tombol = d.getCalendarButton();
+            tombol.setBorder(BorderFactory.createEmptyBorder());
+            tombol.setContentAreaFilled(false);
+            tombol.setFocusPainted(false);
         }
     }
 
@@ -380,6 +408,14 @@ public class komponenCustom {
             s.putClientProperty(FlatClientProperties.STYLE,
                     "arc: 20; background: #FFFFFF; "
                     + "borderColor: #DF527F; focusedBorderColor: #DF527F; focusWidth: 0");
+        }
+    }
+
+    // JScroll dengan pinggir pink
+    public static void scrollPanePinggirPink(JScrollPane... panes) {
+        for (JScrollPane p : panes) {
+            p.setBorder(new BorderPinggirPink(PINK, 1.5f, 20, Color.WHITE, new Insets(2, 2, 2, 2)));
+            p.getViewport().setBackground(Color.WHITE);
         }
     }
 

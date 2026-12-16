@@ -20,6 +20,7 @@ import config.koneksi;
  * @author NADIRA
  */
 public class modelPesanan {
+
     private String idPesanan, noPesanan, idPengguna, idProfil, namaPelanggan, noWhatsapp, item, kain, model, warna, request;
     private int ukuranS, ukuranM, ukuranL, ukuranXl, jumlahPesanan, totalHarga, biayaTambahan, dp, sisaPembayaran, tunai, kembalian;
     private Date tanggalPesan, deadline;
@@ -390,6 +391,45 @@ public class modelPesanan {
             }
         }
     }
+  
+    public boolean hapus() {
+        Connection conn = null;
+        try {
+            conn = koneksi.getConnection();
+            conn.setAutoCommit(false);
+
+            PreparedStatement delBayar = conn.prepareStatement(
+                    "DELETE FROM pembayaran_pesanan WHERE id_pesanan = ?");
+            delBayar.setString(1, idPesanan);
+            delBayar.executeUpdate();
+
+            PreparedStatement delPesanan = conn.prepareStatement(
+                    "DELETE FROM pesanan WHERE id_pesanan = ?");
+            delPesanan.setString(1, idPesanan);
+            boolean ok = delPesanan.executeUpdate() > 0;
+
+            conn.commit();
+            return ok;
+        } catch (SQLException e) {
+            System.out.println("Gagal menghapus pesanan: " + e.getMessage());
+            try {
+                if (conn != null) {
+                    conn.rollback();
+                }
+            } catch (SQLException ex) {
+                System.out.println("Gagal rollback: " + ex.getMessage());
+            }
+            return false;
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.setAutoCommit(true);
+                }
+            } catch (SQLException ex) {
+                System.out.println("Gagal mengembalikan auto-commit: " + ex.getMessage());
+            }
+        }
+    }
 
     public List<modelPesanan> tampilsemua(String status, String keyword) {
         List<Object> data = new ArrayList<>();
@@ -478,51 +518,10 @@ public class modelPesanan {
 
         return daftar;
     }
-    
+
     public boolean bayar(int tunaiDiterima) {
-        Connection conn = null;
-        try {
-            conn = koneksi.getConnection();
-            conn.setAutoCommit(false);
-
-            int sisa = cariId(idPesanan).getSisaPembayaran();
-
-            PreparedStatement ins = conn.prepareStatement(
-                    "INSERT INTO pembayaran_pesanan (id_pembayaran, id_pesanan, jumlah_bayar, tanggal_bayar) "
-                    + "VALUES (?, ?, ?, CURDATE())");
-            ins.setString(1, UUID.randomUUID().toString());
-            ins.setString(2, idPesanan);
-            ins.setInt(3, sisa);
-            ins.executeUpdate();
-
-            PreparedStatement upd = conn.prepareStatement(
-                    "UPDATE pesanan SET sisa_pembayaran = 0, status_pembayaran = 'lunas', "
-                    + "tanggal_lunas = CURDATE(), tunai = ?, kembalian = ? WHERE id_pesanan = ?");
-            upd.setInt(1, tunaiDiterima);
-            upd.setInt(2, Math.max(tunaiDiterima - sisa, 0));
-            upd.setString(3, idPesanan);
-            upd.executeUpdate();
-
-            conn.commit();
-            return true;
-        } catch (SQLException e) {
-            System.out.println("Gagal membayar pesanan: " + e.getMessage());
-            try {
-                if (conn != null) {
-                    conn.rollback();
-                }
-            } catch (SQLException ex) {
-                System.out.println("Gagal rollback: " + ex.getMessage());
-            }
-            return false;
-        } finally {
-            try {
-                if (conn != null) {
-                    conn.setAutoCommit(true);
-                }
-            } catch (SQLException ex) {
-                System.out.println("Gagal mengembalikan auto-commit: " + ex.getMessage());
-            }
-        }
+        modelTransaksi transaksi = new modelTransaksi();
+        transaksi.setIdPesanan(idPesanan);
+        return transaksi.bayar(tunaiDiterima) >= 0;
     }
 }

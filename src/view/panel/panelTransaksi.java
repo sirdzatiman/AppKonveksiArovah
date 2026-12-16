@@ -29,11 +29,12 @@ public class panelTransaksi extends javax.swing.JPanel {
      */
     public panelTransaksi() {
         initComponents();
-        komponenCustom.lengkung(btnBatal, bSampah, bTambahUkuran, tBiaya, tDp, tItem, tKain, tModel, tNama, tSisa, tTotal, tWa, tWarna, jDedline, jRequest);
-        komponenCustom.tombolPink(btnSimpan);
+        komponenCustom.lengkung(btnBatal, bSampah, bTambahUkuran);
         komponenCustom.panelLengkungGaris(pnlTotal);
-        komponenCustom.panelLengkungGaris(jPanel5);
-
+        komponenCustom.lengkungKomponen(tNama,tWa,tItem,tKain,tModel,tWarna);
+        komponenCustom.lengkungKomponen(tTotal,tDp,tBiaya,tSisa);
+        komponenCustom.lengkungDateChooser(jDeadline);
+        komponenCustom.lengkungButton(btnSimpan);
         siapkanForm();
     }
 
@@ -73,11 +74,11 @@ public class panelTransaksi extends javax.swing.JPanel {
         JTextField t = new JTextField();
         c.setFont(new java.awt.Font("Poppins", 0, 14));
         t.setFont(new java.awt.Font("Poppins", 0, 14));
-        t.setFont(new java.awt.Font("Poppins", 0, 14));
-        komponenCustom.lengkung(c, t);
+        komponenCustom.comboBoxPinggirPink(c); 
+        komponenCustom.textFieldPinggirPink(t);    
         c.setSelectedIndex(Math.min(combo.size(), 3));
-        c.addActionListener(e -> hitung());
         t.getDocument().addDocumentListener(ketik);
+        c.addActionListener(e -> hitung());
 
         combo.add(c);
         jumlah.add(t);
@@ -133,11 +134,24 @@ public class panelTransaksi extends javax.swing.JPanel {
         }
         return (int) Math.min(Long.parseLong(s.substring(0, Math.min(s.length(), 10))), Integer.MAX_VALUE);
     }
+    
+    private String rupiah(long nilai) {
+        java.text.DecimalFormatSymbols sim = new java.text.DecimalFormatSymbols(new java.util.Locale("id", "ID"));
+        return "Rp " + new java.text.DecimalFormat("#,##0", sim).format(nilai);
+    }
+
+    private void formatRupiah(JTextField f) {
+        String baru = rupiah(angka(f.getText()));
+        if (!baru.equals(f.getText())) {
+            f.setText(baru);
+            f.setCaretPosition(baru.length());
+        }
+    }
 
     private void hitung() {
         modelPesanan p = isiAngka();
         jLabel7.setText(String.valueOf(p.getJumlahPesanan()));
-        tSisa.setText(String.valueOf(p.getSisaPembayaran()));
+        tSisa.setText(rupiah(p.getSisaPembayaran()));
     }
 
     private modelPesanan isiAngka() {
@@ -170,11 +184,11 @@ public class panelTransaksi extends javax.swing.JPanel {
         tKain.setText("");
         tModel.setText("");
         tWarna.setText("");
-        tTotal.setText("");
-        tDp.setText("");
-        tBiaya.setText("");
+        tTotal.setText("Rp 0");
+        tDp.setText("Rp 0");
+        tBiaya.setText("Rp 0");
         jTextArea2.setText("");
-        jDedline.setDate(null);
+        jDeadline.setDate(null);
 
         tambahBaris();
         hitung();
@@ -213,7 +227,7 @@ public class panelTransaksi extends javax.swing.JPanel {
         if (!ukuranLengkap) {
             kosong += "\n- Rincian Ukuran & Jumlah";
         }
-        if (jDedline.getDate() == null) {
+        if (jDeadline.getDate() == null) {
             kosong += "\n- Deadline";
         }
 
@@ -233,7 +247,7 @@ public class panelTransaksi extends javax.swing.JPanel {
         }
 
         java.sql.Date hariIni = java.sql.Date.valueOf(LocalDate.now());
-        java.sql.Date deadline = new java.sql.Date(jDedline.getDate().getTime());
+        java.sql.Date deadline = new java.sql.Date(jDeadline.getDate().getTime());
         if (deadline.toLocalDate().isBefore(LocalDate.now())) {
             pesan("Deadline tidak boleh sebelum hari ini");
             return;
@@ -305,7 +319,7 @@ public class panelTransaksi extends javax.swing.JPanel {
         jLabel12 = new javax.swing.JLabel();
         tSisa = new javax.swing.JTextField();
         jLabel13 = new javax.swing.JLabel();
-        jDedline = new com.toedter.calendar.JDateChooser();
+        jDeadline = new com.toedter.calendar.JDateChooser();
         jPanel10 = new javax.swing.JPanel();
         jPanel11 = new javax.swing.JPanel();
         jPanel32 = new javax.swing.JPanel();
@@ -497,7 +511,7 @@ public class panelTransaksi extends javax.swing.JPanel {
             .addGroup(pnlTotalLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlTotalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jDedline, javax.swing.GroupLayout.DEFAULT_SIZE, 271, Short.MAX_VALUE)
+                    .addComponent(jDeadline, javax.swing.GroupLayout.DEFAULT_SIZE, 271, Short.MAX_VALUE)
                     .addComponent(jLabel11, javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel12, javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(tTotal, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 271, Short.MAX_VALUE)
@@ -531,7 +545,7 @@ public class panelTransaksi extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel13)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jDedline, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jDeadline, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(60, Short.MAX_VALUE))
         );
 
@@ -923,16 +937,19 @@ public class panelTransaksi extends javax.swing.JPanel {
 
     private void tTotalKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tTotalKeyReleased
         // TODO add your handling code here:
+        formatRupiah(tTotal);
         hitung();
     }//GEN-LAST:event_tTotalKeyReleased
 
     private void tDpKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tDpKeyReleased
         // TODO add your handling code here:
+        formatRupiah(tTotal);
         hitung();
     }//GEN-LAST:event_tDpKeyReleased
 
     private void tBiayaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tBiayaKeyReleased
         // TODO add your handling code here:
+        formatRupiah(tTotal);
         hitung();
     }//GEN-LAST:event_tBiayaKeyReleased
 
@@ -943,7 +960,7 @@ public class panelTransaksi extends javax.swing.JPanel {
     private javax.swing.JButton btnBatal;
     private javax.swing.JButton btnSimpan;
     private com.toedter.calendar.JCalendar jCalendar1;
-    private com.toedter.calendar.JDateChooser jDedline;
+    private com.toedter.calendar.JDateChooser jDeadline;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
