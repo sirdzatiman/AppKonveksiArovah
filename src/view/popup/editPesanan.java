@@ -226,7 +226,7 @@ public class editPesanan extends javax.swing.JPanel {
             return;
         }
         if (kosong(tNama) || kosong(tNo) || kosong(tItem) || kosong(tKain)
-                || kosong(tModel) || kosong(tWarna)) {
+                || kosong(tWarna)) {
             JOptionPane.showMessageDialog(this, "Field bertanda * harus diisi");
             return;
         }
@@ -242,6 +242,16 @@ public class editPesanan extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, "Deadline harus diisi");
             return;
         }
+
+        // Deadline tidak boleh sebelum hari ini (hanya dicek jika deadline diubah)
+        java.sql.Date deadlineBaru = new java.sql.Date(jdDeadline.getDate().getTime());
+        boolean deadlineBerubah = pesanan.getDeadline() == null
+                || !deadlineBaru.toLocalDate().equals(pesanan.getDeadline().toLocalDate());
+        if (deadlineBerubah && deadlineBaru.toLocalDate().isBefore(java.time.LocalDate.now())) {
+            JOptionPane.showMessageDialog(this, "Deadline tidak boleh sebelum hari ini");
+            return;
+        }
+
         int jumlah = nilai(spS) + nilai(spM) + nilai(spL) + nilai(spXl);
         if (jumlah <= 0) {
             JOptionPane.showMessageDialog(this, "Jumlah ukuran minimal 1");

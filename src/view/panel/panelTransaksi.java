@@ -943,13 +943,13 @@ public class panelTransaksi extends javax.swing.JPanel {
 
     private void tDpKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tDpKeyReleased
         // TODO add your handling code here:
-        formatRupiah(tTotal);
+        formatRupiah(tDp);
         hitung();
     }//GEN-LAST:event_tDpKeyReleased
 
     private void tBiayaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tBiayaKeyReleased
         // TODO add your handling code here:
-        formatRupiah(tTotal);
+        formatRupiah(tBiaya);
         hitung();
     }//GEN-LAST:event_tBiayaKeyReleased
 

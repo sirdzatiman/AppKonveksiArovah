@@ -18,10 +18,7 @@ import javax.swing.JOptionPane;
 import java.awt.Image;
 import java.io.File;
 import javax.swing.ImageIcon;
-import config.koneksi;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import model.modelProfilUsaha;
 
 /**
  *
@@ -51,6 +48,9 @@ public class cetakStruk extends javax.swing.JDialog {
         jLabel36.setText("");
         jLabel36.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel36.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
+
+        jScrollPane1.setVerticalScrollBarPolicy(
+                javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
         setLocationRelativeTo(parent);
     }
@@ -104,65 +104,84 @@ public class cetakStruk extends javax.swing.JDialog {
     }
     private modelPesanan pesanan;
 
+    private static final int LEBAR_TEKS_STRUK = 300;
+
+    private String bungkusTeks(javax.swing.JLabel label, String teks) {
+        if (teks == null || teks.trim().isEmpty()) {
+            return "";
+        }
+
+        java.awt.FontMetrics fm = label.getFontMetrics(label.getFont());
+        java.util.List<String> daftarBaris = new java.util.ArrayList<>();
+
+        // Enter dari pengguna tetap dipertahankan
+        for (String paragraf : teks.trim().split("\\R")) {
+            // Beri spasi setelah koma agar alamat bisa dipecah di situ
+            String rapi = paragraf.replaceAll(",(?=[^\\s\\d])", ", ").trim();
+            String baris = "";
+
+            for (String kata : rapi.split("\\s+")) {
+                String calon = baris.isEmpty() ? kata : baris + " " + kata;
+
+                if (fm.stringWidth(calon) <= LEBAR_TEKS_STRUK) {
+                    baris = calon;
+                    continue;
+                }
+
+                if (!baris.isEmpty()) {
+                    daftarBaris.add(baris);
+                    baris = "";
+                }
+
+                // Pecah kata yang lebih panjang dari lebar struk
+                for (char c : kata.toCharArray()) {
+                    if (!baris.isEmpty()
+                            && fm.stringWidth(baris + c) > LEBAR_TEKS_STRUK) {
+                        daftarBaris.add(baris);
+                        baris = "";
+                    }
+                    baris += c;
+                }
+            }
+
+            daftarBaris.add(baris);
+        }
+
+        String isi = String.join("\n", daftarBaris)
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\n", "<br>");
+
+        return "<html><div style='text-align:center;'>" + isi + "</div></html>";
+    }
+
+    private void aturTinggiStruk() {
+        jPanel5.setPreferredSize(null);
+        int tinggi = jPanel5.getPreferredSize().height;
+        jPanel5.setPreferredSize(new java.awt.Dimension(375, tinggi));
+        jPanel5.revalidate();
+        jPanel5.repaint();
+    }
+
     private void muatProfilUsaha() {
 
         if (pesanan == null) {
             return;
         }
+        modelProfilUsaha profil = new modelProfilUsaha().tampil();
 
-        String sql = "SELECT nama_aplikasi, alamat, no_telepon, "
-                + "logo, footer_struk "
-                + "FROM profil_usaha WHERE id_profil = ?";
-
-        try {
-            Connection conn = koneksi.getConnection();
-
-            try (PreparedStatement ps = conn.prepareStatement(sql)) {
-
-                ps.setString(1, pesanan.getIdProfil());
-
-                try (ResultSet rs = ps.executeQuery()) {
-
-                    if (rs.next()) {
-
-                        lblNamaAplikasi.setText(rs.getString("nama_aplikasi"));
-                        String alamat = rs.getString("alamat");
-
-                        if (alamat == null) {
-                            alamat = "";
-                        }
-
-                        alamat = alamat.replace("&", "&amp;")
-                                .replace("<", "&lt;")
-                                .replace(">", "&gt;")
-                                .replace("\n", "<br>");
-
-                        lblAlamat.setText(
-                                "<html><div style='width:330px; text-align:center;'>"
-                                + alamat
-                                + "</div></html>"
-                        );
-                        lblWa.setText(rs.getString("no_telepon"));
-
-                        // Ambil lokasi logo dari database
-                        String lokasiLogo = rs.getString("logo");
-
-                        // Tampilkan logo terbaru
-                        muatLogoProfil(lokasiLogo);
-
-                        // Footer struk
-                        String footer = rs.getString("footer_struk");
-
-                        lblFooter.setText(footer == null ? "" : footer);
-                    }
-                }
-            }
-
-        } catch (Exception e) {
-            System.out.println(
-                    "Gagal mengambil profil usaha: " + e.getMessage()
-            );
+        if (profil == null) {
+            System.out.println("Data profil usaha tidak ditemukan.");
+            return;
         }
+
+        lblNamaAplikasi.setText(profil.getNamaAplikasi());
+        lblAlamat.setText(bungkusTeks(lblAlamat, profil.getAlamat()));
+        lblWa.setText(profil.getNoTelepon());
+        muatLogoProfil(profil.getLogo());
+        lblFooter.setText(bungkusTeks(lblFooter, profil.getFooterStruk()));
+        aturTinggiStruk();
     }
     private int tunai;
     private int jumlahDibayar;
@@ -261,11 +280,11 @@ public class cetakStruk extends javax.swing.JDialog {
     }
 
     private void cetakKePrinter() {
-        
+
         if (pesanan == null) {
-                JOptionPane.showMessageDialog(this, "Data pesanan tidak ditemukan.");
-                return;
-            }
+            JOptionPane.showMessageDialog(this, "Data pesanan tidak ditemukan.");
+            return;
+        }
 
         try {
 

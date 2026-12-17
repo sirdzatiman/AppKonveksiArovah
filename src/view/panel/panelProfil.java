@@ -28,13 +28,19 @@ public class panelProfil extends javax.swing.JPanel {
      */
     public panelProfil() {
         initComponents();
-        jAlamat.setBorder(tcatatan.getBorder());
         talamat.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
         tcatatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
 
+        talamat.setLineWrap(true);
+        talamat.setWrapStyleWord(true);
+        tcatatan.setLineWrap(true);
+        tcatatan.setWrapStyleWord(true);
+
         komponenCustom.panelLengkungGaris(pnlLogo);
         komponenCustom.panelLengkungGaris(pnlNama);
-        komponenCustom.lengkung(tnama, tcatatan, ttelpon, btnlogo, jAlamat);
+        komponenCustom.panelLengkungGaris(palamat);
+        komponenCustom.lengkung(tnama, ttelpon, btnlogo);
+        komponenCustom.lengkungTextArea(talamat, tcatatan);
         komponenCustom.tombolPink(btnsimpan);
         komponenCustom.panelLengkungGaris(palamat);
         muatProfil();
