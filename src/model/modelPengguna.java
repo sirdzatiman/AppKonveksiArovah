@@ -227,4 +227,9 @@ public class modelPengguna {
         session.role = null;
     }
     
+    @Override
+    public String toString() {
+        return namaPengguna + " (" + role + ")";
+    }
+    
 }

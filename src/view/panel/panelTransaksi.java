@@ -241,8 +241,8 @@ public class panelTransaksi extends javax.swing.JPanel {
         }
 
         modelPesanan p = isiAngka();
-        if (p.getTotalHarga() == 0 || p.getDp() > p.getTotalHarga() + p.getBiayaTambahan()) {
-            pesan("Periksa total pembayaran dan DP");
+        if (p.getDp() > p.getTotalHarga() + p.getBiayaTambahan()) {
+            pesan("DP tidak boleh melebihi total pembayaran");
             return;
         }
 

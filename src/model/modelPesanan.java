@@ -293,7 +293,8 @@ public class modelPesanan {
     public void hitung() {
         jumlahPesanan = ukuranS + ukuranM + ukuranL + ukuranXl;
         sisaPembayaran = Math.max(totalHarga + biayaTambahan - dp, 0);
-        statusPembayaran = sisaPembayaran == 0 ? "lunas" : "dp";
+        boolean lunas = (totalHarga + biayaTambahan) > 0 && sisaPembayaran == 0;
+        statusPembayaran = lunas ? "lunas" : "dp";
     }
 
     //Tambah (stored procedure), dipanggil dari modelTransaksi
@@ -357,8 +358,10 @@ public class modelPesanan {
                     + "sisa_pembayaran = GREATEST(IFNULL(total_harga,0) + IFNULL(biaya_tambahan,0) - "
                     + "(SELECT IFNULL(SUM(b.jumlah_bayar),0) FROM pembayaran_pesanan b "
                     + "WHERE b.id_pesanan = pesanan.id_pesanan), 0), "
-                    + "status_pembayaran = IF(sisa_pembayaran = 0, 'lunas', 'dp'), "
-                    + "tanggal_lunas = IF(sisa_pembayaran = 0, IFNULL(tanggal_lunas, CURDATE()), NULL) "
+                    + "status_pembayaran = IF(IFNULL(total_harga,0) + IFNULL(biaya_tambahan,0) > 0 "
+                    + "AND sisa_pembayaran = 0, 'lunas', 'dp'), "
+                    + "tanggal_lunas = IF(IFNULL(total_harga,0) + IFNULL(biaya_tambahan,0) > 0 "
+                    + "AND sisa_pembayaran = 0, IFNULL(tanggal_lunas, CURDATE()), NULL) "
                     + "WHERE id_pesanan = ?";
             PreparedStatement ps = conn.prepareStatement(sql);
             Object[] data = {namaPelanggan, noWhatsapp, item, kain, model, warna, request,
@@ -391,7 +394,7 @@ public class modelPesanan {
             }
         }
     }
-  
+
     public boolean hapus() {
         Connection conn = null;
         try {
