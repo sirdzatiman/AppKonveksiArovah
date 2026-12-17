@@ -40,9 +40,9 @@ public class panelProfil extends javax.swing.JPanel {
         komponenCustom.panelLengkungGaris(pnlNama);
         komponenCustom.panelLengkungGaris(palamat);
         komponenCustom.lengkung(tnama, ttelpon, btnlogo);
-        komponenCustom.lengkungTextArea(talamat, tcatatan);
+        komponenCustom.lengkungTextArea(tcatatan);
         komponenCustom.tombolPink(btnsimpan);
-        komponenCustom.panelLengkungGaris(palamat);
+        komponenCustom.panelLengkungGaris(pProfil);
         muatProfil();
     }
 
@@ -252,7 +252,7 @@ public class panelProfil extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel11 = new javax.swing.JPanel();
-        jPanel12 = new javax.swing.JPanel();
+        pProfil = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
         btnlogo = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
@@ -371,19 +371,19 @@ public class panelProfil extends javax.swing.JPanel {
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
 
-        jPanel12.setPreferredSize(new java.awt.Dimension(141, 152));
+        pProfil.setPreferredSize(new java.awt.Dimension(141, 152));
 
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/logo sidebar.png"))); // NOI18N
 
-        javax.swing.GroupLayout jPanel12Layout = new javax.swing.GroupLayout(jPanel12);
-        jPanel12.setLayout(jPanel12Layout);
-        jPanel12Layout.setHorizontalGroup(
-            jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout pProfilLayout = new javax.swing.GroupLayout(pProfil);
+        pProfil.setLayout(pProfilLayout);
+        pProfilLayout.setHorizontalGroup(
+            pProfilLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, 153, Short.MAX_VALUE)
         );
-        jPanel12Layout.setVerticalGroup(
-            jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        pProfilLayout.setVerticalGroup(
+            pProfilLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, 152, Short.MAX_VALUE)
         );
 
@@ -404,7 +404,7 @@ public class panelProfil extends javax.swing.JPanel {
             .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel11Layout.createSequentialGroup()
                     .addGap(83, 83, 83)
-                    .addComponent(jPanel12, javax.swing.GroupLayout.DEFAULT_SIZE, 153, Short.MAX_VALUE)
+                    .addComponent(pProfil, javax.swing.GroupLayout.DEFAULT_SIZE, 153, Short.MAX_VALUE)
                     .addGap(84, 84, 84)))
         );
         jPanel11Layout.setVerticalGroup(
@@ -416,7 +416,7 @@ public class panelProfil extends javax.swing.JPanel {
             .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel11Layout.createSequentialGroup()
                     .addGap(87, 87, 87)
-                    .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pProfil, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addContainerGap(80, Short.MAX_VALUE)))
         );
 
@@ -621,13 +621,13 @@ public class panelProfil extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel11;
-    private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
+    private javax.swing.JPanel pProfil;
     private javax.swing.JPanel palamat;
     private javax.swing.JPanel pnlLogo;
     private javax.swing.JPanel pnlNama;

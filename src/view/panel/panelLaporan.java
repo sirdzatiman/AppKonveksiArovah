@@ -44,7 +44,6 @@ public class panelLaporan extends javax.swing.JPanel {
         komponenCustom.panelLengkungGaris(pnlPengeluaran);
         komponenCustom.panelLengkungGaris(pnlKeuntungan);
         komponenCustom.panelLengkungGaris(pnlLaporan);
-
         siapkanPanelTabel();
         siapkanFilter();
         tampilLaporan();
@@ -270,6 +269,7 @@ public class panelLaporan extends javax.swing.JPanel {
 
         cBulan.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
         cBulan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cBulan.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         cBulan.addActionListener(this::cBulanActionPerformed);
         jPanel2.add(cBulan);
 
@@ -288,6 +288,7 @@ public class panelLaporan extends javax.swing.JPanel {
 
         cJenis.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
         cJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cJenis.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         cJenis.addActionListener(this::cJenisActionPerformed);
         jPanel2.add(cJenis);
 
@@ -434,6 +435,7 @@ public class panelLaporan extends javax.swing.JPanel {
 
         btnMata.setBackground(new java.awt.Color(223, 82, 127));
         btnMata.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/iconMata.png"))); // NOI18N
+        btnMata.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnMata.addActionListener(this::btnMataActionPerformed);
 
         btnCetakLaporan.setBackground(new java.awt.Color(223, 82, 127));

@@ -425,11 +425,13 @@ public class panelTransaksi extends javax.swing.JPanel {
         btnSimpan.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnSimpan.setForeground(new java.awt.Color(255, 255, 255));
         btnSimpan.setText("Simpan Pesanan");
+        btnSimpan.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnSimpan.addActionListener(this::btnSimpanActionPerformed);
 
         btnBatal.setFont(new java.awt.Font("Poppins", 1, 16)); // NOI18N
         btnBatal.setForeground(new java.awt.Color(126, 118, 120));
         btnBatal.setText("Batal ");
+        btnBatal.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBatal.setPreferredSize(new java.awt.Dimension(120, 50));
         btnBatal.addActionListener(this::btnBatalActionPerformed);
 
@@ -704,12 +706,14 @@ public class panelTransaksi extends javax.swing.JPanel {
 
         bSampah.setBackground(new java.awt.Color(223, 82, 127));
         bSampah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Ikon Tempat Sampah Putih Minimalis 2 (2).png"))); // NOI18N
+        bSampah.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         bSampah.addActionListener(this::bSampahActionPerformed);
 
         bTambahUkuran.setBackground(new java.awt.Color(223, 82, 127));
         bTambahUkuran.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         bTambahUkuran.setForeground(new java.awt.Color(255, 255, 255));
         bTambahUkuran.setText("Tambah Ukuran ");
+        bTambahUkuran.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         bTambahUkuran.addActionListener(this::bTambahUkuranActionPerformed);
 
         javax.swing.GroupLayout jPanel23Layout = new javax.swing.GroupLayout(jPanel23);

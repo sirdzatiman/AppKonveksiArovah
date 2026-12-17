@@ -38,6 +38,7 @@ public class detailPemasukan extends javax.swing.JDialog {
         komponenCustom.panelPinggirPink(p2);
         komponenCustom.panelPinggirPink(p3);
         komponenCustom.panelPinggirPink(p4);
+        komponenCustom.lengkungButton(btnTutup);
 
         // panel anak dibuat transparan supaya lengkung dan garis pink tidak tertutup
         for (javax.swing.JPanel p : new javax.swing.JPanel[]{

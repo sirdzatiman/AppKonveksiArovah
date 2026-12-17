@@ -451,6 +451,7 @@ public class editPesanan extends javax.swing.JPanel {
 
         bBatal.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         bBatal.setText("Batal");
+        bBatal.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         bBatal.setPreferredSize(new java.awt.Dimension(75, 35));
         bBatal.addActionListener(this::bBatalActionPerformed);
 
@@ -458,6 +459,7 @@ public class editPesanan extends javax.swing.JPanel {
         bSimpan.setFont(new java.awt.Font("Poppins", 1, 14)); // NOI18N
         bSimpan.setForeground(new java.awt.Color(255, 255, 255));
         bSimpan.setText("Simpan Perubahan");
+        bSimpan.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         bSimpan.setPreferredSize(new java.awt.Dimension(75, 35));
         bSimpan.addActionListener(this::bSimpanActionPerformed);
 
@@ -621,6 +623,7 @@ public class editPesanan extends javax.swing.JPanel {
         jPanel35.setLayout(new java.awt.BorderLayout());
 
         cStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cStatus.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jPanel35.add(cStatus, java.awt.BorderLayout.CENTER);
 
         jPanel34.add(jPanel35, java.awt.BorderLayout.CENTER);
@@ -676,6 +679,7 @@ public class editPesanan extends javax.swing.JPanel {
         lWa.setBackground(new java.awt.Color(255, 255, 255));
         lWa.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lWa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Wa.png"))); // NOI18N
+        lWa.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jPanel39.add(lWa, java.awt.BorderLayout.CENTER);
 
         jPanel10.add(jPanel39, java.awt.BorderLayout.CENTER);

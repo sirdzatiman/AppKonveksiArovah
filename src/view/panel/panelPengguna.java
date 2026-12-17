@@ -135,6 +135,7 @@ public class panelPengguna extends javax.swing.JPanel {
         tUser.addActionListener(this::tUserjTextField2ActionPerformed);
 
         cRole.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        cRole.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
         tPassword.setFont(new java.awt.Font("Poppins", 0, 17)); // NOI18N
         tPassword.setForeground(new java.awt.Color(126, 118, 120));
