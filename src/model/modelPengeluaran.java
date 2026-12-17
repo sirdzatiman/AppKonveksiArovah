@@ -12,13 +12,14 @@ import java.sql.Date;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
 /**
  *
  * @author NADIRA
  */
-public class modelPengeluaran {
+public class modelPengeluaran extends modelTransaksi {
+
     private String idPengeluaran, idPengguna;
-    private Date tanggal;
     private String jenisKain;
     private double jumlah;
     private String satuan, kebutuhanLain;
@@ -30,7 +31,7 @@ public class modelPengeluaran {
     public modelPengeluaran(String idPengeluaran, String idPengguna, Date tanggal, String jenisKain, double jumlah, String satuan, String kebutuhanLain, int totalHarga) {
         this.idPengeluaran = idPengeluaran;
         this.idPengguna = idPengguna;
-        this.tanggal = tanggal;
+        setTanggal(tanggal);
         this.jenisKain = jenisKain;
         this.jumlah = jumlah;
         this.satuan = satuan;
@@ -52,14 +53,6 @@ public class modelPengeluaran {
 
     public void setIdPengguna(String idPengguna) {
         this.idPengguna = idPengguna;
-    }
-
-    public Date getTanggal() {
-        return tanggal;
-    }
-
-    public void setTanggal(Date tanggal) {
-        this.tanggal = tanggal;
     }
 
     public String getJenisKain() {
@@ -109,7 +102,6 @@ public class modelPengeluaran {
         return simpan(sql);
     }
 
-    //ubah
     public boolean ubah() {
         String sql = "UPDATE pengeluaran SET id_pengguna = ?, tanggal = ?, jenis_kain = ?, "
                 + "jumlah = ?, satuan = ?, kebutuhan_lain = ?, total_harga = ? "
@@ -122,8 +114,8 @@ public class modelPengeluaran {
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
 
-            ps.setString(1, idPengguna);
-            ps.setDate(2, tanggal);
+            ps.setString(1, getIdPengguna());
+            ps.setDate(2, getTanggal());
             ps.setString(3, jenisKain);
             ps.setDouble(4, jumlah);
             ps.setString(5, satuan == null || satuan.isEmpty() ? null : satuan);
@@ -138,7 +130,6 @@ public class modelPengeluaran {
         }
     }
 
-    //Hapus
     public boolean hapus() {
         String sql = "DELETE FROM pengeluaran WHERE id_pengeluaran = ?";
 
@@ -185,5 +176,10 @@ public class modelPengeluaran {
         }
 
         return daftar;
+    }
+
+    @Override
+    public String toString() {
+        return "Pengeluaran " + jenisKain + " - Rp " + totalHarga;
     }
 }

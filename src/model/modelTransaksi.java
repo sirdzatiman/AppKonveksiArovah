@@ -316,4 +316,9 @@ public class modelTransaksi {
         ps.setInt(6, jumlahBayar);
         ps.executeUpdate();
     }
+    
+    @Override
+    public String toString() {
+        return "Pembayaran " + jenisPembayaran + " - Rp " + jumlahBayar;
+    }
 }

@@ -16,13 +16,13 @@ import java.io.File;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import komponen.cetakLaporan;
+
 /**
  *
  * @author Sirdzat
  */
-  
 
-    public class panelLaporan extends javax.swing.JPanel {
+public class panelLaporan extends javax.swing.JPanel {
 
     private final modelLaporan model = new modelLaporan();
 
@@ -123,57 +123,65 @@ import komponen.cetakLaporan;
         detail.setIdPesanan(idPesanan);
         detail.setVisible(true);
     }
-    
+
     private void cetakLaporan() {
-    String teksTahun = tTahun.getText().trim();
-    if (teksTahun.length() != 4) {
-        JOptionPane.showMessageDialog(this, "Isi tahun 4 digit terlebih dahulu");
-        return;
-    }
-
-    int bulan = cBulan.getSelectedIndex() + 1;
-    int tahun = Integer.parseInt(teksTahun);
-    String namaBulan = cBulan.getSelectedItem().toString();
-
-    if (!model.tampilRingkasan(bulan, tahun)) {
-        JOptionPane.showMessageDialog(this, "Gagal mengambil ringkasan laporan");
-        return;
-    }
-
-    JFileChooser fc = new JFileChooser();
-    fc.setDialogTitle("Simpan Laporan PDF");
-    fc.setFileFilter(new FileNameExtensionFilter("Dokumen PDF (*.pdf)", "pdf"));
-    fc.setSelectedFile(new File("Laporan_" + namaBulan + "_" + tahun + ".pdf"));
-    if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
-        return;
-    }
-
-    File file = fc.getSelectedFile();
-    if (!file.getName().toLowerCase().endsWith(".pdf")) {
-        file = new File(file.getParentFile(), file.getName() + ".pdf");
-    }
-    if (file.exists() && JOptionPane.showConfirmDialog(this,
-            "File sudah ada. Timpa?", "Konfirmasi",
-            JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
-        return;
-    }
-
-    try {
-        cetakLaporan.buat(file, namaBulan, tahun,
-                model.getTotalPemasukan(), model.getTotalPengeluaran(), model.getLaba(),
-                model.tabelPemasukan(bulan, tahun),
-                model.tabelPengeluaran(bulan, tahun));
-
-        int buka = JOptionPane.showConfirmDialog(this,
-                "Laporan tersimpan di:\n" + file.getAbsolutePath() + "\n\nBuka file sekarang?",
-                "Berhasil", JOptionPane.YES_NO_OPTION);
-        if (buka == JOptionPane.YES_OPTION && java.awt.Desktop.isDesktopSupported()) {
-            java.awt.Desktop.getDesktop().open(file);
+        String teksTahun = tTahun.getText().trim();
+        if (teksTahun.length() != 4) {
+            JOptionPane.showMessageDialog(this, "Isi tahun 4 digit terlebih dahulu");
+            return;
         }
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(this, "Gagal membuat PDF: " + e.getMessage());
+
+        int bulan = cBulan.getSelectedIndex() + 1;
+        int tahun = Integer.parseInt(teksTahun);
+        String namaBulan = cBulan.getSelectedItem().toString();
+
+        if (!model.tampilRingkasan(bulan, tahun)) {
+            JOptionPane.showMessageDialog(this, "Gagal mengambil ringkasan laporan");
+            return;
+        }
+
+        JFileChooser fc = new JFileChooser();
+        fc.setDialogTitle("Simpan Laporan PDF");
+        fc.setFileFilter(new FileNameExtensionFilter("Dokumen PDF (*.pdf)", "pdf"));
+        fc.setSelectedFile(new File("Laporan_" + namaBulan + "_" + tahun + ".pdf"));
+        if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        File file = fc.getSelectedFile();
+        if (!file.getName().toLowerCase().endsWith(".pdf")) {
+            file = new File(file.getParentFile(), file.getName() + ".pdf");
+        }
+        if (file.exists() && JOptionPane.showConfirmDialog(this,
+                "File sudah ada. Timpa?", "Konfirmasi",
+                JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            cetakLaporan.buat(file, namaBulan, tahun,
+                    model.getTotalPemasukan(), model.getTotalPengeluaran(), model.getLaba(),
+                    model.tabelPemasukan(bulan, tahun),
+                    model.tabelPengeluaran(bulan, tahun));
+
+            int buka = JOptionPane.showConfirmDialog(this,
+                    "Laporan tersimpan di:\n" + file.getAbsolutePath() + "\n\nBuka file sekarang?",
+                    "Berhasil", JOptionPane.YES_NO_OPTION);
+            if (buka == JOptionPane.YES_OPTION && java.awt.Desktop.isDesktopSupported()) {
+                java.awt.Desktop.getDesktop().open(file);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal membuat PDF: " + e.getMessage());
+        }
     }
-}
+
+    @Override
+    public void setVisible(boolean tampil) {
+        super.setVisible(tampil);
+        if (tampil) {
+            tampilLaporan();
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -522,9 +530,9 @@ import komponen.cetakLaporan;
     private void formHierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_formHierarchyChanged
         // TODO add your handling code here:
         if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0
-            && isShowing()) {
-        tampilLaporan();
-    }
+                && isShowing()) {
+            tampilLaporan();
+        }
     }//GEN-LAST:event_formHierarchyChanged
 
 

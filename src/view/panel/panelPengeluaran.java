@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
-
 import java.util.List;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
@@ -112,6 +111,14 @@ public class panelPengeluaran extends javax.swing.JPanel {
         if (!baru.equals(f.getText())) {
             f.setText(baru);
             f.setCaretPosition(baru.length());
+        }
+    }
+
+    @Override
+    public void setVisible(boolean tampil) {
+        super.setVisible(tampil);
+        if (tampil) {
+            loadTable();
         }
     }
 

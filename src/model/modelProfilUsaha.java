@@ -206,5 +206,10 @@ public class modelProfilUsaha {
 
         return null;
     }
+    
+    @Override
+    public String toString() {
+        return namaAplikasi;
+    }
 
 }

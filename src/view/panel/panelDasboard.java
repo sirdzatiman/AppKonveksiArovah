@@ -11,6 +11,7 @@ import javax.swing.table.DefaultTableModel;
 import model.modelDasboard;
 import model.session;
 import komponen.komponenTabel;
+
 /**
  *
  * @author Sirdzat
@@ -26,26 +27,25 @@ public class panelDasboard extends javax.swing.JPanel {
         komponenCustom.panelLengkungGaris(pnlPesananSelesai);
         komponenCustom.panelLengkungGaris(pnlDeadlineTerdekat);
         komponenCustom.panelLengkungGaris(pnlDaftarPesanan);
-        siapkanTabel(); 
+        siapkanTabel();
     }
-    private static final String[] KOLOM = {"No", "No. Pesanan", "Nama Pelanggan", "Tanggal",
-        "Deadline", "Status", "Pembayaran"};
+    private static final String[] KOLOM = {"No", "No. Pesanan", "Nama Pelanggan", "Tanggal", "Deadline", "Status", "Pembayaran"};
     private DefaultTableModel modelTabel;
     private final SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy", new Locale("id", "ID"));
 
     private void siapkanTabel() {
-    modelTabel = komponenTabel.modelBaru(KOLOM);
-    tblPesananTerbaru.setModel(modelTabel);
-    komponenTabel.gaya(tblPesananTerbaru, jScrollPane1, 1, 2);
-    komponenTabel.lebar(tblPesananTerbaru, 0, 50);
-}
-       
+        modelTabel = komponenTabel.modelBaru(KOLOM);
+        tblPesananTerbaru.setModel(modelTabel);
+        komponenTabel.gaya(tblPesananTerbaru, jScrollPane1, 1, 2);
+        komponenTabel.lebar(tblPesananTerbaru, 0, 50);
+    }
+
     public void muat() {
         String role = session.role;
-        if (role == null || role.isEmpty()){
+        if (role == null || role.isEmpty()) {
             lblSelamatDatang.setText("Selamat datang!");
         } else {
-            lblSelamatDatang.setText("Selamat datang, "+ role.substring(0, 1).toUpperCase()+ role.substring(1)+ "!" );
+            lblSelamatDatang.setText("Selamat datang, " + role.substring(0, 1).toUpperCase() + role.substring(1) + "!");
         }
         modelDasboard d = new modelDasboard();
         if (!d.tampilRingkasan()) {
@@ -79,7 +79,14 @@ public class panelDasboard extends javax.swing.JPanel {
             });
         }
     }
-    
+
+    @Override
+    public void setVisible(boolean tampil) {
+        super.setVisible(tampil);
+        if (tampil) {
+            muat();
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -354,8 +361,8 @@ public class panelDasboard extends javax.swing.JPanel {
     private void jPanel1HierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_jPanel1HierarchyChanged
         // TODO add your handling code here:
         if ((evt.getChangeFlags() & java.awt.event.HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
-        muat();
-    }
+            muat();
+        }
     }//GEN-LAST:event_jPanel1HierarchyChanged
 
 

@@ -34,7 +34,7 @@ public class panelPengguna extends javax.swing.JPanel {
         komponenCustom.tombolOutline(bHapus, bBatal);
         komponenCustom.panelLengkungGaris(pnlJenis);
         komponenTabel.gaya(tPengguna, jPengguna);
-        komponenCustom.lengkungKomponen(tNama,tUser,tPassword);
+        komponenCustom.lengkungKomponen(tNama, tUser, tPassword);
         komponenCustom.lengkungComboBox(cRole);
 
         loadTable();
@@ -62,7 +62,15 @@ public class panelPengguna extends javax.swing.JPanel {
         cRole.setSelectedIndex(0);
         tPengguna.clearSelection();
         bSimpan.setText("Simpan Pengguna");
-        
+
+    }
+
+    @Override
+    public void setVisible(boolean tampil) {
+        super.setVisible(tampil);
+        if (tampil) {
+            loadTable();
+        }
     }
 
     /**

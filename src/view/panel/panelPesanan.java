@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
+
 import java.awt.Color;
 import javax.swing.ButtonGroup;
 import javax.swing.JToggleButton;
@@ -27,7 +28,7 @@ public class panelPesanan extends javax.swing.JPanel {
      */
     public panelPesanan() {
         initComponents();
-        
+
         grupTombol.add(bSemua);
         grupTombol.add(bProses);
         grupTombol.add(bSelesai);
@@ -45,9 +46,9 @@ public class panelPesanan extends javax.swing.JPanel {
     // Mengatur warna tombol berdasarkan status aktif
     private void aturWarnaTombol() {
 
-        aturWarna(bSemua); 
-        aturWarna(bProses); 
-        aturWarna(bSelesai); 
+        aturWarna(bSemua);
+        aturWarna(bProses);
+        aturWarna(bSelesai);
 
     }
 
@@ -68,6 +69,13 @@ public class panelPesanan extends javax.swing.JPanel {
         tombol.repaint();
     }
 
+    @Override
+    public void setVisible(boolean tampil) {
+        super.setVisible(tampil);
+        if (tampil) {
+            tabel.muat();
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.

@@ -527,4 +527,9 @@ public class modelPesanan {
         transaksi.setIdPesanan(idPesanan);
         return transaksi.bayar(tunaiDiterima) >= 0;
     }
+    
+    @Override
+    public String toString() {
+        return noPesanan + " - " + namaPelanggan;
+    }
 }
