@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package view.panel;
+
+import java.awt.Frame;
 import java.util.List;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
@@ -10,6 +12,7 @@ import model.modelPengeluaran;
 import model.session;
 import komponen.komponenCustom;
 import komponen.komponenTabel;
+import view.popup.popupKonfirmasiHapus;
 
 /**
  *
@@ -488,23 +491,32 @@ public class panelPengeluaran extends javax.swing.JPanel {
             return;
         }
 
-        int konfirmasi = JOptionPane.showConfirmDialog(null,
-                "Yakin ingin menghapus data ini?", "Konfirmasi", JOptionPane.YES_NO_OPTION);
-        if (konfirmasi != JOptionPane.YES_OPTION) {
+// Menampilkan popup konfirmasi hapus
+        Frame parent = (Frame) javax.swing.SwingUtilities.getWindowAncestor(this);
+        popupKonfirmasiHapus popup = new popupKonfirmasiHapus(parent, true);
+        popup.setLocationRelativeTo(parent);
+        popup.setVisible(true);
+
+// Memeriksa pilihan pengguna
+        if (!popup.isYa()) {
             return;
         }
 
-        modelPengeluaran pengeluaran = new modelPengeluaran(idTerpilih, null, null, null, 0, null, null, 0);
+// Menjalankan proses penghapusan
+        modelPengeluaran pengeluaran = new modelPengeluaran(
+                idTerpilih, null, null, null, 0, null, null, 0
+        );
 
         boolean hapus = pengeluaran.hapus();
-        if (hapus == true) {
+
+        if (hapus) {
             JOptionPane.showMessageDialog(null, "Data Berhasil Dihapus");
             bersihkan();
         } else {
             JOptionPane.showMessageDialog(null, "Data Gagal Dihapus");
         }
-        loadTable();
 
+        loadTable();
     }//GEN-LAST:event_btnHapusActionPerformed
 
     private void btnBatal1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBatal1ActionPerformed

@@ -60,7 +60,7 @@ public class frameLogin extends javax.swing.JFrame {
 
             // Mengubah nama aplikasi
             if (profil.getNamaAplikasi() != null) {
-                jLabel6.setText(profil.getNamaAplikasi());
+                lblNamaAplikasi.setText(profil.getNamaAplikasi());
             }
 
             // Mengambil lokasi logo dari database
@@ -80,14 +80,14 @@ public class frameLogin extends javax.swing.JFrame {
                             Image.SCALE_SMOOTH
                     );
 
-                    jLabel4.setIcon(new ImageIcon(gambar));
+                    lblProfilAplikasi.setIcon(new ImageIcon(gambar));
                     return;
                 }
             }
         }
 
         // Menggunakan logo bawaan jika logo database tidak tersedia
-        jLabel4.setIcon(new ImageIcon(
+        lblProfilAplikasi.setIcon(new ImageIcon(
                 getClass().getResource("/icon/Logo konveksi arovah.png")
         ));
     }
@@ -110,9 +110,9 @@ public class frameLogin extends javax.swing.JFrame {
         Plogo = new javax.swing.JPanel();
         jPanel16 = new javax.swing.JPanel();
         filler2 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 32767));
-        jLabel4 = new javax.swing.JLabel();
+        lblProfilAplikasi = new javax.swing.JLabel();
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 16), new java.awt.Dimension(0, 16), new java.awt.Dimension(32767, 16));
-        jLabel6 = new javax.swing.JLabel();
+        lblNamaAplikasi = new javax.swing.JLabel();
         filler3 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 32767));
         jPanel17 = new javax.swing.JPanel();
         jPanel18 = new javax.swing.JPanel();
@@ -224,18 +224,18 @@ public class frameLogin extends javax.swing.JFrame {
         jPanel16.setLayout(new javax.swing.BoxLayout(jPanel16, javax.swing.BoxLayout.Y_AXIS));
         jPanel16.add(filler2);
 
-        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Logo konveksi arovah.png"))); // NOI18N
-        jLabel4.setAlignmentX(0.5F);
-        jPanel16.add(jLabel4);
+        lblProfilAplikasi.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblProfilAplikasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/Logo konveksi arovah.png"))); // NOI18N
+        lblProfilAplikasi.setAlignmentX(0.5F);
+        jPanel16.add(lblProfilAplikasi);
         jPanel16.add(filler1);
 
-        jLabel6.setFont(new java.awt.Font("Poppins", 1, 23)); // NOI18N
-        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel6.setText("Konveksinganjuk");
-        jLabel6.setAlignmentX(0.5F);
-        jLabel6.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 1, 1, 1));
-        jPanel16.add(jLabel6);
+        lblNamaAplikasi.setFont(new java.awt.Font("Poppins", 1, 23)); // NOI18N
+        lblNamaAplikasi.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNamaAplikasi.setText("Konveksinganjuk");
+        lblNamaAplikasi.setAlignmentX(0.5F);
+        lblNamaAplikasi.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 1, 1, 1));
+        jPanel16.add(lblNamaAplikasi);
         jPanel16.add(filler3);
 
         Plogo.add(jPanel16);
@@ -632,9 +632,7 @@ public class frameLogin extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
@@ -661,6 +659,8 @@ public class frameLogin extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
+    private javax.swing.JLabel lblNamaAplikasi;
+    private javax.swing.JLabel lblProfilAplikasi;
     private javax.swing.JPanel panelKanan;
     private javax.swing.JPanel panelPassword;
     private javax.swing.JPanel panelUsername;

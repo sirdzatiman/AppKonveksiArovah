@@ -19,7 +19,7 @@ import java.util.UUID;
  */
 public class modelPengeluaran extends modelTransaksi {
 
-    private String idPengeluaran, idPengguna;
+    private String idPengeluaran;
     private String jenisKain;
     private double jumlah;
     private String satuan, kebutuhanLain;
@@ -28,9 +28,9 @@ public class modelPengeluaran extends modelTransaksi {
     public modelPengeluaran() {
     }
 
-    public modelPengeluaran(String idPengeluaran, String idPengguna, Date tanggal, String jenisKain, double jumlah, String satuan, String kebutuhanLain, int totalHarga) {
+    public modelPengeluaran(String idPengeluaran,String idPengguna, Date tanggal, String jenisKain, double jumlah, String satuan, String kebutuhanLain, int totalHarga) {
         this.idPengeluaran = idPengeluaran;
-        this.idPengguna = idPengguna;
+        setIdPengguna(idPengguna);
         setTanggal(tanggal);
         this.jenisKain = jenisKain;
         this.jumlah = jumlah;
@@ -45,14 +45,6 @@ public class modelPengeluaran extends modelTransaksi {
 
     public void setIdPengeluaran() {
         this.idPengeluaran = UUID.randomUUID().toString();
-    }
-
-    public String getIdPengguna() {
-        return idPengguna;
-    }
-
-    public void setIdPengguna(String idPengguna) {
-        this.idPengguna = idPengguna;
     }
 
     public String getJenisKain() {

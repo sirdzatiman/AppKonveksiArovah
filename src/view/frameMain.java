@@ -84,10 +84,10 @@ public class frameMain extends javax.swing.JFrame {
                             Image.SCALE_SMOOTH
                     );
 
-                    jLabel4.setIcon(new ImageIcon(gambar));
-                    jLabel4.setText("");
-                    jLabel4.revalidate();
-                    jLabel4.repaint();
+                    lblProfilAplikasi.setIcon(new ImageIcon(gambar));
+                    lblProfilAplikasi.setText("");
+                    lblProfilAplikasi.revalidate();
+                    lblProfilAplikasi.repaint();
                 }
             }
         }
@@ -169,7 +169,7 @@ public class frameMain extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
+        lblProfilAplikasi = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
         pnlLogout = new javax.swing.JPanel();
         jLabel17 = new javax.swing.JLabel();
@@ -214,18 +214,18 @@ public class frameMain extends javax.swing.JFrame {
         jPanel4.setBackground(new java.awt.Color(251, 221, 227));
         jPanel4.setPreferredSize(new java.awt.Dimension(274, 174));
 
-        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/logo sidebar.png"))); // NOI18N
+        lblProfilAplikasi.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblProfilAplikasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icon/logo sidebar.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 274, Short.MAX_VALUE)
+            .addComponent(lblProfilAplikasi, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 274, Short.MAX_VALUE)
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 174, Short.MAX_VALUE)
+            .addComponent(lblProfilAplikasi, javax.swing.GroupLayout.DEFAULT_SIZE, 174, Short.MAX_VALUE)
         );
 
         jPanel1.add(jPanel4, java.awt.BorderLayout.PAGE_START);
@@ -594,7 +594,10 @@ public class frameMain extends javax.swing.JFrame {
         pnlNama.setLayout(pnlNamaLayout);
         pnlNamaLayout.setHorizontalGroup(
             pnlNamaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 164, Short.MAX_VALUE)
+            .addGroup(pnlNamaLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 164, Short.MAX_VALUE)
+                .addGap(17, 17, 17))
         );
         pnlNamaLayout.setVerticalGroup(
             pnlNamaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -606,7 +609,7 @@ public class frameMain extends javax.swing.JFrame {
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addContainerGap(689, Short.MAX_VALUE)
+                .addContainerGap(666, Short.MAX_VALUE)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel2)
                     .addComponent(jLabel1))
@@ -724,7 +727,6 @@ public class frameMain extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
@@ -737,6 +739,7 @@ public class frameMain extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel8;
+    private javax.swing.JLabel lblProfilAplikasi;
     private javax.swing.JPanel pConten;
     private javax.swing.JPanel pnlDasboard;
     private javax.swing.JPanel pnlLaporan;

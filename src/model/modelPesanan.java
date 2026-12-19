@@ -363,6 +363,7 @@ public class modelPesanan {
                     + "tanggal_lunas = IF(IFNULL(total_harga,0) + IFNULL(biaya_tambahan,0) > 0 "
                     + "AND sisa_pembayaran = 0, IFNULL(tanggal_lunas, CURDATE()), NULL) "
                     + "WHERE id_pesanan = ?";
+
             PreparedStatement ps = conn.prepareStatement(sql);
             Object[] data = {namaPelanggan, noWhatsapp, item, kain, model, warna, request,
                 ukuranS, ukuranM, ukuranL, ukuranXl, jumlahPesanan, totalHarga, biayaTambahan, dp,
@@ -472,7 +473,6 @@ public class modelPesanan {
 
     private List<modelPesanan> ambilData(String sql, Object... data) {
         List<modelPesanan> daftar = new ArrayList<>();
-
         try {
             Connection conn = koneksi.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
@@ -527,7 +527,7 @@ public class modelPesanan {
         transaksi.setIdPesanan(idPesanan);
         return transaksi.bayar(tunaiDiterima) >= 0;
     }
-    
+
     @Override
     public String toString() {
         return noPesanan + " - " + namaPelanggan;

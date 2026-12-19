@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
-
 import config.koneksi;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -141,8 +140,7 @@ public class modelTransaksi {
             return -1;
         }
 
-        if (session.idPengguna == null
-                || session.idPengguna.trim().isEmpty()) {
+        if (session.idPengguna == null || session.idPengguna.trim().isEmpty()) {
             System.out.println("ID pengguna belum tersedia.");
             return -1;
         }
@@ -316,7 +314,7 @@ public class modelTransaksi {
         ps.setInt(6, jumlahBayar);
         ps.executeUpdate();
     }
-    
+
     @Override
     public String toString() {
         return "Pembayaran " + jenisPembayaran + " - Rp " + jumlahBayar;
